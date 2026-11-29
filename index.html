@@ -1581,16 +1581,19 @@ function drawCap(ctx,from,to,X,Y,paneW){const D=C.cap;if(!D)return;ctx.font='700
    de 0,6 puntos en 15 min, 1,1 en 1 h, 1,3 en 4 h y 3,6 en 1 día (en diario la tendencia del período pesa más).
    OJO: dice hasta dónde suele LLEGAR el precio, no que vaya a frenar en esos niveles (eso se midió y no tiene ventaja). */
 const ESC_P=[80,65,50,35,20],ESC_H=12;
-function calcEsc(){const b=candles,n=b.length;if(n<200)return null;const A=[];{let a=0;for(let i=1;i<n;i++){const tr=Math.max(b[i].high-b[i].low,Math.abs(b[i].high-b[i-1].close),Math.abs(b[i].low-b[i-1].close));a=i<=14?a+tr/14:(a*13+tr)/14;A[i]=i>=14?a:null;}}
+var ESCK=null,ESCV=null;
+/* Escalones fijos por vela: se calculan con velas ya cerradas (desde el cierre de la última vela cerrada) y no se mueven hasta que abre la vela siguiente. */
+function calcEsc(){const n0=candles.length;if(n0<201)return null;const k=symbol+'|'+candles[n0-1].time+'|'+candles[n0-2].time;if(k===ESCK)return ESCV;const r=calcEsc0(candles.slice(0,n0-1));ESCK=k;ESCV=r;return r;}
+function calcEsc0(b){const n=b.length;if(n<200)return null;const A=[];{let a=0;for(let i=1;i<n;i++){const tr=Math.max(b[i].high-b[i].low,Math.abs(b[i].high-b[i-1].close),Math.abs(b[i].low-b[i-1].close));a=i<=14?a+tr/14:(a*13+tr)/14;A[i]=i>=14?a:null;}}
   const U=[],D=[];for(let i=20;i<n-ESC_H;i++){const a=A[i];if(!a)continue;let hh=-Infinity,ll=Infinity;for(let j=i+1;j<=i+ESC_H;j++){if(b[j].high>hh)hh=b[j].high;if(b[j].low<ll)ll=b[j].low;}U.push((hh-b[i].close)/a);D.push((b[i].close-ll)/a);}
   if(U.length<150)return null;U.sort((x,y)=>x-y);D.sort((x,y)=>x-y);const q=(L,p)=>L[Math.min(L.length-1,Math.max(0,Math.floor((1-p/100)*(L.length-1))))];
-  const c=b[n-1].close,a=A[n-1];return{c,a,n:U.length,up:ESC_P.map(p=>({p,v:c+q(U,p)*a})),dn:ESC_P.map(p=>({p,v:c-q(D,p)*a}))};}
-function drawEsc(ctx,from,to,X,Y,paneW){const E=C.esc;if(!E)return;const n=candles.length,x0=Math.max(0,Math.min(paneW-150,(X(n-1)??paneW-150)));
+  const c=b[n-1].close,a=A[n-1];return{c,a,t:b[n-1].time,n:U.length,up:ESC_P.map(p=>({p,v:c+q(U,p)*a})),dn:ESC_P.map(p=>({p,v:c-q(D,p)*a}))};}
+function drawEsc(ctx,from,to,X,Y,paneW){const E=C.esc;if(!E)return;const n=candles.length,x0=Math.max(0,Math.min(paneW-150,(X(n-2)??paneW-150)));
   ctx.font='600 11px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='right';
   for(const [L,col,rgb] of [[E.up,'#20b26c','32,178,108'],[E.dn,'#ef454a','239,69,74']])L.forEach((z,k)=>{const y=Y(z.v);if(y==null)return;const al=.35+.65*z.p/100;
     ctx.strokeStyle=`rgba(${rgb},${al})`;ctx.lineWidth=z.p===50?2:1.2;ctx.setLineDash(z.p===50?[]:[5,4]);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(paneW-4,y);ctx.stroke();ctx.setLineDash([]);
     const t=`${z.p} % · ${fp(z.v,symbol)}`,tw=ctx.measureText(t).width+10;ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(paneW-6-tw,y-8,tw,16);ctx.fillStyle=col;ctx.fillText(t,paneW-10,y);});
-  ctx.textAlign='left';ctx.fillStyle='rgba(200,200,200,.75)';ctx.font='11px system-ui,sans-serif';ctx.fillText(`Escalones: hasta dónde llegó el precio en las próximas ${ESC_H} velas (${E.n} casos de este gráfico)`,10,24);}
+  ctx.textAlign='left';ctx.fillStyle='rgba(200,200,200,.75)';ctx.font='11px system-ui,sans-serif';ctx.fillText(`Escalones desde el cierre ${fp(E.c,symbol)} · fijos hasta que cierre esta vela · próximas ${ESC_H} velas (${E.n} casos)`,10,24);}
 function drawDiv(ctx,from,to,X,Y){const D=C.div;if(!D)return;ctx.lineWidth=2;ctx.font='700 11px system-ui,sans-serif';ctx.textAlign='center';
   D.forEach(v=>{if(v.i1<from||v.i0>to)return;const x0=X(v.i0),x1=X(v.i1);if(x0==null||x1==null)return;const y0=Y(v.p0),y1=Y(v.p1),col=v.d>0?'#20b26c':'#ef454a';
     ctx.strokeStyle=col;ctx.setLineDash([5,3]);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.setLineDash([]);
