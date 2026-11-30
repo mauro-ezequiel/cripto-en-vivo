@@ -663,6 +663,7 @@ body.trn-on{overflow:hidden}
 }
 body.fs-on .mnav,.lqx.big~.mnav{display:none!important}
 @media (orientation:landscape) and (max-height:520px){.mnav{display:none!important}body{padding-bottom:0}}
+.tfia-sh{box-shadow:inset 0 -2px 0 #ffb74d}.tfia-tr{box-shadow:inset 0 -2px 0 #64b5f6}.tfia-bien{background:rgba(32,178,108,.22)!important;color:#7ee2a8}.tfia-mal{background:rgba(239,69,74,.22)!important;color:#ff8a8e}.tfia.on{outline:1px solid #8c9eff}
 </style>
 <style id="pulido">
 /* ---------- PULIDO DE DISEÑO (octubre 2026) · criterios de Emil Kowalski (design engineering) y tasteskill ----------
@@ -850,7 +851,7 @@ input,select,textarea{border-radius:12px}
       <div class="stat">Máx 24h<b id="s-hi">—</b></div>
       <div class="stat">Mín 24h<b id="s-lo">—</b></div>
       <div class="stat">Volumen 24h (USDT)<b id="s-vol">—</b></div>
-      <div class="top-r2"><span class="seg top-modes" id="modeSeg"><button class="btn" data-mode="medio">TRADING</button><button class="btn" data-mode="a">ACCIONES</button></span>
+      <div class="top-r2"><span class="seg top-modes" id="modeSeg"><button class="btn" data-mode="medio">TRADING</button><button class="btn" data-mode="ia">🧠 GRÁFICO IA</button><button class="btn" data-mode="a">ACCIONES</button></span>
       <div class="signal hide" id="signal" title="Resumen de los 8 indicadores activos. No es consejo financiero."></div></div>
     </div>
     <div id="chartWrap">
@@ -1083,6 +1084,13 @@ const MODES = {
    y no entra con el DVOL de Deribit > 55 ni con el DVOL cayendo > 10 % en 24 h. Último año: 92,5 % ganadas; 4 años: 88,3 %. */
 MODES.tx=Object.assign({},MODES.medio,{name:'TRADING X',tag:'Más aciertos',desc:'Como TRADING, con objetivos más cerca y filtro de volatilidad: gana más seguido, cobra menos por operación',
   info:['Temporalidad inicial: 4H','Mismas entradas que TRADING','Objetivos 0,4 / 0,8 / 1,2 × stop (TRADING: 0,75 / 1,5 / 2,25)','No entra con el DVOL de Deribit > 55 ni cayendo > 10 % en 24 h']});
+/* noviembre 2026 · GRÁFICO IA: el mismo gráfico, armado como lo ve nuestra IA. Usa las mismas medidas con las que la IA calcula
+   (EMA 21/50/200 o 9/21, RSI 14 o 7, Supertrend 10,3, Bollinger 20,2, ADX 14), prende solo los indicadores que más pesan en su modelo
+   (con su peso al lado) y siempre muestra su visión. De 1m a 30m piensa como SHOOTER y de 1h para arriba como TRADING;
+   esas dos franjas de temporalidades se pintan de verde o rojo según cómo le vienen yendo sus operaciones. */
+MODES.ia=Object.assign({},MODES.medio,{name:'GRÁFICO IA',tag:'Como lo ve la IA',desc:'El mismo gráfico pensado por la IA: sus indicadores, sus medidas y su lectura',
+  info:['De 1m a 30m piensa como SHOOTER; de 1h a 1M como TRADING','Prende los indicadores que más pesan en su modelo y muestra el peso','Franjas de temporalidad en verde o rojo según le van sus operaciones','Visión de la IA: sus operaciones y si entraría ahora'],
+  inds:['iav','ema','rsi','supertrend','bollinger','adx','cvd','vprofile','fig','macd','canal','kon','liq','esc','sop','trend']});
 let mode = 'medio';
 let tickers = {}, symbol = 'BTCUSDT', tf = MODES[mode].tf, tool = 'cursor';
 let klineWs, candles = [], loadingMore = false, noMore = false;
@@ -1153,6 +1161,7 @@ function sty(k,i,dc,dw){return mode==='p'&&CU[k]?[CU[k].c[i]||dc,CU[k].w]:[dc,dw
 const PRM={medio:{rsi:14,st:[10,3],ema:[21,50,200],bb:2},a:{rsi:14,st:[10,3],ema:[20,50,200],bb:2,bbp:20,macd:[12,26,9],adx:14},
   get x(){return PRM_X[tf]||PRM_X['5m'];},
   get tx(){return PRM.medio;},
+  get ia(){return typeof iavFam==='function'&&iavFam()==='sh'?{rsi:7,st:[10,3],ema:[9,21],bb:2,bbp:20,macd:[12,26,9],adx:14}:{rsi:14,st:[10,3],ema:[21,50,200],bb:2,bbp:20,macd:[12,26,9],adx:14};},
   get p(){const u=CU;return {rsi:u.rsi.len[0],st:[u.supertrend.len[0],u.supertrend.mult],ema:u.ema.len,bb:u.bollinger.mult,bbp:u.bollinger.len[0],macd:u.macd.len,adx:u.adx.len[0],ichi:u.ichimoku.len,srsi:u.stochrsi.len};}};
 function setNames(){const pr=PRM[mode];IND.rsi.name=`RSI (${pr.rsi})`;IND.supertrend.name=`Supertrend (${pr.st.join(',')})`;IND.ema.name=`EMA ${pr.ema.join(' / ')}`;IND.bollinger.name=`Bollinger (${pr.bbp||20},${pr.bb})`;
   IND.macd.name=`MACD (${(pr.macd||[12,26,9]).join(',')})`;IND.adx.name=`ADX / DMI (${pr.adx||14})`;IND.stochrsi.name=`Stoch RSI (${(pr.srsi||[14,14,3,3]).join(',')})`;IND.ichimoku.name=pr.ichi?`Ichimoku (${pr.ichi.join(',')})`:'Ichimoku';
@@ -1594,9 +1603,20 @@ function calcEsc0(b){const n=b.length;if(n<200)return null;const A=[];{let a=0;f
    · sus operaciones en esta moneda (en curso: entrada, stop y objetivos; cerradas: ✓ ganó / ✗ perdió), las reales y las de práctica;
    · su lectura de la última vela cerrada (4 h para TRADING; 15 o 30 min para SHOOTER): si cumple su regla de entrada, el puntaje y si entraría.
    La lectura queda fija hasta que cierra la vela siguiente. No cambia los bots ni las señales. */
+var IAWT={},IAMF='',IAMOK=0;
+const IAF2IND={r14:'rsi',r7:'rsi',adx:'adx',di:'adx',d21:'ema',d50:'ema',d200:'ema',e921:'ema',st:'supertrend',fl6:'cvd',vr:'vprofile',z:'bollinger',atrP:'bollinger',fig:'fig',mh:'macd',hl20:'canal',agF:'kon',agC:'kon'};
+function iaModeApply(force){const f=iavFam(),ok=!!(typeof IAM!=='undefined'&&IAM&&IAM[f]&&IAM[f].entry);if(!force&&IAMF===f&&IAMOK===+ok)return;IAMF=f;IAMOK=+ok;
+  const W={};if(ok)for(const [k,v] of (IAM[f].entry.imp||[])){const ind=IAF2IND[k];if(ind&&v>0)W[ind]=(W[ind]||0)+v;}
+  const tot=Object.values(W).reduce((a,b)=>a+b,0)||1,top=Object.entries(W).sort((a,b)=>b[1]-a[1]).slice(0,6);IAWT={};for(const [k,v] of top)IAWT[k]=Math.max(1,Math.round(v/tot*100));
+  active=new Set(['iav'].concat(top.length?top.map(x=>x[0]):['ema','rsi','supertrend','bollinger','adx','cvd']));setNames();try{renderChips();layout();}catch(e){}}
+function iaFamState(f){const L=((typeof IABOT!=='undefined'&&IABOT&&IABOT.ops)||[]).filter(o=>o.f===f&&o.st!=='open').sort((a,b)=>(a.closeT||a.t)-(b.closeT||b.t)).slice(-10);
+  if(L.length<3)return {c:'',txt:'todavía sin suficientes operaciones cerradas'};let mal=0;for(let i=L.length-1;i>=0&&!((L[i].pnl||0)>0);i--)mal++;
+  const w=L.filter(o=>(o.pnl||0)>0).length,net=L.reduce((a,o)=>a+(o.pnl||0),0),txt=`últimas ${L.length}: ganó ${w}, ${net>=0?'+':''}${net.toFixed(1)} USD${mal>=3?` · ${mal} pérdidas seguidas`:''}`;
+  return {c:mal>=3||net<0?'mal':w>=L.length/2&&net>0?'bien':'',txt};}
 var IAV={k:'',busy:0,r:null};
 function iavFam(){return TF_SH.includes(tf)?'sh':'tr';}
-async function iavTick(){if(!active.has('iav')||mode==='a'||IAV.busy)return;if(!IABOT&&!IABOT_BUSY)try{iaBotLoad().then(()=>{try{ovReq();}catch(_){}});}catch(_){}
+async function iavTick(){if(mode==='ia'){try{if(!IAMOK&&IAM){iaModeApply(true);calcInd(true);}}catch(_){}if(!IABOT&&!IABOT_BUSY)try{iaBotLoad().then(()=>{try{renderTfs();ovReq();}catch(_){}});}catch(_){}}
+  if(!active.has('iav')||mode==='a'||IAV.busy)return;if(!IABOT&&!IABOT_BUSY)try{iaBotLoad().then(()=>{try{ovReq();}catch(_){}});}catch(_){}
   if(!IAM||!window.IA)return;const f=iavFam(),mtf=f==='sh'?(tf==='30m'?'30m':'15m'):'4h',ms=TF_MS[mtf],s=symbol,k=s+'|'+mtf+'|'+Math.floor(Date.now()/ms);if(IAV.k===k)return;
   const E=IAM[f]&&IAM[f].entry;if(!E||!E.model){IAV.k=k;IAV.r={f,mtf,none:'La IA todavía no tiene modelo para '+(f==='sh'?'SHOOTER':'TRADING')+'.'};return;}
   IAV.busy=1;try{const b=(await kl(s,mtf,300)).slice(0,-1);if(s!==symbol)return;if(b.length<220){IAV.k=k;IAV.r={f,mtf,none:'Pocas velas para que la IA lea esta moneda.'};return;}
@@ -2138,7 +2158,7 @@ chart.subscribeCrosshairMove(p=>{
 /* ---- barra de indicadores ---- */
 /* las 3 temporalidades donde más acertó cada indicador (herramientas/investigacion-temporalidades.js, 15 criptos; acierto = +1,5 ATR antes que −1,5 ATR; al azar 50 %) */
 const IND_TF={"trend":[["1D",52],["4h",50],["1h",50]],"sop":[["4h",50],["12h",50],["15m",50]],"cvd":[["4h",52],["1h",51],["12h",51]],"stochrsi":[["1S",56],["15m",50],["4h",49]],"canal":[["1S",56],["15m",50],["12h",49]],"smc":[["15m",50],["12h",50],["4h",50]],"ema":[["1D",56],["4h",52],["12h",51]],"bollinger":[["1S",55],["4h",50],["15m",50]],"kon":[["1S",59],["12h",54],["4h",51]],"vwap":[["1D",52],["12h",52],["4h",51]],"supertrend":[["1D",53],["12h",52],["4h",51]],"ichimoku":[["12h",56],["4h",55],["1D",53]],"rsi":[["12h",50],["15m",49],["4h",48]],"adx":[["1D",50],["4h",50],["1h",50]],"fib":[["4h",50],["1h",49],["15m",49]],"div":[["12h",52],["4h",51],["1D",51]],"cap":[["1D",73]],"esc":[["15m",99],["1h",99],["4h",99]]};
-const indTf=k=>{if(k==='esc')return '<small class="ind-tf" title="Qué tan bien se cumplieron las probabilidades fuera de la muestra (error medio en puntos): 15 min 0,6 · 1 h 1,1 · 4 h 1,3 · 1 día 3,6"><span class="tf-ok">15m · 1h · 4h</span></small>';const L=IND_TF[k];return L?`<small class="ind-tf" title="Temporalidades donde más acertó en las pruebas (de mayor a menor). Acierto = el precio fue 1,5 ATR a favor antes que 1,5 ATR en contra; al azar da 50 %. Por debajo de 55 % (en gris) la diferencia con el azar es chica y puede ser ruido.">${L.map(([t,v])=>`<span class="${v>=55?'tf-ok':'tf-flojo'}">${t} ${v}%</span>`).join(' · ')}</small>`:'';};
+const indTf=k=>{if(mode==='ia'&&typeof IAWT!=='undefined'&&IAWT[k])return `<small class="ind-tf tf-ok" title="Cuánto pesa en el modelo de la IA (${iavFam()==='sh'?'SHOOTER':'TRADING'})">peso IA ${IAWT[k]} %</small>`;if(k==='esc')return '<small class="ind-tf" title="Qué tan bien se cumplieron las probabilidades fuera de la muestra (error medio en puntos): 15 min 0,6 · 1 h 1,1 · 4 h 1,3 · 1 día 3,6"><span class="tf-ok">15m · 1h · 4h</span></small>';const L=IND_TF[k];return L?`<small class="ind-tf" title="Temporalidades donde más acertó en las pruebas (de mayor a menor). Acierto = el precio fue 1,5 ATR a favor antes que 1,5 ATR en contra; al azar da 50 %. Por debajo de 55 % (en gris) la diferencia con el azar es chica y puede ser ruido.">${L.map(([t,v])=>`<span class="${v>=55?'tf-ok':'tf-flojo'}">${t} ${v}%</span>`).join(' · ')}</small>`:'';};
 function renderChips(){
   const M=MODES[mode];
   $('inds').classList.toggle('hide',!M.inds.length);
@@ -2173,8 +2193,8 @@ function fitView(){const n=MODES[mode].bars;chart.timeScale().setVisibleLogicalR
 /* noviembre 2026: un solo gráfico de cripto de 1m a 1M. De 1m a 30m usa por dentro los ajustes de SHOOTER (RSI 7, EMA 9/21, VWAP, Bollinger) y de 1h para arriba los de TRADING.
    Los bots y sus señales (TRADING, TRADING X, SHOOTER) no cambian. */
 const TF_SH=['1m','3m','5m','15m','30m'],TF_CR=TF_SH.concat(['1h','2h','4h','8h','12h','1d','1w','1M']);var XBACK='medio';
-const TF_MODE={medio:TF_CR,tx:TF_CR,x:TF_CR,p:['1h','2h','4h','8h','12h','1d','1w','1M'],a:['1h','2h','4h','1d','1w','1M']};
-function applyMode(m){try{VERSEL=null;VERBOX=false;}catch(_){}setTimeout(()=>{try{rsiRender();}catch(e){}},80);
+const TF_MODE={medio:TF_CR,tx:TF_CR,x:TF_CR,ia:TF_CR,p:['1h','2h','4h','8h','12h','1d','1w','1M'],a:['1h','2h','4h','1d','1w','1M']};
+function applyMode(m){if(m==='ia')IAMF='';try{VERSEL=null;VERBOX=false;}catch(_){}setTimeout(()=>{try{rsiRender();}catch(e){}},80);
   const wasA=mode==='a';mode=m;const M=MODES[m];if(typeof pilRender==='function')setTimeout(pilRender,0);
   if((m==='a')!==wasA&&typeof switchMarket==='function')switchMarket(m==='a');
   setNames();
@@ -2202,7 +2222,7 @@ function showStart(){
   $('start').classList.remove('hide');
 }
 $('cards').onclick=e=>{const c=e.target.closest('[data-m]');if(!c)return;$('start').classList.add('hide');applyMode(c.dataset.m);};
-$('modeSeg').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b||b.dataset.mode===mode)return;if(b.dataset.mode==='medio'&&mode!=='a')return;applyMode(b.dataset.mode);};
+$('modeSeg').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b||b.dataset.mode===mode)return;if(b.dataset.mode==='medio'&&['tx','x','p'].includes(mode))return;applyMode(b.dataset.mode);};
 
 /* ---------- INDICADORES NUEVOS · en prueba: se muestran pero NO se usan en las señales ni en el termómetro ----------
    Libro de órdenes cerca del precio, régimen de volatilidad, sesión del mercado, parecido con BTC y calendario económico de EE. UU. */
@@ -2242,7 +2262,7 @@ async function niRender(force){const el=$('niBox');if(!el||NI.busy)return;const 
 const fmtUsd=v=>v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' mil M':v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' M':v>=1e3?Math.round(v/1e3)+' mil':Math.round(v)+'';
 setInterval(()=>niRender(),6e4);
 let CHGEN=0; // cada carga nueva del gráfico invalida las descargas de historial que quedaron en camino
-async function loadChart(){if(mode!=='a'&&mode!=='p'){const sh=TF_SH.includes(tf);if(sh&&mode!=='x'){XBACK=mode;window.__bootTf=tf;return applyMode('x');}if(!sh&&mode==='x'){window.__bootTf=tf;return applyMode(XBACK==='tx'?'tx':'medio');}}CHGEN++;
+async function loadChart(){if(mode==='ia')iaModeApply();if(mode!=='a'&&mode!=='p'&&mode!=='ia'){const sh=TF_SH.includes(tf);if(sh&&mode!=='x'){XBACK=mode;window.__bootTf=tf;return applyMode('x');}if(!sh&&mode==='x'){window.__bootTf=tf;return applyMode(XBACK==='tx'?'tx':'medio');}}CHGEN++;
   if(mode==='a')return loadChartStk();
   $('loading').textContent='Cargando…';$('loading').style.display='flex';
   setNames();if(typeof renderChips==='function')renderChips();
@@ -2315,7 +2335,7 @@ chart.timeScale().subscribeVisibleLogicalRangeChange(async r=>{
 });
 
 /* ---------- temporalidades ---------- */
-function renderTfs(){const h=TFS.filter(([v])=>TF_MODE[mode].includes(v)).map(([v,l])=>`<button class="btn${v===tf?' on':''}" data-tf="${v}">${l}</button>`).join('');$('tfs').innerHTML=h;const f=$('fsTfs');if(f)f.innerHTML=h;try{tfBtns();}catch(e){}}
+function renderTfs(){const IAm=mode==='ia',st=IAm?{sh:iaFamState('sh'),tr:iaFamState('tr')}:null;const h=TFS.filter(([v])=>TF_MODE[mode].includes(v)).map(([v,l])=>{let c='',t='';if(IAm){const f=TF_SH.includes(v)?'sh':'tr',z=st[f];c=' tfia tfia-'+f+(z.c?' tfia-'+z.c:'');t=` title="${f==='sh'?'SHOOTER':'TRADING'} de la IA: ${z.txt}"`;}return `<button class="btn${v===tf?' on':''}${c}" data-tf="${v}"${t}>${l}</button>`;}).join('');$('tfs').innerHTML=h;const f=$('fsTfs');if(f)f.innerHTML=h;try{tfBtns();}catch(e){}}
 renderTfs();
 function tfMark(){['tfs','fsTfs'].forEach(id=>{const el=$(id);if(el)[...el.children].forEach(x=>x.classList.toggle('on',x.dataset.tf===tf));});try{tfBtns();}catch(e){}}
 $('tfs').onclick=$('fsTfs').onclick=e=>{const b=e.target.closest('[data-tf]');if(!b)return;e.stopPropagation();try{$('tfPop').hidden=true;$('fsTfPop').hidden=true;}catch(_){}if(b.dataset.tf===tf)return;tf=b.dataset.tf;tfMark();loadChart();};

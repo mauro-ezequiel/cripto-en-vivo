@@ -200,6 +200,9 @@ const fs = require('fs'), { chromium } = require('playwright-core');
       r.tfs = [...$('tfs').children].map(b => b.dataset.tf).join(' ');
       $('tfs').querySelector('[data-tf="5m"]').click(); await w(3000); r.en5m = { mode, tf, rsi: IND.rsi.name, on: document.querySelector('#modeSeg .on') && document.querySelector('#modeSeg .on').textContent, velas: candles.length };
       $('tfs').querySelector('[data-tf="4h"]').click(); await w(3000); r.en4h = { mode, tf, rsi: IND.rsi.name, velas: candles.length };
+      applyMode('ia'); await w(3500); r.ia4h = { mode, tf, activos: [...active].join(','), pesos: JSON.stringify(IAWT), rsi: IND.rsi.name, on: document.querySelector('#modeSeg .on') && document.querySelector('#modeSeg .on').textContent, tfs: [...$('tfs').children].map(b => b.dataset.tf + ':' + b.className.replace(/btn|tfia/g, '').trim()).join(' ') };
+      $('tfs').querySelector('[data-tf="15m"]').click(); await w(3500); r.ia15m = { mode, tf, activos: [...active].join(','), pesos: JSON.stringify(IAWT), rsi: IND.rsi.name };
+      $('tfs').querySelector('[data-tf="4h"]').click(); await w(3000);
       active.add('iav'); calcInd(true); for (let k = 0; k < 60 && !(IAV.r && IAV.r.f === 'tr'); k++) { try { iavTick(); } catch (e) {} await w(500); }
       const R = IAV.r; r.iav = R && { f: R.f, mtf: R.mtf, d: R.d, p: R.p, thr: R.thr, none: R.none }; r.iaOps = (typeof IABOT !== 'undefined' && IABOT && IABOT.ops || []).filter(o => o.sym === 'BTCUSDT').length; return r; });
     try { await pg.locator('#chart').screenshot({ path: 'capturas/ia-vision.png', timeout: 15000 }); } catch (e) {}
