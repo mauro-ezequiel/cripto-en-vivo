@@ -850,7 +850,7 @@ input,select,textarea{border-radius:12px}
       <div class="stat">Máx 24h<b id="s-hi">—</b></div>
       <div class="stat">Mín 24h<b id="s-lo">—</b></div>
       <div class="stat">Volumen 24h (USDT)<b id="s-vol">—</b></div>
-      <div class="top-r2"><span class="seg top-modes" id="modeSeg"><button class="btn" data-mode="medio">TRADING</button><button class="btn" data-mode="tx">TRADING X</button><button class="btn" data-mode="x">SHOOTER</button><button class="btn" data-mode="a">ACCIONES</button></span>
+      <div class="top-r2"><span class="seg top-modes" id="modeSeg"><button class="btn" data-mode="medio">TRADING</button><button class="btn" data-mode="a">ACCIONES</button></span>
       <div class="signal hide" id="signal" title="Resumen de los 8 indicadores activos. No es consejo financiero."></div></div>
     </div>
     <div id="chartWrap">
@@ -1050,17 +1050,17 @@ const $ = id => document.getElementById(id);
 const MODES = {
   medio: {
     name: 'TRADING', tag: 'Por defecto',
-    desc: 'Operaciones de 4 h a 1 día o 1 semana',
-    info: ['Temporalidad inicial: 4H', 'Mapa de liquidaciones (Binance, Bybit, OKX)', 'Supertrend, EMA 21/50/200, RSI 14, ADX, CVD, Perfil de volumen, Fibonacci', 'Termómetro de tendencia 1–100 con manos grandes, funding y flujo'],
+    desc: 'De 1 minuto a 1 mes: scalping, intradía y operaciones de días',
+    info: ['Temporalidad inicial: 4H · de 1m a 30m usa los ajustes de SHOOTER (RSI 7, EMA 9/21, VWAP, Bollinger)', 'Mapa de liquidaciones (Binance, Bybit, OKX)', 'Supertrend, EMA 21/50/200, RSI 14, ADX, CVD, Perfil de volumen, Fibonacci', 'Termómetro de tendencia 1–100 con manos grandes, funding y flujo'],
     tf: '4h', bars: 200,
-    inds: ['liq','sop','esc','cap','trend','canal','supertrend','ema','vprofile','fib','smc','div','rsi','adx','cvd','kon','fig']
+    inds: ['iav','liq','sop','esc','cap','trend','canal','supertrend','ema','vprofile','fib','smc','div','rsi','adx','cvd','kon','fig']
   },
   x: {
     name: 'SHOOTER', tag: '',
     desc: 'Scalping e intradía de 1 a 30 minutos',
     info: ['Temporalidad inicial: 15m (señales en 15 y 30 min)', 'Señal: rebote tras una caída fuerte (−3 % en 1 h) con la tendencia de 1 h a favor', 'Bollinger, RSI 7, ADX, VWAP, CVD y zonas de liquidación', 'Noticias globales en el termómetro'],
     tf: '15m', bars: 180,
-    inds: ['liq','sop','esc','cap','trend','canal','bollinger','vwap','smc','div','rsi','adx','cvd','kon','fig']
+    inds: ['iav','liq','sop','esc','cap','trend','canal','bollinger','vwap','smc','div','rsi','adx','cvd','kon','fig']
   },
   p: {
     name: 'PERSONALIZADO', tag: 'Tus ajustes',
@@ -1180,7 +1180,8 @@ const IND = {
   smc:       {name:'Zonas Smart Money (FVG y order blocks)', color:'#9575cd', pane:false},
   div:       {name:'Divergencias de RSI', color:'#ffca28', pane:false},
   cap:       {name:'Capitulación (rebote · vela diaria)', color:'#00e676', pane:false},
-  esc:       {name:'Escalones de probabilidad', color:'#20b26c', pane:false}
+  esc:       {name:'Escalones de probabilidad', color:'#20b26c', pane:false},
+  iav:       {name:'🧠 Visión de la IA', color:'#8c9eff', pane:false}
 };
 let active = new Set();
 let C = {}; // resultados calculados (arrays alineados con candles)
@@ -1588,6 +1589,47 @@ function calcEsc0(b){const n=b.length;if(n<200)return null;const A=[];{let a=0;f
   const U=[],D=[];for(let i=20;i<n-ESC_H;i++){const a=A[i];if(!a)continue;let hh=-Infinity,ll=Infinity;for(let j=i+1;j<=i+ESC_H;j++){if(b[j].high>hh)hh=b[j].high;if(b[j].low<ll)ll=b[j].low;}U.push((hh-b[i].close)/a);D.push((b[i].close-ll)/a);}
   if(U.length<150)return null;U.sort((x,y)=>x-y);D.sort((x,y)=>x-y);const q=(L,p)=>L[Math.min(L.length-1,Math.max(0,Math.floor((1-p/100)*(L.length-1))))];
   const c=b[n-1].close,a=A[n-1];return{c,a,t:b[n-1].time,n:U.length,up:ESC_P.map(p=>({p,v:c+q(U,p)*a})),dn:ESC_P.map(p=>({p,v:c-q(D,p)*a}))};}
+/* VISIÓN DE LA IA EN EL GRÁFICO (noviembre 2026).
+   Dibuja lo mismo que hace la IA en el bot 24 h, con sus mismas reglas y su mismo modelo:
+   · sus operaciones en esta moneda (en curso: entrada, stop y objetivos; cerradas: ✓ ganó / ✗ perdió), las reales y las de práctica;
+   · su lectura de la última vela cerrada (4 h para TRADING; 15 o 30 min para SHOOTER): si cumple su regla de entrada, el puntaje y si entraría.
+   La lectura queda fija hasta que cierra la vela siguiente. No cambia los bots ni las señales. */
+var IAV={k:'',busy:0,r:null};
+function iavFam(){return TF_SH.includes(tf)?'sh':'tr';}
+async function iavTick(){if(!active.has('iav')||mode==='a'||IAV.busy)return;if(!IABOT&&!IABOT_BUSY)try{iaBotLoad().then(()=>{try{ovReq();}catch(_){}});}catch(_){}
+  if(!IAM||!window.IA)return;const f=iavFam(),mtf=f==='sh'?(tf==='30m'?'30m':'15m'):'4h',ms=TF_MS[mtf],s=symbol,k=s+'|'+mtf+'|'+Math.floor(Date.now()/ms);if(IAV.k===k)return;
+  const E=IAM[f]&&IAM[f].entry;if(!E||!E.model){IAV.k=k;IAV.r={f,mtf,none:'La IA todavía no tiene modelo para '+(f==='sh'?'SHOOTER':'TRADING')+'.'};return;}
+  IAV.busy=1;try{const b=(await kl(s,mtf,300)).slice(0,-1);if(s!==symbol)return;if(b.length<220){IAV.k=k;IAV.r={f,mtf,none:'Pocas velas para que la IA lea esta moneda.'};return;}
+    const P=IA.prep(b),j=b.length-1,c=b[j].close;let d=0;
+    if(f==='tr'){const st=P.st[j];if(st&&P.e200[j]!=null&&Math.sign(P.e21[j]-P.e50[j])===st&&Math.sign(c-P.e200[j])===st)d=st;if(d<0&&!cycFall(Date.now()))d=0;}
+    else{const z=P.bs[j]?(c-P.bm[j])/P.bs[j]:0;if(z<=-1.8&&P.r7[j]!=null&&P.r7[j]<=35)d=1;}
+    const thr=Math.max(E.thr||0,(IAM.vivo&&IAM.vivo[f]&&IAM.vivo[f].thr)||0),thrP=(E.thr||0)*.85,r={f,mtf,t:b[j].t+ms,c,d,thr,thrP};
+    if(d){let bs=0;try{const bb=(await kl('BTCUSDT',mtf,80)).slice(0,-1),e=IA._.ema(bb.map(x=>x.close),50);bs=bb.at(-1).close>e.at(-1)?1:-1;}catch(_){}
+      const x=IA.entryX(P,j,d,bs),pp=IA.predict(E.model,x),C=f==='sh'?{a:4,r:.25,cap:.05}:{a:3,r:.75,cap:.036},sl=Math.min(C.cap,Math.max(.004,C.a*(P.atr[j]||0)/c));
+      Object.assign(r,{p:pp,why:IA.explain(E.model,x,IA.ENTRY_F).slice(0,3),stop:c*(1-d*sl),tps:[1,2,3].map(q=>c*(1+d*q*C.r*sl))});}
+    IAV.k=k;IAV.r=r;}catch(e){}finally{IAV.busy=0;try{ovReq();}catch(_){}}}
+setInterval(()=>{try{iavTick();}catch(_){}},3e4);
+function iavIdx(tms){const L=candles;let lo=0,hi=L.length-1;if(!L.length||tms<L[0].t)return null;while(lo<hi){const m=(lo+hi+1)>>1;if(L[m].t<=tms)lo=m;else hi=m-1;}return lo;}
+function drawIav(ctx,from,to,X,Y,paneW){if(mode==='a')return;setTimeout(()=>{try{iavTick();}catch(_){}},0);
+  const fam=iavFam(),ops=((typeof IABOT!=='undefined'&&IABOT&&IABOT.ops)||[]).filter(o=>o.sym===symbol&&o.f===fam);
+  ctx.save();ctx.font='600 11px system-ui,sans-serif';ctx.textBaseline='middle';
+  const line=(x0,y,col,dash,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w||1.3;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(paneW-4,y);ctx.stroke();ctx.setLineDash([]);};
+  const tag=(x,y,t,col)=>{const tw=ctx.measureText(t).width+8;x=Math.min(x,paneW-tw-60);ctx.fillStyle='rgba(10,12,30,.82)';ctx.fillRect(x,y-8,tw,16);ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(t,x+4,y);};
+  let win=0,n=0;
+  for(const o of ops){const i=iavIdx(o.t-1);if(i==null)continue;const x=X(i);if(o.st!=='open'){n++;if((o.pnl||0)>0)win++;}
+    if(x==null||i<from-2||i>to+2){continue;}const y=Y(o.entry);if(y==null)continue;
+    if(o.st==='open'){line(x,y,'rgba(220,225,255,.9)',[6,4]);const ys=Y(o.stop);if(ys!=null)line(x,ys,'rgba(239,69,74,.85)',[3,3]);(o.tps||[]).forEach((v,q)=>{const yt=Y(v);if(yt!=null){line(x,yt,`rgba(32,178,108,${.9-q*.2})`,[3,3]);if(q===0)tag(x+4,yt,'🧠 obj 1 '+fp(v,symbol),'#20b26c');}});
+      tag(x+4,y,`🧠 IA ${o.dir>0?'LONG':'SHORT'} en curso${o.pr?' (práctica)':''} · ${Math.round((o.p||0)*100)} %`,'#c5cae9');if(ys!=null)tag(x+4,ys,'stop '+fp(o.stop,symbol),'#ef454a');}
+    else{const ok=(o.pnl||0)>0;ctx.globalAlpha=o.pr?.55:1;ctx.fillStyle=ok?'#20b26c':'#ef454a';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='700 9px system-ui,sans-serif';ctx.fillText(ok?'✓':'✗',x,y+.5);ctx.font='600 11px system-ui,sans-serif';ctx.globalAlpha=1;}}
+  const R=IAV.r,nm=fam==='sh'?'SHOOTER':'TRADING';let t;
+  if(!IAM)t='🧠 IA: cargando su modelo…';else if(!R||R.f!==fam)t='🧠 IA: leyendo la última vela cerrada…';else if(R.none)t='🧠 IA: '+R.none;
+  else if(!R.d)t=`🧠 IA ${nm} (velas de ${R.mtf}): sin entrada · no cumple su regla (${fam==='sh'?'caída fuerte con RSI 7 ≤ 35':'tendencia alineada con EMA 21/50/200 y Supertrend'})`;
+  else{const pp=Math.round(R.p*100),ent=R.p>=R.thr,pr=!ent&&R.p>=R.thrP;t=`🧠 IA ${nm} (${R.mtf}): ${R.d>0?'LONG':'SHORT'} · puntaje ${pp} % (entra desde ${Math.round(R.thr*100)} %) → ${ent?'ENTRARÍA':pr?'solo en práctica':'no entraría'}`;
+    if(ent||pr){const x0=X(candles.length-1)??paneW-160,y=Y(R.c),ys=Y(R.stop);if(y!=null)line(x0,y,'rgba(140,158,255,.9)',[2,3]);if(ys!=null){line(x0,ys,'rgba(239,69,74,.6)',[2,3]);tag(x0+4,ys,'stop '+fp(R.stop,symbol),'#ef454a');}
+      R.tps.forEach((v,q)=>{const yt=Y(v);if(yt!=null){line(x0,yt,'rgba(32,178,108,.6)',[2,3]);tag(x0+4,yt,`obj ${q+1} `+fp(v,symbol),'#20b26c');}});}}
+  ctx.textAlign='left';ctx.font='600 11px system-ui,sans-serif';ctx.fillStyle='#8c9eff';ctx.fillText(t,10,40);
+  ctx.fillStyle='rgba(200,200,200,.7)';ctx.font='11px system-ui,sans-serif';ctx.fillText(n?`IA en ${symbol.replace('USDT','')} (${nm}): ganó ${win} de ${n} cerradas · ✓/✗ en el gráfico · fija hasta que cierra la vela`:`IA en ${symbol.replace('USDT','')} (${nm}): todavía sin operaciones cerradas · fija hasta que cierra la vela`,10,56);
+  ctx.restore();}
 function drawEsc(ctx,from,to,X,Y,paneW){const E=C.esc;if(!E)return;const n=candles.length,x0=Math.max(0,Math.min(paneW-150,(X(n-2)??paneW-150)));
   ctx.font='600 11px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='right';
   for(const [L,col,rgb] of [[E.up,'#20b26c','32,178,108'],[E.dn,'#ef454a','239,69,74']])L.forEach((z,k)=>{const y=Y(z.v);if(y==null)return;const al=.35+.65*z.p/100;
@@ -1697,6 +1739,7 @@ function drawInd(ctx,w,h){
     if(active.has('div'))drawDiv(ctx,from,to,X,Y);
     if(active.has('cap'))drawCap(ctx,from,to,X,Y,paneW);
     if(active.has('esc'))drawEsc(ctx,from,to,X,Y,paneW);
+    if(active.has('iav'))try{drawIav(ctx,from,to,X,Y,paneW);}catch(e){}
     if(active.has('fib')){
       const up=loI<hiI,LV=[[0,'#9e9e9e'],[.236,'#ef454a'],[.382,'#ff9800'],[.5,'#4caf50'],[.618,'#e040fb'],[.786,'#29b6f6'],[1,'#9e9e9e']];
       lastFib={up,hi,lo};const x0=X(Math.min(hiI,loI));
@@ -2127,7 +2170,10 @@ function chartKick(){if(!candles.length||!$('chart').clientWidth)return;try{if(!
 function chartKicks(){[400,1200,2500,5000].forEach(ms=>setTimeout(chartKick,ms));}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chartKicks();});window.addEventListener('pageshow',chartKicks);window.addEventListener('focus',()=>setTimeout(chartKick,300));
 function fitView(){const n=MODES[mode].bars;chart.timeScale().setVisibleLogicalRange({from:candles.length-n,to:candles.length+(active.has('ichimoku')?30:active.has('trend')?16:8)});series.priceScale().applyOptions({autoScale:true});}
-const TF_MODE={medio:['1h','2h','4h','8h','12h','1d','1w','1M'],tx:['1h','2h','4h','8h','12h','1d','1w','1M'],x:['1m','3m','5m','15m','30m'],p:['1h','2h','4h','8h','12h','1d','1w','1M'],a:['1h','2h','4h','1d','1w','1M']};
+/* noviembre 2026: un solo gráfico de cripto de 1m a 1M. De 1m a 30m usa por dentro los ajustes de SHOOTER (RSI 7, EMA 9/21, VWAP, Bollinger) y de 1h para arriba los de TRADING.
+   Los bots y sus señales (TRADING, TRADING X, SHOOTER) no cambian. */
+const TF_SH=['1m','3m','5m','15m','30m'],TF_CR=TF_SH.concat(['1h','2h','4h','8h','12h','1d','1w','1M']);var XBACK='medio';
+const TF_MODE={medio:TF_CR,tx:TF_CR,x:TF_CR,p:['1h','2h','4h','8h','12h','1d','1w','1M'],a:['1h','2h','4h','1d','1w','1M']};
 function applyMode(m){try{VERSEL=null;VERBOX=false;}catch(_){}setTimeout(()=>{try{rsiRender();}catch(e){}},80);
   const wasA=mode==='a';mode=m;const M=MODES[m];if(typeof pilRender==='function')setTimeout(pilRender,0);
   if((m==='a')!==wasA&&typeof switchMarket==='function')switchMarket(m==='a');
@@ -2137,10 +2183,11 @@ function applyMode(m){try{VERSEL=null;VERBOX=false;}catch(_){}setTimeout(()=>{tr
   try{if(saved&&!saved.includes('canal')&&!localStorage.getItem('cv_cn_'+m)){saved.push('canal');localStorage.setItem('cv_cn_'+m,'1');localStorage.setItem('cv_ind4_'+m,JSON.stringify(saved));}}catch(e){}
   try{if(saved&&!saved.includes('kon')&&!localStorage.getItem('cv_kon_'+m)){saved.push('kon');localStorage.setItem('cv_kon_'+m,'1');localStorage.setItem('cv_ind4_'+m,JSON.stringify(saved));}}catch(e){}
   try{if(saved&&!saved.includes('cap')&&M.inds.includes('cap')&&!localStorage.getItem('cv_cap_'+m)){saved.push('cap');localStorage.setItem('cv_cap_'+m,'1');localStorage.setItem('cv_ind4_'+m,JSON.stringify(saved));}}catch(e){}
+  try{if(saved&&!saved.includes('iav')&&M.inds.includes('iav')&&!localStorage.getItem('cv_iav_'+m)){saved.push('iav');localStorage.setItem('cv_iav_'+m,'1');localStorage.setItem('cv_ind4_'+m,JSON.stringify(saved));}}catch(e){}
   try{if(saved&&!saved.includes('esc')&&M.inds.includes('esc')&&!localStorage.getItem('cv_esc_'+m)){saved.push('esc');localStorage.setItem('cv_esc_'+m,'1');localStorage.setItem('cv_ind4_'+m,JSON.stringify(saved));}}catch(e){}
   active=new Set((indUser()||saved||(M.def||M.inds).filter(k=>k!=='fig')).filter(k=>M.inds.includes(k))); // las figuras arrancan apagadas: se prenden desde Indicadores
   renderChips();layout();
-  document.querySelectorAll('#modeSeg [data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  document.querySelectorAll('#modeSeg [data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m||(b.dataset.mode==='medio'&&(m==='tx'||m==='x'||m==='p'))));
   tf=(window.__bootTf&&TF_MS[window.__bootTf]&&TF_MODE[m].includes(window.__bootTf))?window.__bootTf:M.tf;window.__bootTf=null;
   renderTfs();
   try{localStorage.setItem('cv_mode',m)}catch(e){}
@@ -2148,13 +2195,14 @@ function applyMode(m){try{VERSEL=null;VERBOX=false;}catch(_){}setTimeout(()=>{tr
 }
 function showStart(){
   let last='medio';try{last=localStorage.getItem('cv_mode')||'medio';if(last==='p'){last='medio';localStorage.setItem('cv_mode','medio');}}catch(e){}
-  $('cards').innerHTML=Object.entries(MODES).map(([k,M])=>`<button class="card${k===last?' def':''}" data-m="${k}">
+  if(last==='tx'||last==='x')last='medio';
+  $('cards').innerHTML=Object.entries(MODES).filter(([k])=>k!=='tx'&&k!=='x').map(([k,M])=>`<button class="card${k===last?' def':''}" data-m="${k}">
     <b>${M.name}${M.tag?`<span class="tag">${M.tag}</span>`:''}</b><small>${M.desc}</small>
     <ul>${M.info.map(i=>`<li>${i}</li>`).join('')}</ul></button>`).join('');
   $('start').classList.remove('hide');
 }
 $('cards').onclick=e=>{const c=e.target.closest('[data-m]');if(!c)return;$('start').classList.add('hide');applyMode(c.dataset.m);};
-$('modeSeg').onclick=e=>{const b=e.target.closest('[data-mode]');if(b&&b.dataset.mode!==mode)applyMode(b.dataset.mode);};
+$('modeSeg').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b||b.dataset.mode===mode)return;if(b.dataset.mode==='medio'&&mode!=='a')return;applyMode(b.dataset.mode);};
 
 /* ---------- INDICADORES NUEVOS · en prueba: se muestran pero NO se usan en las señales ni en el termómetro ----------
    Libro de órdenes cerca del precio, régimen de volatilidad, sesión del mercado, parecido con BTC y calendario económico de EE. UU. */
@@ -2194,7 +2242,7 @@ async function niRender(force){const el=$('niBox');if(!el||NI.busy)return;const 
 const fmtUsd=v=>v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' mil M':v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' M':v>=1e3?Math.round(v/1e3)+' mil':Math.round(v)+'';
 setInterval(()=>niRender(),6e4);
 let CHGEN=0; // cada carga nueva del gráfico invalida las descargas de historial que quedaron en camino
-async function loadChart(){CHGEN++;
+async function loadChart(){if(mode!=='a'&&mode!=='p'){const sh=TF_SH.includes(tf);if(sh&&mode!=='x'){XBACK=mode;window.__bootTf=tf;return applyMode('x');}if(!sh&&mode==='x'){window.__bootTf=tf;return applyMode(XBACK==='tx'?'tx':'medio');}}CHGEN++;
   if(mode==='a')return loadChartStk();
   $('loading').textContent='Cargando…';$('loading').style.display='flex';
   setNames();if(typeof renderChips==='function')renderChips();
@@ -6614,7 +6662,7 @@ const TL={ // lecciones: t título, g grupo, b qué es, h cómo usarlo para entr
  sop:{g:'Indicadores',t:'🧱 Soportes y resistencias fuertes',ind:'sop',b:'Estudia todas las velas de la temporalidad elegida y marca los niveles donde el precio llegó varias veces y se frenó: soportes (verde, debajo del precio) y resistencias (rojo, arriba). Cuenta los toques y los falsos quiebres (la mecha pasa pero la vela vuelve). Más grueso = más fuerte.',h:['Un soporte con muchos toques es buen lugar para buscar LONG; si se quiebra con cierre, suele volverse resistencia.','Poné el stop un poco más allá de la franja, no justo en la línea: los falsos quiebres barren esos stops.'],x:[]},
  vprofile:{g:'Indicadores',t:'📊 Perfil de volumen',ind:'vprofile',b:'Barras horizontales con el volumen operado en cada precio. El nivel con más volumen (POC) actúa como imán y soporte o resistencia.',h:['Zonas de mucho volumen frenan el precio: buenos lugares para entrar o tomar ganancia.','Zonas de poco volumen se atraviesan rápido: no pongas el stop en el medio de una.'],x:['q_vp']},
  smc:{g:'Indicadores',t:'🟪 Zonas Smart Money',ind:'smc',b:'FVG: huecos que dejó un movimiento muy rápido; el precio suele volver a llenarlos. Order block: la última vela en contra antes de un impulso fuerte; suele frenar al precio cuando vuelve.',h:['Verde / violeta = zona de compra (soporte). Rojo / naranja = zona de venta (resistencia).','Sirven para ubicar la entrada o el stop, no para entrar solas.'],x:[]},
- esc:{g:'Indicadores',t:'🪜 Escalones de probabilidad',ind:'esc',b:'Marca escalones arriba (verdes) y abajo (rojos) desde el precio de ahora, con la probabilidad de que el precio LLEGUE a cada uno en las próximas 12 velas. Sale de la historia de esta misma moneda y temporalidad: por ejemplo "65 %" quiere decir que, en el pasado, el precio llegó hasta ahí 65 de cada 100 veces.',h:['Probado fuera de la muestra en 20 criptos: lo prometido se cumplió casi exacto en 15 min (error medio 0,6 puntos) y 1 h (1,1); en 4 h 1,3 y en 1 día 3,6 (ahí pesa más si el mercado viene en tendencia).','Dice hasta dónde suele llegar, NO que el precio vaya a frenar ahí: eso lo medimos con soportes, volumen y números redondos y no tiene ventaja.','Los dos lados se miran por separado: que el verde de 50 % y el rojo de 50 % sean igual de probables no dice cuál pasa primero.'],x:[]},
+ esc:{g:'Indicadores',t:'🪜 Escalones de probabilidad',ind:'esc',b:'Marca escalones arriba (verdes) y abajo (rojos) desde el cierre de la última vela (quedan fijos hasta que cierra la vela siguiente), con la probabilidad de que el precio LLEGUE a cada uno en las próximas 12 velas. Sale de la historia de esta misma moneda y temporalidad: por ejemplo "65 %" quiere decir que, en el pasado, el precio llegó hasta ahí 65 de cada 100 veces.',h:['Probado fuera de la muestra en 20 criptos: lo prometido se cumplió casi exacto en 15 min (error medio 0,6 puntos) y 1 h (1,1); en 4 h 1,3 y en 1 día 3,6 (ahí pesa más si el mercado viene en tendencia).','Dice hasta dónde suele llegar, NO que el precio vaya a frenar ahí: eso lo medimos con soportes, volumen y números redondos y no tiene ventaja.','Los dos lados se miran por separado: que el verde de 50 % y el rojo de 50 % sean igual de probables no dice cuál pasa primero.'],x:[]},
  cap:{g:'Indicadores',t:'🟩 Capitulación (rebote)',ind:'cap',b:'Indicador propio de CRIPTO-LIVE. Marca la vela DIARIA donde el pánico se agota: RSI 14 por debajo de 30, el precio muy por debajo de su promedio (Bollinger −1,5) y una mecha larga abajo (los compradores la levantaron desde el mínimo). Probado en 30 criptos de 2020 a 2026: 73 % de las veces el precio subió 1,5 ATR antes de bajar 1,5 ATR (lo normal es 50 %); en el peor año, 65 %. Ojo: salió de comparar unas 700 combinaciones, son solo 155 señales y no descuenta comisiones, así que en vivo probablemente acierte menos. Desde el 17/11/2026 se anota cada señal real para medirlo.',h:['Aparece poco: unas 2 o 3 veces por año en cada moneda. Funciona en vela de 1 día y en cripto; en 4 h o 12 h no sirve.','Las líneas punteadas son el objetivo (+1,5 ATR, verde) y el stop (−1,5 ATR, rojo). No acierta siempre: 1 de cada 4 sale mal, usá stop.'],x:[]},
  div:{g:'Indicadores',t:'🟨 Divergencias de RSI',ind:'div',b:'El precio hace un mínimo (o máximo) nuevo, pero el RSI no lo acompaña: el movimiento pierde fuerza y puede girar.',h:['div ▲ verde: la caída pierde fuerza (posible rebote).','div ▼ roja: la suba pierde fuerza. Aparecen 3 velas después del giro, para confirmarlo.'],x:[]},
  fib:{g:'Indicadores',t:'🌀 Fibonacci automático',ind:'fib',b:'Marca retrocesos de la última gran onda: 38,2 %, 50 % y 61,8 % son los más usados.',h:['En tendencia, esperá que el precio retroceda a 50–61,8 % y entrá a favor con el stop debajo del 78,6 %.','Si rompe el 78,6 %, la onda probablemente terminó.'],x:['q_fib']},

@@ -194,6 +194,16 @@ const fs = require('fs'), { chromium } = require('playwright-core');
         return { sym: $('sym').textContent, nombre: $('symNm').textContent, precio: $('px').textContent, cambio: $('pxCh').textContent, lista: rows }; }, [m, sy]);
       if (sy !== 'GGAL.BA') try { await pg.screenshot({ path: `capturas/encabezado-${sy}.png`, clip: { x: 0, y: 0, width: 412, height: 520 } }); } catch (e) {} }
     info.push({ encabezado: out }); } catch (e) { info.push({ encabezado_error: e.message.slice(0, 200) }); }
+  /* gráfico unificado (1m a 1M en TRADING) y visión de la IA */
+  try { const out = await pg.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); const r = {}; applyMode('medio'); setView('main'); if (symbol !== 'BTCUSDT') select('BTCUSDT'); await w(2500);
+      r.botones = [...document.querySelectorAll('#modeSeg [data-mode]')].map(b => b.textContent + (b.classList.contains('on') ? '*' : ''));
+      r.tfs = [...$('tfs').children].map(b => b.dataset.tf).join(' ');
+      $('tfs').querySelector('[data-tf="5m"]').click(); await w(3000); r.en5m = { mode, tf, rsi: IND.rsi.name, on: document.querySelector('#modeSeg .on') && document.querySelector('#modeSeg .on').textContent, velas: candles.length };
+      $('tfs').querySelector('[data-tf="4h"]').click(); await w(3000); r.en4h = { mode, tf, rsi: IND.rsi.name, velas: candles.length };
+      active.add('iav'); calcInd(true); for (let k = 0; k < 60 && !(IAV.r && IAV.r.f === 'tr'); k++) { try { iavTick(); } catch (e) {} await w(500); }
+      const R = IAV.r; r.iav = R && { f: R.f, mtf: R.mtf, d: R.d, p: R.p, thr: R.thr, none: R.none }; r.iaOps = (typeof IABOT !== 'undefined' && IABOT && IABOT.ops || []).filter(o => o.sym === 'BTCUSDT').length; return r; });
+    try { await pg.locator('#chart').screenshot({ path: 'capturas/ia-vision.png', timeout: 15000 }); } catch (e) {}
+    info.push({ unificado: out }); } catch (e) { info.push({ unificado_error: e.message.slice(0, 200) }); }
   /* Mis listas: % del día y RSI de acciones que no están en la planilla */
   try { info.push({ listas: await pg.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); applyMode('a'); for (let k = 0; k < 40 && !stkReady; k++) await w(500);
       for (const x of ['BTCUSDT', 'NVDA', 'HUT', 'OKLO', 'GGAL.BA']) favs.add(x); LSTOPEN.fav = 1; LSTTF.fav = '4h'; drawer(true); for (let k = 0; k < 40; k++) { lstRender(); const t = [...document.querySelectorAll('#drwLists .lst-r')].map(r => r.textContent); if (t.length >= 5 && !t.some(x => /RSI …/.test(x))) break; await w(500); }
