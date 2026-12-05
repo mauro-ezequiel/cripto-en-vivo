@@ -213,6 +213,10 @@ const fs = require('fs'), { chromium } = require('playwright-core');
     for (const v of ['main', 'cic', 'sig', 'pil']) { try { await pg.evaluate(v => setView(v), v); await pg.waitForTimeout(1500); await pg.screenshot({ path: `capturas/vista-${v}.png`, fullPage: true, timeout: 20000 }); } catch (e) {} }
     try { await pg.evaluate(() => setView('main')); await pg.locator('#riskBox').screenshot({ path: 'capturas/riesgo.png', timeout: 8000 }); } catch (e) {}
     info.push({ tormenta: out }); } catch (e) { info.push({ tormenta_error: e.message.slice(0, 200) }); }
+  try { const out = await pg.evaluate(() => { setView('pil'); ESTR.px = '45000'; $('estrBox').open = true; estrRender(); $('calBox').open = true; calRender(); $('fondBox').open = true; fondRender();
+      return { pasos: document.querySelectorAll('.estr-s').length, dias: document.querySelectorAll('.cal-d').length, hoy: $('calHoy').innerText.slice(0, 80), fondeo: !!$('fondCta') }; });
+    try { await pg.locator('#pilBox').screenshot({ path: 'capturas/pilotear-plan.png', timeout: 10000 }); } catch (e) {}
+    info.push({ estrategia: out }); } catch (e) { info.push({ estrategia_error: e.message.slice(0, 200) }); }
   /* Mis listas: % del día y RSI de acciones que no están en la planilla */
   try { info.push({ listas: await pg.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); applyMode('a'); for (let k = 0; k < 40 && !stkReady; k++) await w(500);
       for (const x of ['BTCUSDT', 'NVDA', 'HUT', 'OKLO', 'GGAL.BA']) favs.add(x); LSTOPEN.fav = 1; LSTTF.fav = '4h'; drawer(true); for (let k = 0; k < 40; k++) { lstRender(); const t = [...document.querySelectorAll('#drwLists .lst-r')].map(r => r.textContent); if (t.length >= 5 && !t.some(x => /RSI …/.test(x))) break; await w(500); }
