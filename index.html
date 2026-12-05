@@ -675,6 +675,11 @@ body.fs-on .mnav,.lqx.big~.mnav{display:none!important}
 .pil-trash{position:absolute;top:0;right:0;bottom:0;width:78px;z-index:0;border:0;border-radius:14px;background:#ef454a;color:#fff;font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:0;pointer-events:none;transition:opacity .15s;cursor:pointer}
 .pil-trash small{font-size:11px;font-weight:700}.pil-sw.on .pil-trash,.pil-sw.drag .pil-trash{opacity:1}.pil-sw.on .pil-trash{pointer-events:auto}
 .pil-undo{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;background:#2a2f3d;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.5);display:flex;gap:12px;align-items:center;white-space:nowrap}.pil-undo[hidden]{display:none}.pil-undo button{background:none;border:0;color:#f0b90b;font-weight:800;font-size:14px;cursor:pointer}
+.torm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;position:relative;border-radius:12px;padding:10px 34px 10px 12px;margin:8px 0;font-size:12.5px;line-height:1.4}.torm b{font-size:14px}
+.torm2{background:rgba(239,69,74,.16);border:1px solid #ef454a;color:#ffd0d2}.torm1{background:rgba(240,185,11,.12);border:1px solid #f0b90b;color:#ffe9a8}.torm-x{position:absolute;top:6px;right:6px;background:none;border:0;color:inherit;font-size:15px;cursor:pointer;opacity:.8}
+.pil-st{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12.5px;line-height:1.45}.pil-st.r{border-color:#ef454a;background:rgba(239,69,74,.1)}.pil-st.y{border-color:#f0b90b;background:rgba(240,185,11,.08)}
+.risk-t{display:flex;flex-direction:column;gap:2px;font-size:12.5px}.risk-h,.risk-r{display:grid;grid-template-columns:1.1fr .9fr .9fr .8fr 1.1fr 1.2fr;gap:4px;align-items:center;text-align:right}.risk-h{color:var(--mut,#8a8f9c);font-size:11px;padding:2px 6px}
+.risk-h span:first-child,.risk-r b{text-align:left}.risk-r{background:rgba(255,255,255,.03);border:0;border-radius:8px;padding:7px 6px;color:inherit;font:inherit;cursor:pointer}.risk-l{border-radius:6px;padding:2px 4px;font-size:11px;text-align:center}.risk-l.l2{background:rgba(239,69,74,.22);color:#ff9ca0}.risk-l.l1{background:rgba(240,185,11,.18);color:#ffd666}.risk-l.l0{color:#8a8f9c}
 </style>
 <style id="pulido">
 /* ---------- PULIDO DE DISEÑO (octubre 2026) · criterios de Emil Kowalski (design engineering) y tasteskill ----------
@@ -848,6 +853,7 @@ input,select,textarea{border-radius:12px}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" placeholder="Buscar moneda (BTC, ETH, SOL…)" autocomplete="off">
     </div>
+    <div class="torm" id="tormBar" hidden></div>
     <div class="vbar-w"><div class="vbar" id="vbar"><span class="mut">Buscando monedas muy caras o baratas…</span></div><button type="button" class="i-btn" data-i="vbarInfo" title="Qué es esta barra">i</button></div><div class="i-box" id="vbarInfo" data-i="vbarInfo" style="margin:0 12px 8px" hidden></div>
     <div class="ltabs" id="ltabs"><button class="on" data-f="all">Todas</button><button data-f="fav">★ Favoritas</button></div>
     <div class="head" id="lhead"><span>Par</span><span>Precio</span><span>24h</span></div>
@@ -897,6 +903,9 @@ input,select,textarea{border-radius:12px}
       <span class="rsi-tf"><button type="button" data-rsicx="1h">1 h</button><button type="button" data-rsicx="4h">4 h</button><button type="button" data-rsicx="8h">8 h</button><button type="button" data-rsicx="12h">12 h</button><button type="button" data-rsicx="1d">1 día</button><button type="button" data-rsicx="1w">1 semana</button><button type="button" data-rsicx="1M">1 mes</button></span>
       <button type="button" class="rsi-ord" data-rsiord title="Apagado: cada activo queda siempre en su lugar. Prendido: arriba los de RSI más verde (sobrevendidos) y abajo los más rojos.">↕ Ordenar por RSI</button><button type="button" class="rsi-al" data-rsial="c">🔔</button><span class="fng" id="fngBox"></span></div>
       <div id="rsiCxBody"></div></section>
+    <section class="rsix" id="riskBox" hidden><div class="dt"><span>🌪️ Planilla de riesgo · cripto</span><span class="mut" id="riskSub"></span><button class="i-btn" data-i="risk" type="button" aria-label="Qué es la planilla de riesgo" aria-expanded="false">ⓘ</button></div>
+      <div class="i-box" data-i="risk" hidden>Muestra qué monedas se están moviendo de forma violenta: cuánto cayeron o subieron en 24 h y en 3 días, cuántas veces más que lo normal se mueven ahora (volatilidad) y la peor caída de 24 h del último mes. <b>Tormenta</b> = cayó 5 % en 24 h (o 10 % en 3 días) y se mueve 1,8 veces más que lo normal. En BTC, desde ahí la chance de otra caída de 7 % o más en las 24 h siguientes fue de 11,5 %, contra 2,2 % en horas normales (datos de 2024 a 2026). Tocá una moneda para abrirla en el gráfico.</div>
+      <div id="riskBody"></div></section>
     <section class="rsix" id="rsiBox" hidden><div class="dt"><span>📊 Planilla de RSI</span>
       <span class="rsi-tf"><button type="button" data-rsitf="h">1 h</button><button type="button" data-rsitf="4h">4 h</button><button type="button" data-rsitf="d">1 día</button><button type="button" data-rsitf="w">1 semana</button><button type="button" data-rsitf="m">1 mes</button></span>
       <button type="button" class="rsi-ord" data-rsiord title="Apagado: cada activo queda siempre en su lugar. Prendido: arriba los de RSI más verde (sobrevendidos) y abajo los más rojos.">↕ Ordenar por RSI</button><button type="button" class="rsi-al" data-rsial="a">🔔</button><span class="rsi-nav"><button type="button" id="rsiPrev" aria-label="Anterior">◀</button><span id="rsiPg"></span><button type="button" id="rsiNext" aria-label="Siguiente">▶</button></span></div>
@@ -4060,7 +4069,7 @@ function renderHistOld(){
 /* rendimiento: lo que se redibuja solo cada pocos segundos se salta si esa sección no está en pantalla o la pestaña está oculta */
 const VIS=new Set();const seen=id=>!document.hidden&&VIS.has(id);
 try{const io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?VIS.add(e.target.id):VIS.delete(e.target.id);},{rootMargin:'300px'});
-  setTimeout(()=>['histBox','sigBox','intBox','obBox','lqBox','acuBox','cicBox','pilBox','newsBox','rsiBox'].forEach(id=>{const el=$(id);if(el)io.observe(el);}),0);}catch(e){['histBox','sigBox','intBox','obBox','lqBox','acuBox'].forEach(id=>VIS.add(id));}
+  setTimeout(()=>['histBox','sigBox','intBox','obBox','lqBox','acuBox','cicBox','pilBox','newsBox','rsiBox','riskBox'].forEach(id=>{const el=$(id);if(el)io.observe(el);}),0);}catch(e){['histBox','sigBox','intBox','obBox','lqBox','acuBox'].forEach(id=>VIS.add(id));}
 setInterval(liveOps,2000);setInterval(()=>{if(seen('histBox'))renderHist();},5000);setTimeout(syncOps,4000);setInterval(syncOps,180e3);
 $('facMore').onclick=()=>{const f=$('factors');f.classList.toggle('open');$('facMore').textContent=f.classList.contains('open')?'Ver menos ▲':'Ver todos los factores ▼';};
 
@@ -4458,13 +4467,63 @@ async function rsiCxLoad(){const tf=RSICX.tf,D=RSICX.d[tf]=RSICX.d[tf]||{t:0,v:{
   try{const L=Object.values(RSICX_G).flat().map(x=>x+'USDT').filter(s=>tickers[s]);if(L.length<10)return; /* todavía no llegaron los precios: se reintenta en el próximo minuto */let q=0;
     await Promise.all(Array.from({length:6},async()=>{while(q<L.length){const s=L[q++];try{const k=await kl(s,tf,120);const cl=k.map(b=>b.close);D.v[s]=[rsiArr(cl),cl.length>1?(cl.at(-1)/cl[cl.length-2]-1)*100:null,tf==='1d'?capLast(k):0];}catch(e){RSICX.err=(s+': '+(e&&e.message||e)).slice(0,120);RSICX.nerr=(RSICX.nerr||0)+1;}}}));
     /* si fallaron muchas (conexión), se guarda lo que llegó pero se reintenta en 30 s en vez de esperar 3 min */
-    D.t=Object.keys(D.v).length>=L.length*.6?Date.now():Date.now()-15e4;try{rsiAlCheck('c',tf,Object.entries(D.v).map(([s,x])=>[s,x[0]]));}catch(e){}}finally{RSICX.busy=false;}rsiCxRender();}
-async function fngLoad(){if(Date.now()-RSICX.fngT<30*6e4)return;RSICX.fngT=Date.now();try{const j=await getJ('https://api.alternative.me/fng/?limit=31');if(j&&Array.isArray(j.data))RSICX.fng=j.data.map(x=>[+x.value,x.value_classification]);}catch(e){}rsiCxRender();}
+    D.t=Object.keys(D.v).length>=L.length*.6?Date.now():Date.now()-15e4;try{rsiAlCheck('c',tf,Object.entries(D.v).map(([s,x])=>[s,x[0]]));}catch(e){}}finally{RSICX.busy=false;}rsiCxRender();try{riskRender();}catch(_){}}
+async function fngLoad(){if(Date.now()-RSICX.fngT<30*6e4)return;RSICX.fngT=Date.now();try{const j=await getJ('https://api.alternative.me/fng/?limit=31');if(j&&Array.isArray(j.data))RSICX.fng=j.data.map(x=>[+x.value,x.value_classification]);}catch(e){}rsiCxRender();try{riskRender();}catch(_){}}
 const FNG_ES={'Extreme Fear':'miedo extremo','Fear':'miedo','Neutral':'neutral','Greed':'codicia','Extreme Greed':'codicia extrema'};
 /* orden de la planilla: 'fijo' (por defecto, cada activo en su lugar como antes) o 'rsi' (lo más verde arriba, lo más rojo abajo) */
 let RSIORD=(()=>{try{return localStorage.getItem('cv_rsi_ord')==='rsi'?'rsi':'fijo';}catch(e){return 'fijo';}})();
 const rsiOrdOn=()=>RSIORD==='rsi';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rsiord]');if(!b)return;RSIORD=rsiOrdOn()?'fijo':'rsi';try{localStorage.setItem('cv_rsi_ord',RSIORD);}catch(x){}RSIX.pg=0;rsiRender();});
+const fpc1=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',')+' %';
+/* ======== TORMENTA (diciembre 2026) ========
+   Después de la caída del 3 y 4 de diciembre (BTC −22 % en 24 h). Investigación con BTC 1 h desde 2020 (herramientas/investigacion-crash.js):
+   la primera caída fuerte casi no se puede anticipar (solo 9 % de las caídas tenían "tormenta" antes), pero una vez que empezó
+   la siguiente pata sí: con TORMENTA (cayó ≥5 % en 24 h o ≥10 % en 3 días, y se mueve ≥1,8 veces lo normal) la chance de otra caída de 7 % o más
+   en las 24 h siguientes fue 11,5 % contra 2,2 % normal (2024-2026, datos que no se usaron para elegir); de 10 % o más: 6,2 % contra 0,6 %.
+   PRECAUCIÓN (una sola de esas condiciones): 7,1 %. Las alts cayeron 10 % o más en 24 h el 13,8 % de las veces con tormenta (3,1 % normal). */
+const TORM_TXT={2:{c:11.5,c10:6.2,alt:13.8},1:{c:7.1,c10:2.9,alt:8.4},0:{c:2.2,c10:.6,alt:3.1}};
+var TORM={lv:0,t:0,r24:0,r72:0,vol:1,busy:0};
+function tormMed(a){const w=a.filter(x=>isFinite(x)).sort((x,y)=>x-y);return w.length?w[w.length>>1]:NaN;}
+function tormNivel(B){const n=B.length;if(n<760)return null;const c=B.map(x=>x.close),A=[];let a=0;for(let i=1;i<n;i++){const tr=Math.max(B[i].high-B[i].low,Math.abs(B[i].high-B[i-1].close),Math.abs(B[i].low-B[i-1].close));a=i<=14?a+tr/14:(a*13+tr)/14;A[i]=i>=14?a:NaN;}
+  const i=n-1,med=tormMed(A.slice(i-720,i)),vol=A[i]/med,r24=c[i]/c[i-24]-1,r72=c[i]/c[i-72]-1,d1=r24<=-.05,d3=r72<=-.10,v=vol>=1.8;
+  return {lv:(d1&&v)||(d3&&v)||(d1&&d3)?2:d1||d3||v?1:0,r24,r72,vol};}
+async function tormCalc(){if(TORM.busy)return;TORM.busy=1;try{const B=await kl('BTCUSDT','1h',800),r=tormNivel(B);if(r){Object.assign(TORM,r,{t:Date.now()});if(r.lv===2&&!TORM.aviso2)tormNotif();TORM.aviso2=r.lv===2;}}catch(e){}TORM.busy=0;tormRender();try{if(typeof pilRender==='function')pilRender();}catch(_){}}
+function tormNotif(){try{const k='cv_torm_n',l=+(localStorage.getItem(k)||0);if(Date.now()-l<12*36e5)return;localStorage.setItem(k,Date.now());if(typeof notify==='function')notify('🌪️ Tormenta en cripto',`BTC ${fpc1(TORM.r24*100)} en 24 h y se mueve ${TORM.vol.toFixed(1).replace('.',',')} veces más que lo normal. Riesgo alto de otra caída fuerte: bajá apalancamiento.`);}catch(e){}}
+function tormRender(){const el=$('tormBar');if(!el)return;const lv=TORM.lv,T=TORM_TXT[lv];let off=0;try{off=+(localStorage.getItem('cv_torm_off'+lv)||0);}catch(_){}
+  if(!lv||Date.now()-off<6*36e5){el.hidden=true;return;}el.hidden=false;el.className='torm torm'+lv;
+  const det=`BTC ${fpc1(TORM.r24*100)} en 24 h · ${fpc1(TORM.r72*100)} en 3 días · se mueve ${TORM.vol.toFixed(1).replace('.',',')} veces lo normal`;
+  el.innerHTML=`<b>${lv===2?'🌪️ TORMENTA en cripto':'⚠️ Precaución en cripto'}</b><span>${det}</span><span>${lv===2?`Con esto, BTC cayó otro 7 % o más en las 24 h siguientes ${T.c.toLocaleString('es-AR')} % de las veces (normal ${TORM_TXT[0].c.toLocaleString('es-AR')} %) y las alts 10 % o más ${T.alt.toLocaleString('es-AR')} % (normal ${TORM_TXT[0].alt.toLocaleString('es-AR')} %).`:`Chance de otra caída de 7 % en 24 h: ${T.c.toLocaleString('es-AR')} % (normal ${TORM_TXT[0].c.toLocaleString('es-AR')} %).`} ${lv===2?'Bajá el apalancamiento, no compres con todo y usá stop. Las señales LONG de los bots salen marcadas.':'Cuidá el apalancamiento.'}</span><button type="button" class="torm-x" aria-label="Ocultar por 6 horas" title="Ocultar por 6 horas">✕</button>`;
+  el.querySelector('.torm-x').onclick=()=>{try{localStorage.setItem('cv_torm_off'+lv,Date.now());}catch(_){}tormRender();};}
+setTimeout(tormCalc,2500);setInterval(tormCalc,5*6e4);
+
+/* PRUEBA DE ESTRÉS en Pilotear: qué pasaría con tu operación si se repite la peor caída (o suba, si estás en SHORT) de 24 h del último mes de esa misma moneda */
+var PSTR={};
+async function pilStressLoad(p){const k=p.sym+(p.mk==='a'?'a':'c'),o=PSTR[k];if(o&&(o.busy||Date.now()-o.t<36e5))return;PSTR[k]={busy:1,t:Date.now()};
+  try{const a=p.mk==='a',B=a?await pilKl(p.sym,'1d','a',260):await kl(p.sym,'1h',720),w=a?1:24;let dn=0,up=0;
+    for(let i=w;i<B.length;i++){let hi=-Infinity,lo=Infinity;for(let j=i-w;j<i;j++){hi=Math.max(hi,a?B[j].close:B[j].high);lo=Math.min(lo,a?B[j].close:B[j].low);}dn=Math.min(dn,B[i].low/hi-1);up=Math.max(up,B[i].high/lo-1);}
+    PSTR[k]={t:Date.now(),dn,up,per:a?'1 día del último año':'24 h del último mes'};}catch(e){PSTR[k]={t:Date.now()-3e6};}try{pilRender();}catch(_){}}
+function pilStressHTML(p,a){if(!a||!a.c)return '';const k=p.sym+(p.mk==='a'?'a':'c'),o=PSTR[k];if(!o||o.dn==null){pilStressLoad(p);return '';}
+  const d=p.dir,mv=d>0?o.dn:o.up,px=a.c*(1+mv),avg=pilAvg(p),liq=a.liq,liqd=isFinite(liq)&&(d>0?px<=liq:px>=liq),res=d*(px/avg-1)*p.lev*100,nm=p.sym.replace('USDT','');
+  const torm=p.mk!=='a'&&d>0&&TORM.lv===2?`<div class="pil-st r">🌪️ <b>Tormenta en cripto:</b> la chance de otra caída fuerte en las próximas 24 h es unas 5 veces más alta que lo normal. Si estás muy apalancado, considerá bajar el riesgo.</div>`:'';
+  return torm+`<div class="pil-st${liqd?' r':res<-50?' y':''}">🧪 <b>Prueba de estrés:</b> si se repite la peor ${d>0?'caída':'suba'} de ${o.per} de ${nm} (${fpc1(mv*100)}), el precio iría a ${fp(px)} y ${liqd?'<b>te liquidaría</b>':`quedarías en ${fpc1(res)} del margen`}.${liqd&&p.lev>1?` Para aguantarla necesitarías apalancamiento × ${Math.max(1,Math.floor(.9/Math.abs(mv)))} o menos (o más margen).`:''}</div>`;}
+
+/* PLANILLA DE RIESGO · cripto */
+var RISK={t:0,d:{},busy:0};
+async function riskLoad(){if(RISK.busy||Date.now()-RISK.t<10*6e4)return;RISK.busy=1;const L=[...new Set(Object.values(RSICX_G).flat())].map(x=>x+'USDT');
+  for(let i=0;i<L.length;i+=6){await Promise.all(L.slice(i,i+6).map(async s=>{try{const B=await kl(s,'4h',200);if(B.length<120)return;const c=B.map(x=>x.close),n=B.length,A=[];let a=0;
+      for(let k=1;k<n;k++){const tr=Math.max(B[k].high-B[k].low,Math.abs(B[k].high-B[k-1].close),Math.abs(B[k].low-B[k-1].close));a=k<=14?a+tr/14:(a*13+tr)/14;A[k]=k>=14?a:NaN;}
+      let w=0;for(let k=6;k<n;k++){const hi=Math.max(...B.slice(k-6,k).map(x=>x.high));w=Math.min(w,B[k].low/hi-1);}
+      const vol=A[n-1]/tormMed(A.slice(n-181,n-1)),r24=c[n-1]/c[n-7]-1,r72=c[n-1]/c[n-19]-1,lv=((r24<=-.05||r72<=-.10)&&vol>=1.8)||(r24<=-.05&&r72<=-.10)?2:r24<=-.05||r72<=-.10||vol>=1.8?1:0;
+      RISK.d[s]={r24,r72,vol,w,lv};}catch(e){}}));if(seen('riskBox'))riskRender();}
+  RISK.t=Date.now();RISK.busy=0;riskRender();}
+function riskRender(){const box=$('riskBox');if(!box)return;box.hidden=!(mode==='medio'||mode==='tx'||mode==='x'||mode==='p'||mode==='ia');if(box.hidden)return;
+  const E=Object.entries(RISK.d);if(!E.length){$('riskBody').innerHTML='<div class="mut">Cargando…</div>';riskLoad();return;}
+  E.sort((a,b)=>b[1].lv-a[1].lv||a[1].r24-b[1].r24);const nT=E.filter(x=>x[1].lv===2).length,nP=E.filter(x=>x[1].lv===1).length;
+  $('riskSub').textContent=`${nT} en tormenta · ${nP} en precaución · de ${E.length}`;
+  const cl=v=>v<=-.05?'dn':v>=.05?'up':'';
+  $('riskBody').innerHTML=`<div class="risk-t"><div class="risk-h"><span>Moneda</span><span>24 h</span><span>3 días</span><span>Volat.</span><span>Peor 24 h (mes)</span><span>Estado</span></div>${E.map(([s,o])=>`<button type="button" class="risk-r" data-risk="${s}"><b>${s.replace('USDT','')}</b><span class="${cl(o.r24)}">${fpc1(o.r24*100)}</span><span class="${cl(o.r72/2)}">${fpc1(o.r72*100)}</span><span class="${o.vol>=1.8?'dn':''}">× ${o.vol.toFixed(1).replace('.',',')}</span><span class="dn">${fpc1(o.w*100)}</span><span class="risk-l l${o.lv}">${o.lv===2?'🌪️ Tormenta':o.lv===1?'⚠️ Precaución':'Normal'}</span></button>`).join('')}</div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-risk]');if(!b)return;try{if(mode==='a'||mode==='ia')applyMode('medio');select(b.dataset.risk);window.scrollTo({top:0,behavior:'smooth'});}catch(_){}});
+setTimeout(()=>{riskRender();},4000);setInterval(()=>{if(seen('riskBox')){RISK.t=0;riskLoad();}},15*6e4);
 function rsiCxRender(){document.querySelectorAll('[data-rsiord]').forEach(b=>b.classList.toggle('on',rsiOrdOn()));const box=$('rsiCx');if(!box)return;box.hidden=!(mode==='medio'||mode==='tx'||mode==='x'||mode==='p');if(box.hidden)return;
   box.querySelectorAll('[data-rsicx]').forEach(b=>b.classList.toggle('on',b.dataset.rsicx===RSICX.tf));
   const F=RSICX.fng;if(F&&F.length){const [v,c]=F[0],w=F[7]?F[7][0]:null;$('fngBox').innerHTML=`<span title="Índice de miedo y codicia del mercado cripto (alternative.me): 0 = miedo extremo, 100 = codicia extrema. Hace una semana: ${w??'—'}" style="background:${rsiColor(100-v)}">😱 Miedo y codicia <b>${v}</b> · ${FNG_ES[c]||c}${w!=null?` <small>(hace 7 días ${w})</small>`:''}</span>`;}
@@ -4474,12 +4533,12 @@ function rsiCxRender(){document.querySelectorAll('[data-rsiord]').forEach(b=>b.c
       const cp=D.v[s][2];return `<tr data-rsics="${s}" title="Abrir ${s.replace('USDT','')} en el gráfico"><td>${s.replace('USDT','')}${cp?` <span class="cap-b${cp===1?' o':''}" title="${cp===2?'Capitulación en la vela diaria: en las pruebas, 73 % de las veces rebotó':'Capitulación formándose en la vela de hoy (se confirma al cierre)'}">🟩</span>`:''}</td><td style="background:${rsiColor(v)}">${v==null?'—':iaD(Math.round(v*10)/10)}</td><td class="${(p??0)>=0?'up':'dn'}">${p==null?'—':(p>=0?'▲ ':'▼ ')+iaD(Math.abs(Math.round(p*100)/100))+' %'}</td></tr>`;}).join('');
     if(!rows)return '';const ps=L.map(x=>tickers[x]?.p).filter(v=>v!=null&&isFinite(v)),avg=ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:null;
     return `<div class="rsi-b"><div class="rsi-bh"><b>${esc(n)}</b>${avg!=null?`<span class="${avg>=0?'up':'dn'}">${avg>=0?'▲':'▼'} ${iaD(Math.abs(Math.round(avg*100)/100))} %</span>`:''}</div><table><tr><th></th><th>RSI</th><th>24 h</th></tr>${rows}</table></div>`;}).join('');
-  if(RSICX.tf==='1d'&&!CAPV)capVivo().then(v=>{if(v)rsiCxRender();});
+  if(RSICX.tf==='1d'&&!CAPV)capVivo().then(v=>{if(v)rsiCxRender();try{riskRender();}catch(_){}});
   const caps=RSICX.tf==='1d'?Object.entries(D.v).filter(([,x])=>x[2]).sort((a,b)=>b[1][2]-a[1][2]):[];
   $('rsiCxBody').innerHTML=(caps.length?`<div class="cap-hoy">🟩 <b>Capitulación</b> (73 % en las pruebas, sin comisiones y quizás inflado · ${capVivoTxt()}): ${caps.map(([s,x])=>`<a data-rsics="${s}">${s.replace('USDT','')}${x[2]===1?' <small>(formándose)</small>':''}</a>`).join(' · ')}</div>`:'')+`<div class="rsi-g">${blocks}</div><div class="rsi-leg"><span>Sobreventa</span><i></i><span>Sobrecompra</span><small>RSI 14 de ${({'1h':'1 h','4h':'4 h','8h':'8 h','12h':'12 h','1d':'1 día','1w':'1 semana','1M':'1 mes'})[RSICX.tf]} con la vela en curso · actualizado ${new Date(D.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})} · tocá una moneda para verla en el gráfico</small></div>`;}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rsics]');if(r){if(mode==='a')applyMode('medio');select(r.dataset.rsics);$('chartWrap').scrollIntoView({behavior:'smooth',block:'start'});return;}
-  const t=e.target.closest('[data-rsicx]');if(t){RSICX.tf=t.dataset.rsicx;try{localStorage.setItem('cv_rsicx_tf',RSICX.tf);}catch(_){}rsiCxRender();rsiCxLoad();}});
-setInterval(()=>{if(mode!=='a'){rsiCxRender();rsiCxLoad();fngLoad();}},6e4);setTimeout(()=>{rsiCxRender();rsiCxLoad();fngLoad();},6000);window.addEventListener('scroll',()=>{if(mode!=='a'&&!RSICX.busy)rsiCxLoad();},{passive:true});
+  const t=e.target.closest('[data-rsicx]');if(t){RSICX.tf=t.dataset.rsicx;try{localStorage.setItem('cv_rsicx_tf',RSICX.tf);}catch(_){}rsiCxRender();try{riskRender();}catch(_){}rsiCxLoad();}});
+setInterval(()=>{if(mode!=='a'){rsiCxRender();try{riskRender();}catch(_){}rsiCxLoad();fngLoad();}},6e4);setTimeout(()=>{rsiCxRender();try{riskRender();}catch(_){}rsiCxLoad();fngLoad();},6000);window.addEventListener('scroll',()=>{if(mode!=='a'&&!RSICX.busy)rsiCxLoad();},{passive:true});
 /* 🔔 aviso de planilla: te avisa cuando una acción o cripto de la planilla baja a RSI 25 o menos en la temporalidad que estás mirando */
 var RSIAL={c:false,a:false,seen:{}};try{Object.assign(RSIAL,JSON.parse(localStorage.getItem('cv_rsial')||'{}'));}catch(e){}
 const rsiAlSave=()=>{try{localStorage.setItem('cv_rsial',JSON.stringify({c:RSIAL.c,a:RSIAL.a}));}catch(e){}};
@@ -4492,7 +4551,7 @@ setTimeout(rsiAlPaint,3000);
 /* noviembre 2026: orden de la planilla por oportunidad. Primero los más verdes (RSI ≤ 30, del más bajo), después los más rojos (≥ 65, del más alto),
    después 30–40, después 60–65 y al final los neutrales (40–60). La página 1 junta lo mejor de cada sector y las últimas quedan con los neutrales. */
 const rsiPri=v=>v==null||!isFinite(v)?1e3:v<=30?v:v>=65?100+(100-v):v<=40?200+v:v>=60?300+(100-v):400+(10-Math.abs(v-50));
-function rsiRender(){try{rsiCxRender();}catch(e){}const box=$('rsiBox');if(!box)return;box.hidden=mode!=='a';if(mode!=='a')return;const el=$('rsiBody');
+function rsiRender(){try{rsiCxRender();try{riskRender();}catch(_){}}catch(e){}const box=$('rsiBox');if(!box)return;box.hidden=mode!=='a';if(mode!=='a')return;const el=$('rsiBody');
   if(!RSIX.j){el.innerHTML='<div class="mut">Cargando la planilla… (se arma en GitHub cada 30 min con el mercado abierto)</div>';rsiLoad().then(()=>{if(RSIX.j)rsiRender();});return;}
   const S=Object.entries(RSIX.j.sectores).map(([n,L])=>[n,L.filter(s=>RSIX.j.d[s]).map(s=>[s,rsiPri(rsiLive(s)[RSIX.tf])]).sort((a,b)=>rsiOrdOn()?a[1]-b[1]:0).map(x=>x[0])]).filter(([,L])=>L.length);
   try{rsiAlCheck('a',RSIX.tf,[...new Set(S.flatMap(([,L])=>L))].map(s=>[s,rsiLive(s)[RSIX.tf]]));}catch(e){}
@@ -5369,7 +5428,7 @@ function pilRender(){const box=$('pilBox');if(box)box.hidden=false;const cnt=$('
         ${p.lev>1?`<span>Liquidación estimada</span><b class="dn">${isFinite(a.liq)?`${fp(a.liq)} (${pc(a.liq)})`:p.mt==='cruzado'?'cruzado: depende del saldo de tu cuenta (cargalo en «Ajustar margen»)':'—'}</b>`:''}
         ${a.sup!=null?`<span>${L?'Soporte cercano':'Resistencia cercana'}</span><b>${fp(a.sup)}</b>`:''}${a.res!=null?`<span>${L?'Resistencia':'Soporte'} a favor</span><b>${fp(a.res)}</b>`:''}
         ${a.exitAt?`<span>Salí si toca</span><b class="dn">${fp(a.exitAt)}</b>`:''}</div>
-      ${pilTgHTML(a)}${p.mk==='a'?'':pilCmpHTML(p,a)}<div class="pil-r">${a.why.map(w=>`<i>${esc(w)}</i>`).join('')}</div>`:'<div class="mut">Analizando…</div>'}
+      ${pilTgHTML(a)}${pilStressHTML(p,a)}${p.mk==='a'?'':pilCmpHTML(p,a)}<div class="pil-r">${a.why.map(w=>`<i>${esc(w)}</i>`).join('')}</div>`:'<div class="mut">Analizando…</div>'}
       ${p.closing?`<div class="pil-cl"><input data-x="ex" type="text" inputmode="decimal" autocomplete="off" placeholder="Precio de salida${a?' (ahora '+fp(a.c)+')':''}"><input data-x="nota" type="text" autocomplete="off" maxlength="200" placeholder="Nota: por qué entraste y por qué saliste (opcional)"><select data-x="plan"><option value="">¿Seguiste el plan?</option><option value="1">Sí, seguí el plan</option><option value="0">No, salí antes o me quedé de más</option></select><button data-a="save">Guardar en mi diario</button><button data-a="cancel">Cancelar</button></div>`:''}<div class="pil-a"><button data-a="go" class="pil-go">📈 Ver en el gráfico: mi entrada y objetivos</button>${!p.ll&&!p.closed?'<button data-a="ll">Ya agregué el salvavidas</button>':''}${p.closing?'':'<button data-a="close">Cerré la operación</button>'}<button data-a="adj">Ajustar con Binance</button>${p.closed?'':`<button data-a="resc" class="${p.resc?'on':''}">🛟 Rescate</button>`}<button data-a="del">Dejar de pilotear</button></div>${a?iaCoHTML(p,a):''}${p.resc&&!p.closed?pilRescHTML(p,a):''}
       ${p.adj?`<div class="pil-cl"><div class="mut" style="font-size:11.5px">Copiá los datos de Binance (Posiciones): precio de entrada, apalancamiento y margen. Si agregaste a la posición, poné el precio de entrada promedio y el margen total.</div><label>Precio de entrada${p.mk==='a'?'':' (el de Binance)'}<input data-x="entry" type="text" inputmode="decimal" value="${pilAvg(p)}"></label><label>Apalancamiento (X)<input data-x="lev" type="number" inputmode="numeric" min="1" max="125" value="${p.lev}"></label><label>Margen de la posición (USD)<input data-x="margin" type="number" inputmode="decimal" min="1" value="${p.margin+(p.ll?p.ll.margin:0)}"></label><label>Margen que le sumaste aparte (USD)<input data-x="extra" type="number" inputmode="decimal" min="0" value="${p.extra||0}"></label><label>Tipo de margen<select data-x="mt"><option value="aislado"${p.mt!=='cruzado'?' selected':''}>Aislado</option><option value="cruzado"${p.mt==='cruzado'?' selected':''}>Cruzado</option></select></label><label>Saldo libre de la cuenta (solo cruzado, USD)<input data-x="cuenta" type="number" inputmode="decimal" min="0" value="${p.cuenta||''}"></label><button data-a="adjok">Guardar</button><button data-a="adjno">Cancelar</button></div>`:''}</div>`);}).join('');}
 /* avisos de PILOTEAR: el mismo ícono y el mismo nombre en la tarjeta, en la barra, en la notificación y en la ⓘ */

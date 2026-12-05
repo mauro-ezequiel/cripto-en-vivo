@@ -225,6 +225,17 @@ try { S = Object.assign(S, JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))); } c
 var SIMAVG = {};
 /* 🛑 FRENO (octubre 2026): si las últimas 10 operaciones en vivo de la versión actual de un bot pierden plata y rinden 5 puntos del margen
    por operación menos que su simulación del último año, avisa por Telegram (una vez cada 3 días) y la página lo marca en rojo. */
+/* TORMENTA (diciembre 2026): mismo cálculo que la página (ver index.html, TORMENTA). No cambia qué señales salen:
+   avisa por Telegram cuando empieza y marca las señales LONG, porque con tormenta la chance de otra caída de 7 % en 24 h fue 11,5 % contra 2,2 % normal. */
+async function tormenta(now) { const B = await kl('BTCUSDT', '1h', 800); const n = B.length; if (n < 760) return; const c = B.map(x => x.close), A = []; let a = 0;
+  for (let i = 1; i < n; i++) { const tr = Math.max(B[i].high - B[i].low, Math.abs(B[i].high - B[i - 1].close), Math.abs(B[i].low - B[i - 1].close)); a = i <= 14 ? a + tr / 14 : (a * 13 + tr) / 14; A[i] = i >= 14 ? a : NaN; }
+  const i = n - 1, w = A.slice(i - 720, i).filter(x => isFinite(x)).sort((x, y) => x - y), vol = A[i] / w[w.length >> 1], r24 = c[i] / c[i - 24] - 1, r72 = c[i] / c[i - 72] - 1, d1 = r24 <= -.05, d3 = r72 <= -.10, v = vol >= 1.8;
+  const lv = (d1 && v) || (d3 && v) || (d1 && d3) ? 2 : d1 || d3 || v ? 1 : 0; S.torm = { lv, r24: +(r24 * 100).toFixed(2), r72: +(r72 * 100).toFixed(2), vol: +vol.toFixed(2), t: now };
+  if (lv === 2 && (!S.tormT || now - S.tormT > 12 * 36e5)) { S.tormT = now;
+    await tg(`🌪️ TORMENTA EN CRIPTO
+BTC ${r24 >= 0 ? '+' : ''}${(r24 * 100).toFixed(1)} % en 24 h y ${(r72 * 100).toFixed(1)} % en 3 días; se mueve ${vol.toFixed(1)} veces más que lo normal.
+En situaciones así (2024-2026), BTC cayó otro 7 % o más en las 24 h siguientes el 11,5 % de las veces (normal 2,2 %) y las alts 10 % o más el 13,8 % (normal 3,1 %).
+Bajá el apalancamiento, no compres con todo y usá stop. Las señales LONG van a salir marcadas.`); } }
 async function freno(now) { S.freno = S.freno || {}; const out = {};
   for (const m of ['medio', 'tx', 'x']) { const L = (S.bit || []).filter(r => r.m === m && r.out && r.v === VER[m]).sort((a, b) => a.out.t - b.out.t).slice(-10);
     if (L.length < 10 || SIMAVG[m] == null) continue; const live = L.reduce((a, r) => a + r.out.pct, 0) / L.length, sim = SIMAVG[m];
@@ -353,7 +364,7 @@ async function main() {
         (S.hist = S.hist || []).push(hx); S.histDirty = true;
         let libro = null; try { const dp = await getJ(`${API}/depth?symbol=${s}&limit=1000`); if (dp && dp.bids && dp.bids.length && dp.asks.length) libro = require('./herramientas/libro-lib.js').stats(dp); } catch (er) {} // foto del libro en el momento de la señal
         if (Array.isArray(S.bit)) { S.bit.push(bitRec(Object.assign({}, hx, { libro }))); S.bitDirty = true; } else (S.bitPend = S.bitPend || []).push(bitRec(Object.assign({}, hx, { libro })));
-        await tg(`${d > 0 ? '🟢' : '🔴'} ${cfg.name}: ${d > 0 ? '▲ LONG' : '▼ SHORT'} ${sym}\nEntrada ${fp(c - zone)} – ${fp(c + zone)}\nObjetivos ${fp(tp[0])} · ${fp(tp[1])} · ${fp(tp[2])}\nStop ${fp(sl)} (${pct(sl, c)})${ll != null ? ` · Salvavidas en ${fp(ll)}` : ''}\nAcierto histórico ${conf} % · ${e.reasons.join(' · ')}\n${PAGE}?sym=${s}&tf=${cfg.tf}&m=${m}\nℹ️ Solo informativo, no es consejo financiero.`);
+        await tg(`${d > 0 ? '🟢' : '🔴'} ${cfg.name}: ${d > 0 ? '▲ LONG' : '▼ SHORT'} ${sym}\nEntrada ${fp(c - zone)} – ${fp(c + zone)}\nObjetivos ${fp(tp[0])} · ${fp(tp[1])} · ${fp(tp[2])}\nStop ${fp(sl)} (${pct(sl, c)})${ll != null ? ` · Salvavidas en ${fp(ll)}` : ''}\nAcierto histórico ${conf} % · ${e.reasons.join(' · ')}\n${PAGE}?sym=${s}&tf=${cfg.tf}&m=${m}\nℹ️ Solo informativo, no es consejo financiero.${d > 0 && S.torm && S.torm.lv === 2 ? '\n🌪️ TORMENTA en cripto: la chance de otra caída fuerte en 24 h es unas 5 veces más alta que lo normal. Si entrás, usá la mitad del margen o menos.' : ''}`);
       } catch (err) { console.log(s, err.message); }
       await sleep(80);
     }
@@ -364,6 +375,7 @@ async function main() {
   try { VD.S = S; VD.dvol = await DVL.ahora(now); VD.dvx = await DVL.estado(now); await VERM.run(now, base, S.sh7 ? new Set(S.sh7.set) : null, VD); } catch (e) { console.log('versiones', e.message); }
   try { await semanal(now); } catch (e) { console.log('semanal', e.message); }
   try { if (!S.frenoT || now - S.frenoT > 36e5) { S.frenoT = now; await freno(now); S.bitDirty = true; } } catch (e) { console.log('freno', e.message); }
+  try { await tormenta(now); } catch (e) { console.log('tormenta', e.message); }
   try { IAD.S = S; await IAB.run(now, { tr: base.map(t => t.symbol), sh: (S.sh7 ? base.filter(t => S.sh7.set.includes(t.symbol) && +t.priceChangePercent > -10) : base).slice(0, 30).map(t => t.symbol) }, IAD); } catch (e) { console.log('IA', e.message); }
   for (const k in S.last) if (now - S.last[k] > 3 * 864e5) delete S.last[k];
   S.hist = (S.hist || []).filter(x => now - x.t < 10 * 864e5).slice(-150);
