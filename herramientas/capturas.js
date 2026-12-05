@@ -207,6 +207,12 @@ const fs = require('fs'), { chromium } = require('playwright-core');
       const R = IAV.r; r.iav = R && { f: R.f, mtf: R.mtf, d: R.d, p: R.p, thr: R.thr, none: R.none }; r.iaOps = (typeof IABOT !== 'undefined' && IABOT && IABOT.ops || []).filter(o => o.sym === 'BTCUSDT').length; return r; });
     try { await pg.locator('#chart').screenshot({ path: 'capturas/ia-vision.png', timeout: 15000 }); } catch (e) {}
     info.push({ unificado: out }); } catch (e) { info.push({ unificado_error: e.message.slice(0, 200) }); }
+  /* tormenta, planilla de riesgo y panel: que se calculen con datos reales y sin errores */
+  try { const out = await pg.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); applyMode('medio'); setView('main'); TORM.t = 0; await tormCalc(); RISK.t = 0; await riskLoad(); riskRender();
+      return { torm: { lv: TORM.lv, r24: TORM.r24, r72: TORM.r72, vol: TORM.vol, barra: !$('tormBar').hidden }, riesgo: Object.keys(RISK.d).length, riesgo_tormenta: Object.values(RISK.d).filter(x => x.lv === 2).length, panel: (() => { try { return admBotsHTML().length; } catch (e) { return 'error ' + e.message; } })() }; });
+    for (const v of ['main', 'cic', 'sig', 'pil']) { try { await pg.evaluate(v => setView(v), v); await pg.waitForTimeout(1500); await pg.screenshot({ path: `capturas/vista-${v}.png`, fullPage: true, timeout: 20000 }); } catch (e) {} }
+    try { await pg.evaluate(() => setView('main')); await pg.locator('#riskBox').screenshot({ path: 'capturas/riesgo.png', timeout: 8000 }); } catch (e) {}
+    info.push({ tormenta: out }); } catch (e) { info.push({ tormenta_error: e.message.slice(0, 200) }); }
   /* Mis listas: % del día y RSI de acciones que no están en la planilla */
   try { info.push({ listas: await pg.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); applyMode('a'); for (let k = 0; k < 40 && !stkReady; k++) await w(500);
       for (const x of ['BTCUSDT', 'NVDA', 'HUT', 'OKLO', 'GGAL.BA']) favs.add(x); LSTOPEN.fav = 1; LSTTF.fav = '4h'; drawer(true); for (let k = 0; k < 40; k++) { lstRender(); const t = [...document.querySelectorAll('#drwLists .lst-r')].map(r => r.textContent); if (t.length >= 5 && !t.some(x => /RSI …/.test(x))) break; await w(500); }

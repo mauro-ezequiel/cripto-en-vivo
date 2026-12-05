@@ -1,0 +1,47 @@
+name: Panel del creador (rendimiento de los bots)
+# Solo lo ve el administrador en la página (panel 👑). Se actualiza:
+# - cuando cambia el código de un bot o de la IA (backtest de 4 años con las reglas nuevas + en vivo),
+# - todos los lunes (backtest + en vivo), y a mano.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'senales-bot.js'
+      - 'ia-core.js'
+      - 'herramientas/historial-anual.js'
+      - 'herramientas/ia-bot.js'
+      - 'herramientas/ia-entrenar.py'
+      - 'herramientas/salida-lib.js'
+      - 'herramientas/versiones.js'
+      - 'herramientas/panel-bots.js'
+  schedule:
+    - cron: '43 8 * * 1' # lunes 05:43 de Argentina
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panel-bots
+  cancel-in-progress: true
+env:
+  DATOS_KEY: ${{ secrets.DATOS_KEY }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: En vivo (rápido, conserva el último backtest)
+        run: node herramientas/panel-bots.js && node herramientas/publicar.js panel-bots.json "Panel: en vivo"
+      - name: Backtest de 4 años con las reglas actuales
+        continue-on-error: true
+        timeout-minutes: 300
+        run: node --max-old-space-size=6500 herramientas/historial-anual.js
+        env:
+          BT_DAYS: '1460'
+          NO_PUBLISH: '1'
+      - name: Panel completo
+        run: node herramientas/panel-bots.js && node herramientas/publicar.js panel-bots.json "Panel: backtest de 4 años + en vivo"

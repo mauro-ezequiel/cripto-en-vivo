@@ -680,6 +680,9 @@ body.fs-on .mnav,.lqx.big~.mnav{display:none!important}
 .pil-st{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12.5px;line-height:1.45}.pil-st.r{border-color:#ef454a;background:rgba(239,69,74,.1)}.pil-st.y{border-color:#f0b90b;background:rgba(240,185,11,.08)}
 .risk-t{display:flex;flex-direction:column;gap:2px;font-size:12.5px}.risk-h,.risk-r{display:grid;grid-template-columns:1.1fr .9fr .9fr .8fr 1.1fr 1.2fr;gap:4px;align-items:center;text-align:right}.risk-h{color:var(--mut,#8a8f9c);font-size:11px;padding:2px 6px}
 .risk-h span:first-child,.risk-r b{text-align:left}.risk-r{background:rgba(255,255,255,.03);border:0;border-radius:8px;padding:7px 6px;color:inherit;font:inherit;cursor:pointer}.risk-l{border-radius:6px;padding:2px 4px;font-size:11px;text-align:center}.risk-l.l2{background:rgba(239,69,74,.22);color:#ff9ca0}.risk-l.l1{background:rgba(240,185,11,.18);color:#ffd666}.risk-l.l0{color:#8a8f9c}
+.pan-b{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:12px}.pan-h{font-weight:700;margin-bottom:8px}.pan-w{overflow-x:auto}.pan-t{border-collapse:collapse;font-size:12px;min-width:100%}
+.pan-t th,.pan-t td{padding:5px 6px;text-align:right;vertical-align:top;border-top:1px solid var(--line)}.pan-t tr:first-child th{border-top:0;color:var(--mut,#8a8f9c);font-weight:600}.pan-t th:first-child{text-align:left;white-space:nowrap}.pan-t td small{display:block;color:var(--mut,#8a8f9c);font-size:10.5px;white-space:nowrap}
+.pan-v{margin:6px 0}.pan-vr{display:flex;flex-wrap:wrap;gap:2px 10px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}.pan-vr.on{background:rgba(32,178,108,.06)}.pan-vr small{flex-basis:100%;font-size:11px}
 </style>
 <style id="pulido">
 /* ---------- PULIDO DE DISEÑO (octubre 2026) · criterios de Emil Kowalski (design engineering) y tasteskill ----------
@@ -2809,6 +2812,41 @@ service cloud.firestore {
     }
   }
 }`;
+/* diciembre 2026 · PANEL DEL CREADOR 📊 Bots (solo administrador): backtest de cada bot con las reglas actuales (6 meses, 1, 2 y 4 años),
+   lo que hacen en vivo (7 días, 30 días, todo), las versiones en práctica, la IA y el total. El backtest lo recalcula el workflow
+   panel-bots.yml cuando cambia el código de un bot o de la IA y todos los lunes; lo "en vivo" se calcula acá con los datos del momento. */
+var PANB={d:null,bit:null,t:0,busy:0};
+function panSt(L){const n=L.length;if(!n)return {n:0};let s=0,pk=0,dd=0,rc=0,rm=0,w=0;for(const v of L){s+=v;pk=Math.max(pk,s);dd=Math.min(dd,s-pk);if(v>0){w++;rc=0;}else{rc++;rm=Math.max(rm,rc);}}return {n,gana:100*w/n,total:s,por_op:s/n,peor_caida:dd,peor_racha:rm};}
+async function panLoad(){if(PANB.busy||Date.now()-PANB.t<6e4)return;PANB.busy=1;const R='https://raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/',q='?t='+Math.floor(Date.now()/6e4);
+  try{PANB.d=await getJ(R+'panel-bots.json'+q);}catch(e){PANB.d=PANB.d||{err:1};}
+  try{PANB.bit=await getJ(R+'bitacora.json'+q);}catch(e){}
+  try{if(!IABOT&&typeof iaBotLoad==='function')await iaBotLoad();}catch(e){}
+  PANB.t=Date.now();PANB.busy=0;if(ADM.open&&ADM.tab==='b')admRender();}
+function admBotsHTML(){panLoad();const D=PANB.d,NOM={medio:'TRADING',tx:'TRADING X',x:'SHOOTER'},now=Date.now(),WL={'7 días':7,'30 días':30,'todo':1e5};
+  const n1=v=>v==null||!isFinite(v)?'—':(+v).toLocaleString('es-AR',{maximumFractionDigits:1}),sg=v=>v==null||!isFinite(v)?'—':(v>=0?'+':'')+n1(v);
+  const cell=(o,u)=>!o||!o.n?`<td class="mut">${o&&o.falta?'sin datos':'—'}</td>`:`<td><b class="${o.total>=0?'up':'dn'}">${sg(o.total)}${u}</b><small>${o.n} ops · gana ${n1(o.gana)} %</small><small>peor caída ${sg(o.peor_caida)}${u} · racha ${o.peor_racha}</small></td>`;
+  const tab=(tit,cols,rows,u)=>`<div class="pan-b"><div class="pan-h">${tit}</div><div class="pan-w"><table class="pan-t"><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(([n,V])=>`<tr><th>${n}</th>${cols.map(c=>cell(V[c],u)).join('')}</tr>`).join('')}</table></div></div>`;
+  let h='';
+  /* backtest */
+  if(D&&D.bt&&D.bt.bots){const C=['6 meses','1 año','2 años','4 años'];h+=tab(`📈 Backtest con las reglas actuales <small class="mut">(USD · calculado ${admDate(D.bt.upd)})</small>`,C,[...Object.entries(D.bt.bots).map(([m,o])=>[o.nombre,o.ventanas]),['Todos los bots',D.bt.todos||{}]],' USD');}
+  else h+=`<div class="pan-b"><div class="pan-h">📈 Backtest</div><div class="mut">${D&&D.err?'No se pudo leer el panel.':D?'Calculando el backtest de 4 años (tarda unas horas la primera vez).':'Cargando…'}</div></div>`;
+  /* en vivo, bot 24 h (calculado acá) */
+  const B=PANB.bit&&PANB.bit.ops?PANB.bit.ops.filter(o=>o.out&&o.out.pct!=null).sort((a,b)=>a.out.t-b.out.t):null;
+  if(B){const rows=['medio','tx','x'].map(m=>[NOM[m],Object.fromEntries(Object.entries(WL).map(([k,d])=>[k,panSt(B.filter(o=>o.m===m&&o.out.t>=now-d*864e5).map(o=>o.out.pct))]))]);
+    rows.push(['Todos',Object.fromEntries(Object.entries(WL).map(([k,d])=>[k,panSt(B.filter(o=>o.out.t>=now-d*864e5).map(o=>o.out.pct))]))]);
+    const ab=PANB.bit.ops.filter(o=>!o.out).length,ul=B.length?B[B.length-1].t:null;
+    h+=tab(`🟢 En vivo · bot 24 h <small class="mut">(% del margen sumado · ${ab} abiertas · última señal ${ul?admDate(ul):'—'})</small>`,Object.keys(WL),rows,' %');}
+  /* versiones */
+  if(D&&D.versiones&&Object.keys(D.versiones).length){h+=`<div class="pan-b"><div class="pan-h">🧪 Versiones en práctica <small class="mut">(% del margen sumado)</small></div>${Object.entries(D.versiones).map(([m,V])=>`<div class="pan-v"><b>${NOM[m]||m.toUpperCase()}</b>${V.map(v=>`<div class="pan-vr${v.actual?' on':''}"><span>v${v.v}${v.actual?' · actual':''}</span><span class="${(v.total||0)>=0?'up':'dn'}">${v.n?sg(v.total)+' %':'—'}</span><small>${v.n||0} ops${v.n?` · gana ${n1(v.gana)} %`:''}</small><small class="mut">${esc(v.txt||'')}</small></div>`).join('')}</div>`).join('')}</div>`;}
+  /* IA */
+  const IO=(typeof IABOT!=='undefined'&&IABOT&&IABOT.ops)?IABOT.ops.filter(o=>o.st!=='open'):null;
+  if(IO){const rows=[];for(const f of ['sh','tr'])for(const pr of [0,1]){const M=IO.filter(o=>o.f===f&&!!o.pr===!!pr).sort((a,b)=>(a.closeT||a.t)-(b.closeT||b.t));rows.push([(f==='sh'?'IA SHOOTER':'IA TRADING')+(pr?' (práctica)':' (real)'),Object.fromEntries(Object.entries(WL).map(([k,d])=>[k,panSt(M.filter(o=>(o.closeT||o.t)>=now-d*864e5).map(o=>o.pnl||0))]))]);}
+    h+=tab('🧠 IA en vivo <small class="mut">(USD)</small>',Object.keys(WL),rows,' USD');}
+  if(D&&D.ia&&(D.ia.bt_tr||D.ia.bt_sh)){h+=`<div class="pan-b"><div class="pan-h">🧠 IA · prueba con datos que no vio</div>${['bt_tr','bt_sh'].filter(k=>D.ia[k]).map(k=>{const x=D.ia[k],P=x.propias;return `<div class="pan-vr"><span><b>${x.nombre}</b> ${x.apta?'<span class="up">apta</span>':'<span class="dn">no apta todavía</span>'}</span><small>Acierto base ${n1(x.base)} % → sus mejores 20 % ${n1(x.top20)} % · AUC ${x.auc??'—'}${P?` · sus propias entradas: ${P.n} ops, gana ${n1(P.gana)} %, ${sg(P.pct)} % por op (bots ${sg(P.bot_pct)} %)`:''}</small></div>`;}).join('')}</div>`;}
+  /* general */
+  if(B&&IO){const T=Object.fromEntries(Object.entries(WL).map(([k,d])=>[k,{b:panSt(B.filter(o=>o.out.t>=now-d*864e5).map(o=>o.out.pct)),i:panSt(IO.filter(o=>!o.pr&&(o.closeT||o.t)>=now-d*864e5).map(o=>o.pnl||0))}]));
+    h+=`<div class="pan-b"><div class="pan-h">🌐 General de la app</div><div class="pan-w"><table class="pan-t"><tr><th></th>${Object.keys(WL).map(c=>`<th>${c}</th>`).join('')}</tr><tr><th>Bots (señales)</th>${Object.values(T).map(x=>cell(x.b,' %')).join('')}</tr><tr><th>IA real</th>${Object.values(T).map(x=>cell(x.i,' USD')).join('')}</tr></table></div></div>`;}
+  return `<div class="pan">${h}<div class="mut adm-note">El backtest se recalcula solo cuando cambia el código de un bot o de la IA, y todos los lunes${D&&D.upd?` (último: ${admDate(D.upd)})`:''}. Lo "en vivo" se calcula al abrir esta pestaña. Solo vos ves esta pestaña${typeof DKEY!=='undefined'&&DKEY?'; el archivo está cifrado':'; ojo: mientras no actives la clave de los datos, el archivo en GitHub es público'}.</div></div>`;}
 function admDkHTML(){const x=ADM.dk;return `<div class="adm-dk"><b>🔐 Clave de los datos</b><small>Cifra las señales, la bitácora, la IA y las planillas en GitHub para que nadie las lea sin pagar. Va en dos lugares: acá (Firebase) y en GitHub como secreto <b>DATOS_KEY</b>.</small>
   ${x&&x.k&&x.ver?`<div class="adm-dk-k"><code>${esc(x.k)}</code><button type="button" data-dk="copiar">Copiar</button></div><small>Huella: <b>${x.h||'…'}</b>. Cargala en GitHub: <b>tu repositorio → Settings → Secrets and variables → Actions → New repository secret</b>, nombre <b>DATOS_KEY</b>, valor: la clave de arriba. No la compartas con nadie.</small>`:''}
   <div><button type="button" data-dk="ver">Ver la clave actual</button> <button type="button" data-dk="crear">Crear clave nueva</button></div></div>`;}
@@ -2983,11 +3021,12 @@ function admRender(){let el=$('admBox');if(!ADM.open){if(el)el.remove();return;}
   const H=`<div class="adm-in"><div class="adm-hd"><button type="button" class="adm-x" data-x="1">← Volver</button><b>👑 Administración</b><button type="button" data-ref="1">↻ Actualizar</button></div>
     ${bad}
     <div class="adm-k"><div><b>${L.length}</b><small>cuentas</small></div><div><b>${n24}</b><small>entraron hoy</small></div><div><b>${pagos}</b><small>con plan pago</small></div><div><b>${prue}</b><small>en prueba</small></div><div class="${pend.length?'warn':''}"><b>${pend.length}</b><small>pagos pendientes</small></div><div><b>${ADM.B.size}</b><small>bloqueadas</small></div></div>
-    <div class="int-p adm-t"><button type="button" data-tab="c" class="${ADM.tab==='c'?'on':''}">👥 Cuentas</button><button type="button" data-tab="p" class="${ADM.tab==='p'?'on':''}">💳 Pagos${pend.length?' ('+pend.length+')':''}</button><button type="button" data-tab="i" class="${ADM.tab==='i'?'on':''}">🕓 Ingresos</button><button type="button" data-tab="k" class="${ADM.tab==='k'?'on':''}">⚙️ Cobros</button></div>
+    <div class="int-p adm-t"><button type="button" data-tab="c" class="${ADM.tab==='c'?'on':''}">👥 Cuentas</button><button type="button" data-tab="p" class="${ADM.tab==='p'?'on':''}">💳 Pagos${pend.length?' ('+pend.length+')':''}</button><button type="button" data-tab="i" class="${ADM.tab==='i'?'on':''}">🕓 Ingresos</button><button type="button" data-tab="k" class="${ADM.tab==='k'?'on':''}">⚙️ Cobros</button><button type="button" data-tab="b" class="${ADM.tab==='b'?'on':''}">📊 Bots</button></div>
     ${ADM.L==null&&!ADM.err?'<div class="mut">Cargando…</div>':ADM.tab==='c'?(L.map(row).join('')||'<div class="mut">Todavía no entró nadie desde que existe el registro.</div>')
       +(old.length?`<div class="adm-sub">Cuentas anteriores al registro (${old.length}): aparecen con nombre cuando vuelvan a entrar</div>`+old.map(x=>row({uid:x.uid,email:'',nombre:'Cuenta sin perfil todavía',ultimo:x.updated,visitas:0})).join(''):'')
       :ADM.tab==='p'?(refs+(ADM.P.map(prow).join('')||'<div class="mut">Todavía no hay pagos informados.</div>'))
       :ADM.tab==='k'?cfg
+      :ADM.tab==='b'?admBotsHTML()
       :(ev.slice(0,80).map(([t,x])=>`<div class="adm-e"><span>${admDate(t)}</span><b>${esc(x.nombre||x.email)}</b><small>${esc(x.email||'')}</small></div>`).join('')||'<div class="mut">Sin ingresos todavía.</div>')}
     <div class="mut adm-note">Se anota un ingreso cada vez que alguien abre la página con su cuenta (como mucho uno cada 30 min). Al bloquear, la cuenta ve un cartel de "sin acceso" y Firebase le niega sus datos. "Dar acceso" suma días al plan de esa cuenta sin cobrar (regalos o pagos que confirmaste a mano).</div></div>`;keepIn(el,H);}
 async function admClick(e){const b=e.target.closest('button,input');if(!b)return;const d=b.dataset;

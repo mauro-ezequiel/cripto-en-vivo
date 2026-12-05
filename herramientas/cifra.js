@@ -9,7 +9,7 @@ const RAW = (process.env.DATOS_KEY || '').trim();
 const KEY = RAW ? Buffer.from(RAW, 'base64') : null;
 const OK = !!(KEY && KEY.length === 32);
 if (RAW && !OK) console.log('DATOS_KEY inválida (tiene que ser 32 bytes en base64): los datos se suben SIN cifrar');
-const CIFRAR = new Set(['senales.json', 'bitacora.json', 'historial.json', 'ia.json', 'ia-ops.json', 'versiones.json', 'acciones.json', 'capitulacion.json', 'rsi.json']);
+const CIFRAR = new Set(['senales.json', 'bitacora.json', 'historial.json', 'ia.json', 'ia-ops.json', 'versiones.json', 'acciones.json', 'capitulacion.json', 'rsi.json', 'panel-bots.json']);
 const huella = () => OK ? crypto.createHash('sha256').update(KEY).digest('hex').slice(0, 8) : null;
 function enc(file, text) {
   if (!OK || !CIFRAR.has(path.basename(String(file)))) return text;
