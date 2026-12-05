@@ -1,0 +1,2557 @@
+{
+ "nota": "Ver comentario al inicio del script. Caída violenta = toca −7 % o menos en las 24 h siguientes (BTC).",
+ "A": {
+  "cripto": {
+   "BTC": {
+    "precio": 44502.35,
+    "cambio_30d": -42.16,
+    "desde_max_30d": -45.19,
+    "peor_24h": {
+     "d": -21.97,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 53826.83
+    },
+    "peor_4h": {
+     "d": -15.54,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 49726
+    }
+   },
+   "ETH": {
+    "precio": 1393.95,
+    "cambio_30d": -38.14,
+    "desde_max_30d": -43.1,
+    "peor_24h": {
+     "d": -20.44,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 1633.92
+    },
+    "peor_4h": {
+     "d": -16.89,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 1564.19
+    }
+   },
+   "SOL": {
+    "precio": 56.32,
+    "cambio_30d": -38.88,
+    "desde_max_30d": -42.61,
+    "peor_24h": {
+     "d": -25.61,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 69.9
+    },
+    "peor_4h": {
+     "d": -17.88,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 63.32
+    }
+   },
+   "XRP": {
+    "precio": 0.7265,
+    "cambio_30d": -41.96,
+    "desde_max_30d": -45.84,
+    "peor_24h": {
+     "d": -26.01,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.87
+    },
+    "peor_4h": {
+     "d": -18.03,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.79
+    }
+   },
+   "BNB": {
+    "precio": 430.71,
+    "cambio_30d": -38.19,
+    "desde_max_30d": -40.46,
+    "peor_24h": {
+     "d": -24.31,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 526.71
+    },
+    "peor_4h": {
+     "d": -18.49,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 489.09
+    }
+   },
+   "DOGE": {
+    "precio": 0.04569,
+    "cambio_30d": -38.36,
+    "desde_max_30d": -41.68,
+    "peor_24h": {
+     "d": -25.31,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.06
+    },
+    "peor_4h": {
+     "d": -21.38,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.05
+    }
+   },
+   "ADA": {
+    "precio": 0.118,
+    "cambio_30d": -37.47,
+    "desde_max_30d": -41.44,
+    "peor_24h": {
+     "d": -22.85,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.14
+    },
+    "peor_4h": {
+     "d": -19.42,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.14
+    }
+   },
+   "LINK": {
+    "precio": 7.384,
+    "cambio_30d": -33.65,
+    "desde_max_30d": -37.4,
+    "peor_24h": {
+     "d": -20.78,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 8.74
+    },
+    "peor_4h": {
+     "d": -16.94,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 8.34
+    }
+   },
+   "AVAX": {
+    "precio": 5.363,
+    "cambio_30d": -35.72,
+    "desde_max_30d": -41.45,
+    "peor_24h": {
+     "d": -21.14,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 6.34
+    },
+    "peor_4h": {
+     "d": -17.07,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 6.03
+    }
+   },
+   "LTC": {
+    "precio": 34.11,
+    "cambio_30d": -36.74,
+    "desde_max_30d": -40.2,
+    "peor_24h": {
+     "d": -23.28,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 40.6
+    },
+    "peor_4h": {
+     "d": -19.11,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 38.51
+    }
+   },
+   "DOT": {
+    "precio": 0.502,
+    "cambio_30d": -46.48,
+    "desde_max_30d": -49.6,
+    "peor_24h": {
+     "d": -29.31,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.66
+    },
+    "peor_4h": {
+     "d": -20.31,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.58
+    }
+   },
+   "TRX": {
+    "precio": 0.2649,
+    "cambio_30d": -17.6,
+    "desde_max_30d": -18.29,
+    "peor_24h": {
+     "d": -8.34,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.29
+    },
+    "peor_4h": {
+     "d": -4.81,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.27
+    }
+   },
+   "BCH": {
+    "precio": 169.6,
+    "cambio_30d": -38.17,
+    "desde_max_30d": -41.64,
+    "peor_24h": {
+     "d": -23.81,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 210.4
+    },
+    "peor_4h": {
+     "d": -18.09,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 195.7
+    }
+   },
+   "NEAR": {
+    "precio": 2.755,
+    "cambio_30d": -28.01,
+    "desde_max_30d": -35.48,
+    "peor_24h": {
+     "d": -24.3,
+     "hasta": "2026-12-05T01:00",
+     "desde_max": 3.52
+    },
+    "peor_4h": {
+     "d": -18.29,
+     "hasta": "2026-12-05T01:00",
+     "desde_max": 3.26
+    }
+   },
+   "UNI": {
+    "precio": 3.728,
+    "cambio_30d": -46.25,
+    "desde_max_30d": -52.33,
+    "peor_24h": {
+     "d": -26.72,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 4.6
+    },
+    "peor_4h": {
+     "d": -18.74,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 4.15
+    }
+   },
+   "SUI": {
+    "precio": 0.5471,
+    "cambio_30d": -36.94,
+    "desde_max_30d": -42.81,
+    "peor_24h": {
+     "d": -25.09,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.66
+    },
+    "peor_4h": {
+     "d": -19.6,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.62
+    }
+   },
+   "HYPE": {
+    "precio": 58.33,
+    "cambio_30d": -29.9,
+    "desde_max_30d": -34.39,
+    "peor_24h": {
+     "d": -17.63,
+     "hasta": "2026-11-14T21:00",
+     "desde_max": 72.88
+    },
+    "peor_4h": {
+     "d": -10.19,
+     "hasta": "2026-11-14T21:00",
+     "desde_max": 66.84
+    }
+   },
+   "PEPE": {
+    "precio": 0.00000273,
+    "cambio_30d": -41.91,
+    "desde_max_30d": -51.42,
+    "peor_24h": {
+     "d": -25.74,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0
+    },
+    "peor_4h": {
+     "d": -21.07,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0
+    }
+   },
+   "ENA": {
+    "precio": 0.0843,
+    "cambio_30d": -50.47,
+    "desde_max_30d": -55.7,
+    "peor_24h": {
+     "d": -25.48,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.1
+    },
+    "peor_4h": {
+     "d": -20.02,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 0.1
+    }
+   },
+   "ZEC": {
+    "precio": 832.91,
+    "cambio_30d": -26.72,
+    "desde_max_30d": -39.99,
+    "peor_24h": {
+     "d": -22.69,
+     "hasta": "2026-11-21T03:00",
+     "desde_max": 878.85
+    },
+    "peor_4h": {
+     "d": -18.28,
+     "hasta": "2026-12-05T01:00",
+     "desde_max": 984.18
+    }
+   },
+   "AAVE": {
+    "precio": 75.35,
+    "cambio_30d": -39.63,
+    "desde_max_30d": -45.01,
+    "peor_24h": {
+     "d": -24.38,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 94.12
+    },
+    "peor_4h": {
+     "d": -19.38,
+     "hasta": "2026-12-04T23:00",
+     "desde_max": 88.28
+    }
+   }
+  },
+  "btc_diario": [
+   {
+    "d": "2026-11-15",
+    "ap": 64150.01,
+    "max": 66132.01,
+    "min": 62006,
+    "ci": 65351.05,
+    "cambio": 1.87
+   },
+   {
+    "d": "2026-11-16",
+    "ap": 65351.05,
+    "max": 65696.16,
+    "min": 63905.01,
+    "ci": 64882.87,
+    "cambio": -0.72
+   },
+   {
+    "d": "2026-11-17",
+    "ap": 64882.88,
+    "max": 65447,
+    "min": 63336,
+    "ci": 64947.35,
+    "cambio": 0.1
+   },
+   {
+    "d": "2026-11-18",
+    "ap": 64947.36,
+    "max": 65002,
+    "min": 62062.97,
+    "ci": 63068.22,
+    "cambio": -2.89
+   },
+   {
+    "d": "2026-11-19",
+    "ap": 63068.21,
+    "max": 64080.8,
+    "min": 61428.26,
+    "ci": 61986.73,
+    "cambio": -1.71
+   },
+   {
+    "d": "2026-11-20",
+    "ap": 61986.73,
+    "max": 62639.52,
+    "min": 57778.35,
+    "ci": 58951.51,
+    "cambio": -4.9
+   },
+   {
+    "d": "2026-11-21",
+    "ap": 58951.51,
+    "max": 60996,
+    "min": 55130,
+    "ci": 60215.77,
+    "cambio": 2.14
+   },
+   {
+    "d": "2026-11-22",
+    "ap": 60215.78,
+    "max": 61669.99,
+    "min": 58768.51,
+    "ci": 61271.08,
+    "cambio": 1.75
+   },
+   {
+    "d": "2026-11-23",
+    "ap": 61271.09,
+    "max": 64603.12,
+    "min": 60386,
+    "ci": 61270.93,
+    "cambio": 0
+   },
+   {
+    "d": "2026-11-24",
+    "ap": 61270.92,
+    "max": 61682.01,
+    "min": 59260,
+    "ci": 59832,
+    "cambio": -2.35
+   },
+   {
+    "d": "2026-11-25",
+    "ap": 59832,
+    "max": 60568.01,
+    "min": 57300.38,
+    "ci": 60458.01,
+    "cambio": 1.05
+   },
+   {
+    "d": "2026-11-26",
+    "ap": 60458,
+    "max": 61622.38,
+    "min": 59915,
+    "ci": 60577.18,
+    "cambio": 0.2
+   },
+   {
+    "d": "2026-11-27",
+    "ap": 60577.18,
+    "max": 62248.91,
+    "min": 58792.37,
+    "ci": 59923.1,
+    "cambio": -1.08
+   },
+   {
+    "d": "2026-11-28",
+    "ap": 59923.1,
+    "max": 60266.01,
+    "min": 58934.56,
+    "ci": 59373.34,
+    "cambio": -0.92
+   },
+   {
+    "d": "2026-11-29",
+    "ap": 59373.34,
+    "max": 61000,
+    "min": 58237,
+    "ci": 60013.02,
+    "cambio": 1.08
+   },
+   {
+    "d": "2026-11-30",
+    "ap": 60013.02,
+    "max": 60652.01,
+    "min": 57873,
+    "ci": 59612.76,
+    "cambio": -0.67
+   },
+   {
+    "d": "2026-12-01",
+    "ap": 59612.77,
+    "max": 61500,
+    "min": 59266.66,
+    "ci": 59696.32,
+    "cambio": 0.14
+   },
+   {
+    "d": "2026-12-02",
+    "ap": 59696.32,
+    "max": 60751.05,
+    "min": 58800,
+    "ci": 58934.83,
+    "cambio": -1.28
+   },
+   {
+    "d": "2026-12-03",
+    "ap": 58934.83,
+    "max": 59639.82,
+    "min": 50855,
+    "ci": 52853.16,
+    "cambio": -10.32
+   },
+   {
+    "d": "2026-12-04",
+    "ap": 52853.16,
+    "max": 53637.54,
+    "min": 42000,
+    "ci": 45500,
+    "cambio": -13.91
+   },
+   {
+    "d": "2026-12-05",
+    "ap": 45500,
+    "max": 45937.5,
+    "min": 43060.15,
+    "ci": 44502.35,
+    "cambio": -2.19
+   }
+  ],
+  "derivados": {
+   "interes_abierto_btc": null,
+   "long_short_cuentas": null,
+   "funding_btc": null
+  },
+  "acciones": {
+   "SPY": {
+    "ultimo": 739.18,
+    "cambio_1m": 0.84,
+    "peor_dia": {
+     "d": -3.64,
+     "dia": "2026-11-20"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      722.29
+     ],
+     [
+      "2026-11-24",
+      718.78
+     ],
+     [
+      "2026-11-25",
+      716.7
+     ],
+     [
+      "2026-11-27",
+      728.32
+     ],
+     [
+      "2026-11-30",
+      732.92
+     ],
+     [
+      "2026-12-01",
+      739.05
+     ],
+     [
+      "2026-12-02",
+      738.86
+     ],
+     [
+      "2026-12-03",
+      739.18
+     ]
+    ]
+   },
+   "QQQ": {
+    "ultimo": 672.16,
+    "cambio_1m": 3.88,
+    "peor_dia": {
+     "d": -5.67,
+     "dia": "2026-11-20"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      651.03
+     ],
+     [
+      "2026-11-24",
+      638.1
+     ],
+     [
+      "2026-11-25",
+      633.93
+     ],
+     [
+      "2026-11-27",
+      650.99
+     ],
+     [
+      "2026-11-30",
+      658.15
+     ],
+     [
+      "2026-12-01",
+      670.01
+     ],
+     [
+      "2026-12-02",
+      666.26
+     ],
+     [
+      "2026-12-03",
+      672.16
+     ]
+    ]
+   },
+   "NVDA": {
+    "ultimo": 150.57,
+    "cambio_1m": -17.09,
+    "peor_dia": {
+     "d": -14.01,
+     "dia": "2026-11-20"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ]
+    ]
+   },
+   "TSLA": {
+    "ultimo": 424.76,
+    "cambio_1m": 23.59,
+    "peor_dia": {
+     "d": -7.64,
+     "dia": "2026-11-20"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      385.46
+     ],
+     [
+      "2026-11-24",
+      384.68
+     ],
+     [
+      "2026-11-25",
+      380.14
+     ],
+     [
+      "2026-11-27",
+      400
+     ],
+     [
+      "2026-11-30",
+      413.73
+     ],
+     [
+      "2026-12-01",
+      424.46
+     ],
+     [
+      "2026-12-02",
+      424.59
+     ],
+     [
+      "2026-12-03",
+      424.76
+     ]
+    ]
+   },
+   "COIN": {
+    "ultimo": 97.38,
+    "cambio_1m": -28.83,
+    "peor_dia": {
+     "d": -9.92,
+     "dia": "2026-12-03"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      108.78
+     ],
+     [
+      "2026-11-24",
+      102.35
+     ],
+     [
+      "2026-11-25",
+      103.72
+     ],
+     [
+      "2026-11-27",
+      107.04
+     ],
+     [
+      "2026-11-30",
+      103.91
+     ],
+     [
+      "2026-12-01",
+      109.59
+     ],
+     [
+      "2026-12-02",
+      108.1
+     ],
+     [
+      "2026-12-03",
+      97.38
+     ]
+    ]
+   },
+   "MSTR": {
+    "ultimo": 70.96,
+    "cambio_1m": -45.12,
+    "peor_dia": {
+     "d": -15.49,
+     "dia": "2026-12-03"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      84.4
+     ],
+     [
+      "2026-11-24",
+      77.55
+     ],
+     [
+      "2026-11-25",
+      79.96
+     ],
+     [
+      "2026-11-27",
+      81.62
+     ],
+     [
+      "2026-11-30",
+      79.55
+     ],
+     [
+      "2026-12-01",
+      85.39
+     ],
+     [
+      "2026-12-02",
+      83.97
+     ],
+     [
+      "2026-12-03",
+      70.96
+     ]
+    ]
+   },
+   "MELI": {
+    "ultimo": 1496.49,
+    "cambio_1m": -2.21,
+    "peor_dia": {
+     "d": -4.75,
+     "dia": "2026-11-19"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      1425.08
+     ],
+     [
+      "2026-11-24",
+      1450.31
+     ],
+     [
+      "2026-11-25",
+      1467.3
+     ],
+     [
+      "2026-11-27",
+      1532.92
+     ],
+     [
+      "2026-11-30",
+      1542
+     ],
+     [
+      "2026-12-01",
+      1551.04
+     ],
+     [
+      "2026-12-02",
+      1524.04
+     ],
+     [
+      "2026-12-03",
+      1496.49
+     ]
+    ]
+   },
+   "YPF": {
+    "ultimo": 32.48,
+    "cambio_1m": -15.99,
+    "peor_dia": {
+     "d": -5.96,
+     "dia": "2026-11-16"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      33.18
+     ],
+     [
+      "2026-11-24",
+      31.71
+     ],
+     [
+      "2026-11-25",
+      31.45
+     ],
+     [
+      "2026-11-27",
+      31.85
+     ],
+     [
+      "2026-11-30",
+      33.11
+     ],
+     [
+      "2026-12-01",
+      34.49
+     ],
+     [
+      "2026-12-02",
+      34.12
+     ],
+     [
+      "2026-12-03",
+      32.48
+     ]
+    ]
+   },
+   "GGAL": {
+    "ultimo": 26.32,
+    "cambio_1m": -11.97,
+    "peor_dia": {
+     "d": -6.68,
+     "dia": "2026-12-01"
+    },
+    "ultimos": [
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      25.66
+     ],
+     [
+      "2026-11-25",
+      26.66
+     ],
+     [
+      "2026-11-27",
+      28.08
+     ],
+     [
+      "2026-11-30",
+      29.2
+     ],
+     [
+      "2026-12-01",
+      27.25
+     ],
+     [
+      "2026-12-02",
+      26.64
+     ],
+     [
+      "2026-12-03",
+      26.32
+     ]
+    ]
+   },
+   "^VIX": {
+    "ultimo": 21.67,
+    "cambio_1m": 30.46,
+    "peor_dia": {
+     "d": -25.83,
+     "dia": "2026-11-23"
+    },
+    "ultimos": [
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ]
+    ]
+   }
+  }
+ },
+ "B": {
+  "base": {
+   "tr_pct": 6.31,
+   "te_pct": 2.67,
+   "eventos": 152,
+   "eventos_lista": [
+    {
+     "d": "2020-02-18T20",
+     "cae_pct": -7.93
+    },
+    {
+     "d": "2020-02-25T16",
+     "cae_pct": -7.25
+    },
+    {
+     "d": "2020-03-07T15",
+     "cae_pct": -8.7
+    },
+    {
+     "d": "2020-03-11T10",
+     "cae_pct": -29.19
+    },
+    {
+     "d": "2020-03-17T20",
+     "cae_pct": -7.74
+    },
+    {
+     "d": "2020-03-19T20",
+     "cae_pct": -9.09
+    },
+    {
+     "d": "2020-03-21T20",
+     "cae_pct": -8.79
+    },
+    {
+     "d": "2020-03-26T23",
+     "cae_pct": -7.07
+    },
+    {
+     "d": "2020-04-09T13",
+     "cae_pct": -7.2
+    },
+    {
+     "d": "2020-04-12T16",
+     "cae_pct": -7.94
+    },
+    {
+     "d": "2020-04-30T03",
+     "cae_pct": -9.56
+    },
+    {
+     "d": "2020-05-09T00",
+     "cae_pct": -17.75
+    },
+    {
+     "d": "2020-05-11T11",
+     "cae_pct": -8.15
+    },
+    {
+     "d": "2020-05-20T14",
+     "cae_pct": -8.35
+    },
+    {
+     "d": "2020-06-01T23",
+     "cae_pct": -9.16
+    },
+    {
+     "d": "2020-06-10T18",
+     "cae_pct": -7.23
+    },
+    {
+     "d": "2020-08-01T04",
+     "cae_pct": -7.64
+    },
+    {
+     "d": "2020-09-01T15",
+     "cae_pct": -7.3
+    },
+    {
+     "d": "2020-11-06T20",
+     "cae_pct": -7.36
+    },
+    {
+     "d": "2020-11-25T03",
+     "cae_pct": -8.55
+    },
+    {
+     "d": "2020-11-30T14",
+     "cae_pct": -7.6
+    },
+    {
+     "d": "2020-12-08T08",
+     "cae_pct": -7.45
+    },
+    {
+     "d": "2020-12-20T12",
+     "cae_pct": -7.06
+    },
+    {
+     "d": "2020-12-27T06",
+     "cae_pct": -7
+    },
+    {
+     "d": "2021-01-02T17",
+     "cae_pct": -7.78
+    },
+    {
+     "d": "2021-01-07T17",
+     "cae_pct": -8.14
+    },
+    {
+     "d": "2021-01-09T17",
+     "cae_pct": -7.97
+    },
+    {
+     "d": "2021-01-14T14",
+     "cae_pct": -7.42
+    },
+    {
+     "d": "2021-01-19T10",
+     "cae_pct": -7.45
+    },
+    {
+     "d": "2021-01-25T08",
+     "cae_pct": -7.02
+    },
+    {
+     "d": "2021-01-29T08",
+     "cae_pct": -9.42
+    },
+    {
+     "d": "2021-01-30T21",
+     "cae_pct": -7.22
+    },
+    {
+     "d": "2021-02-06T15",
+     "cae_pct": -8.04
+    },
+    {
+     "d": "2021-02-09T19",
+     "cae_pct": -7.08
+    },
+    {
+     "d": "2021-02-14T09",
+     "cae_pct": -7.25
+    },
+    {
+     "d": "2021-02-21T10",
+     "cae_pct": -7.04
+    },
+    {
+     "d": "2021-02-25T00",
+     "cae_pct": -8.92
+    },
+    {
+     "d": "2021-02-27T04",
+     "cae_pct": -7.11
+    },
+    {
+     "d": "2021-03-03T12",
+     "cae_pct": -7.64
+    },
+    {
+     "d": "2021-03-14T09",
+     "cae_pct": -10.4
+    },
+    {
+     "d": "2021-03-22T05",
+     "cae_pct": -7.79
+    },
+    {
+     "d": "2021-03-24T07",
+     "cae_pct": -7.15
+    },
+    {
+     "d": "2021-04-17T03",
+     "cae_pct": -18.34
+    },
+    {
+     "d": "2021-04-21T21",
+     "cae_pct": -7.76
+    },
+    {
+     "d": "2021-04-24T18",
+     "cae_pct": -7.18
+    },
+    {
+     "d": "2021-05-03T07",
+     "cae_pct": -7.16
+    },
+    {
+     "d": "2021-05-09T20",
+     "cae_pct": -7.68
+    },
+    {
+     "d": "2021-05-11T22",
+     "cae_pct": -8.58
+    },
+    {
+     "d": "2021-05-15T01",
+     "cae_pct": -8.2
+    },
+    {
+     "d": "2021-05-24T19",
+     "cae_pct": -8.05
+    },
+    {
+     "d": "2021-05-26T06",
+     "cae_pct": -8.42
+    },
+    {
+     "d": "2021-06-03T08",
+     "cae_pct": -7.07
+    },
+    {
+     "d": "2021-06-07T00",
+     "cae_pct": -8.25
+    },
+    {
+     "d": "2021-06-11T10",
+     "cae_pct": -7.67
+    },
+    {
+     "d": "2021-06-17T22",
+     "cae_pct": -7.44
+    },
+    {
+     "d": "2021-06-19T14",
+     "cae_pct": -8.02
+    },
+    {
+     "d": "2021-06-24T16",
+     "cae_pct": -8.38
+    },
+    {
+     "d": "2021-07-04T21",
+     "cae_pct": -7.73
+    },
+    {
+     "d": "2021-07-07T07",
+     "cae_pct": -7.11
+    },
+    {
+     "d": "2021-07-19T04",
+     "cae_pct": -7.06
+    },
+    {
+     "d": "2021-07-26T17",
+     "cae_pct": -7.24
+    },
+    {
+     "d": "2021-08-01T03",
+     "cae_pct": -7.51
+    },
+    {
+     "d": "2021-09-06T14",
+     "cae_pct": -8.51
+    },
+    {
+     "d": "2021-09-19T07",
+     "cae_pct": -7.71
+    },
+    {
+     "d": "2021-09-23T13",
+     "cae_pct": -7.6
+    },
+    {
+     "d": "2021-10-20T15",
+     "cae_pct": -7.29
+    },
+    {
+     "d": "2021-10-26T08",
+     "cae_pct": -7.67
+    },
+    {
+     "d": "2021-11-09T21",
+     "cae_pct": -7.23
+    },
+    {
+     "d": "2021-11-15T01",
+     "cae_pct": -7.46
+    },
+    {
+     "d": "2021-11-18T02",
+     "cae_pct": -7.97
+    },
+    {
+     "d": "2021-11-25T11",
+     "cae_pct": -7.46
+    },
+    {
+     "d": "2021-12-02T20",
+     "cae_pct": -9.38
+    },
+    {
+     "d": "2021-12-12T17",
+     "cae_pct": -7.16
+    },
+    {
+     "d": "2021-12-27T17",
+     "cae_pct": -8.11
+    },
+    {
+     "d": "2022-01-04T22",
+     "cae_pct": -7.93
+    },
+    {
+     "d": "2022-01-09T19",
+     "cae_pct": -7.13
+    },
+    {
+     "d": "2022-01-20T03",
+     "cae_pct": -8.84
+    },
+    {
+     "d": "2022-01-23T10",
+     "cae_pct": -7.39
+    },
+    {
+     "d": "2022-01-26T13",
+     "cae_pct": -7.03
+    },
+    {
+     "d": "2022-02-16T18",
+     "cae_pct": -7.06
+    },
+    {
+     "d": "2022-02-21T04",
+     "cae_pct": -7.5
+    },
+    {
+     "d": "2022-02-23T03",
+     "cae_pct": -8.03
+    },
+    {
+     "d": "2022-03-03T13",
+     "cae_pct": -7.1
+    },
+    {
+     "d": "2022-03-09T07",
+     "cae_pct": -7.04
+    },
+    {
+     "d": "2022-04-10T19",
+     "cae_pct": -8.02
+    },
+    {
+     "d": "2022-04-26T00",
+     "cae_pct": -7.03
+    },
+    {
+     "d": "2022-05-04T18",
+     "cae_pct": -9.13
+    },
+    {
+     "d": "2022-05-08T16",
+     "cae_pct": -8.15
+    },
+    {
+     "d": "2022-05-15T23",
+     "cae_pct": -7.16
+    },
+    {
+     "d": "2022-05-31T20",
+     "cae_pct": -7.9
+    },
+    {
+     "d": "2022-06-06T08",
+     "cae_pct": -7.15
+    },
+    {
+     "d": "2022-06-11T04",
+     "cae_pct": -7.26
+    },
+    {
+     "d": "2022-06-21T13",
+     "cae_pct": -7.72
+    },
+    {
+     "d": "2022-06-29T19",
+     "cae_pct": -7.25
+    },
+    {
+     "d": "2022-07-20T14",
+     "cae_pct": -7.65
+    },
+    {
+     "d": "2022-08-18T06",
+     "cae_pct": -8.17
+    },
+    {
+     "d": "2022-08-26T06",
+     "cae_pct": -7.02
+    },
+    {
+     "d": "2022-09-06T00",
+     "cae_pct": -7.22
+    },
+    {
+     "d": "2022-09-12T17",
+     "cae_pct": -7.5
+    },
+    {
+     "d": "2022-09-18T05",
+     "cae_pct": -8.4
+    },
+    {
+     "d": "2022-09-21T17",
+     "cae_pct": -8.77
+    },
+    {
+     "d": "2022-09-27T02",
+     "cae_pct": -8.02
+    },
+    {
+     "d": "2022-11-07T05",
+     "cae_pct": -7.26
+    },
+    {
+     "d": "2023-03-08T20",
+     "cae_pct": -9.31
+    },
+    {
+     "d": "2023-03-14T12",
+     "cae_pct": -7.19
+    },
+    {
+     "d": "2023-03-22T16",
+     "cae_pct": -7.14
+    },
+    {
+     "d": "2023-04-26T12",
+     "cae_pct": -9.11
+    },
+    {
+     "d": "2023-08-16T21",
+     "cae_pct": -13.01
+    },
+    {
+     "d": "2023-12-10T02",
+     "cae_pct": -7.65
+    },
+    {
+     "d": "2024-01-02T12",
+     "cae_pct": -10.05
+    },
+    {
+     "d": "2024-01-11T17",
+     "cae_pct": -7.07
+    },
+    {
+     "d": "2024-03-04T19",
+     "cae_pct": -12.46
+    },
+    {
+     "d": "2024-03-14T03",
+     "cae_pct": -8.96
+    },
+    {
+     "d": "2024-03-16T07",
+     "cae_pct": -7.06
+    },
+    {
+     "d": "2024-03-18T08",
+     "cae_pct": -7.21
+    },
+    {
+     "d": "2024-04-01T13",
+     "cae_pct": -7.57
+    },
+    {
+     "d": "2024-04-11T18",
+     "cae_pct": -7.15
+    },
+    {
+     "d": "2024-04-15T06",
+     "cae_pct": -7.2
+    },
+    {
+     "d": "2024-04-29T22",
+     "cae_pct": -7.35
+    },
+    {
+     "d": "2024-06-23T19",
+     "cae_pct": -7.94
+    },
+    {
+     "d": "2024-07-04T04",
+     "cae_pct": -9.3
+    },
+    {
+     "d": "2024-07-07T02",
+     "cae_pct": -7.03
+    },
+    {
+     "d": "2024-08-02T13",
+     "cae_pct": -7.24
+    },
+    {
+     "d": "2024-08-04T00",
+     "cae_pct": -8.31
+    },
+    {
+     "d": "2024-08-26T22",
+     "cae_pct": -7.84
+    },
+    {
+     "d": "2024-09-06T01",
+     "cae_pct": -7.09
+    },
+    {
+     "d": "2024-12-04T22",
+     "cae_pct": -7.82
+    },
+    {
+     "d": "2024-12-18T18",
+     "cae_pct": -7.55
+    },
+    {
+     "d": "2025-01-20T08",
+     "cae_pct": -7.57
+    },
+    {
+     "d": "2025-01-26T18",
+     "cae_pct": -7.03
+    },
+    {
+     "d": "2025-02-02T01",
+     "cae_pct": -9.13
+    },
+    {
+     "d": "2025-02-24T07",
+     "cae_pct": -8
+    },
+    {
+     "d": "2025-03-02T19",
+     "cae_pct": -8.52
+    },
+    {
+     "d": "2025-03-06T01",
+     "cae_pct": -7.02
+    },
+    {
+     "d": "2025-03-08T22",
+     "cae_pct": -7.12
+    },
+    {
+     "d": "2025-04-05T23",
+     "cae_pct": -7.64
+    },
+    {
+     "d": "2025-04-08T01",
+     "cae_pct": -7.42
+    },
+    {
+     "d": "2025-10-09T21",
+     "cae_pct": -16.02
+    },
+    {
+     "d": "2025-10-16T10",
+     "cae_pct": -7.12
+    },
+    {
+     "d": "2025-11-03T21",
+     "cae_pct": -7.43
+    },
+    {
+     "d": "2025-11-13T06",
+     "cae_pct": -7.39
+    },
+    {
+     "d": "2025-11-20T01",
+     "cae_pct": -7.01
+    },
+    {
+     "d": "2025-11-30T12",
+     "cae_pct": -7.34
+    },
+    {
+     "d": "2026-01-29T01",
+     "cae_pct": -8.45
+    },
+    {
+     "d": "2026-01-30T18",
+     "cae_pct": -9.78
+    },
+    {
+     "d": "2026-02-02T21",
+     "cae_pct": -7.11
+    },
+    {
+     "d": "2026-02-27T08",
+     "cae_pct": -7.21
+    },
+    {
+     "d": "2026-06-01T19",
+     "cae_pct": -7.21
+    },
+    {
+     "d": "2026-11-12T03",
+     "cae_pct": -7.15
+    },
+    {
+     "d": "2026-11-13T22",
+     "cae_pct": -7.23
+    },
+    {
+     "d": "2026-11-19T18",
+     "cae_pct": -7.68
+    },
+    {
+     "d": "2026-12-02T07",
+     "cae_pct": -7.18
+    }
+   ]
+  },
+  "senales": [
+   {
+    "k": "cae ≥10 % en 3 días + volatilidad ×1,8 sobre lo normal",
+    "horas_pct": 1.42,
+    "tr_pct": 30.75,
+    "tr_n": 644,
+    "te_pct": 12.14,
+    "te_n": 206,
+    "veces_base_te": 4.54,
+    "veces_base_tr": 4.87,
+    "avisa_eventos_pct": 5.3
+   },
+   {
+    "k": "cae ≥5 % en 24 h + volatilidad ×1,8 sobre lo normal",
+    "horas_pct": 1.46,
+    "tr_pct": 28.98,
+    "tr_n": 590,
+    "te_pct": 12.5,
+    "te_n": 280,
+    "veces_base_te": 4.68,
+    "veces_base_tr": 4.59,
+    "avisa_eventos_pct": 7.2
+   },
+   {
+    "k": "tendencia bajista (bajo EMA 200 de 4 h) + volatilidad ×1,8 sobre lo normal",
+    "horas_pct": 2.51,
+    "tr_pct": 27.43,
+    "tr_n": 835,
+    "te_pct": 10.96,
+    "te_n": 666,
+    "veces_base_te": 4.1,
+    "veces_base_tr": 4.34,
+    "avisa_eventos_pct": 8.6
+   },
+   {
+    "k": "cae ≥5 % en 24 h + cae ≥10 % en 3 días",
+    "horas_pct": 1.42,
+    "tr_pct": 27,
+    "tr_n": 689,
+    "te_pct": 12.58,
+    "te_n": 159,
+    "veces_base_te": 4.71,
+    "veces_base_tr": 4.28,
+    "avisa_eventos_pct": 5.3
+   },
+   {
+    "k": "cae ≥10 % en 3 días + tendencia bajista (bajo EMA 200 de 4 h)",
+    "horas_pct": 2.42,
+    "tr_pct": 23.88,
+    "tr_n": 1181,
+    "te_pct": 14.77,
+    "te_n": 264,
+    "veces_base_te": 5.53,
+    "veces_base_tr": 3.78,
+    "avisa_eventos_pct": 7.2
+   },
+   {
+    "k": "cae ≥10 % en 3 días",
+    "horas_pct": 2.83,
+    "tr_pct": 23.26,
+    "tr_n": 1419,
+    "te_pct": 14.18,
+    "te_n": 275,
+    "veces_base_te": 5.31,
+    "veces_base_tr": 3.68,
+    "avisa_eventos_pct": 9.2
+   },
+   {
+    "k": "cae ≥5 % en 24 h + tendencia bajista (bajo EMA 200 de 4 h)",
+    "horas_pct": 2.8,
+    "tr_pct": 22.28,
+    "tr_n": 1221,
+    "te_pct": 10.15,
+    "te_n": 453,
+    "veces_base_te": 3.8,
+    "veces_base_tr": 3.53,
+    "avisa_eventos_pct": 10.5
+   },
+   {
+    "k": "cae ≥10 % en 3 días + ≥ 80 % de las alts bajo su EMA 200",
+    "horas_pct": 2.51,
+    "tr_pct": 22.31,
+    "tr_n": 1228,
+    "te_pct": 14.39,
+    "te_n": 271,
+    "veces_base_te": 5.39,
+    "veces_base_tr": 3.53,
+    "avisa_eventos_pct": 7.9
+   },
+   {
+    "k": "volatilidad ×1,8 sobre lo normal + ≥ 80 % de las alts bajo su EMA 200",
+    "horas_pct": 3.03,
+    "tr_pct": 21.92,
+    "tr_n": 1086,
+    "te_pct": 8.97,
+    "te_n": 725,
+    "veces_base_te": 3.36,
+    "veces_base_tr": 3.47,
+    "avisa_eventos_pct": 9.9
+   },
+   {
+    "k": "cae ≥5 % en 24 h",
+    "horas_pct": 4.08,
+    "tr_pct": 20,
+    "tr_n": 1820,
+    "te_pct": 8.53,
+    "te_n": 621,
+    "veces_base_te": 3.19,
+    "veces_base_tr": 3.17,
+    "avisa_eventos_pct": 15.8
+   },
+   {
+    "k": "cae ≥5 % en 24 h + ≥ 80 % de las alts bajo su EMA 200",
+    "horas_pct": 3.48,
+    "tr_pct": 19.64,
+    "tr_n": 1502,
+    "te_pct": 9.03,
+    "te_n": 576,
+    "veces_base_te": 3.38,
+    "veces_base_tr": 3.11,
+    "avisa_eventos_pct": 13.2
+   },
+   {
+    "k": "volatilidad ×1,8 sobre lo normal + fin de semana",
+    "horas_pct": 1.43,
+    "tr_pct": 16.83,
+    "tr_n": 612,
+    "te_pct": 2.49,
+    "te_n": 241,
+    "veces_base_te": 0.93,
+    "veces_base_tr": 2.67,
+    "avisa_eventos_pct": 7.2
+   },
+   {
+    "k": "cae ≥5 % en 24 h + fin de semana",
+    "horas_pct": 0.79,
+    "tr_pct": 15.96,
+    "tr_n": 376,
+    "te_pct": 5.1,
+    "te_n": 98,
+    "veces_base_te": 1.91,
+    "veces_base_tr": 2.53,
+    "avisa_eventos_pct": 6.6
+   },
+   {
+    "k": "≥ 80 % de las alts bajo su EMA 200 + sube ≥5 % en 24 h",
+    "horas_pct": 0.56,
+    "tr_pct": 15.79,
+    "tr_n": 247,
+    "te_pct": 0,
+    "te_n": 90,
+    "veces_base_te": 0,
+    "veces_base_tr": 2.5,
+    "avisa_eventos_pct": 6.6
+   },
+   {
+    "k": "tendencia bajista (bajo EMA 200 de 4 h) + sube ≥5 % en 24 h",
+    "horas_pct": 1.35,
+    "tr_pct": 14.29,
+    "tr_n": 588,
+    "te_pct": 8.76,
+    "te_n": 217,
+    "veces_base_te": 3.28,
+    "veces_base_tr": 2.26,
+    "avisa_eventos_pct": 13.8
+   },
+   {
+    "k": "volatilidad ×1,8 sobre lo normal",
+    "horas_pct": 7.94,
+    "tr_pct": 13.67,
+    "tr_n": 3152,
+    "te_pct": 8.08,
+    "te_n": 1596,
+    "veces_base_te": 3.02,
+    "veces_base_tr": 2.17,
+    "avisa_eventos_pct": 20.4
+   },
+   {
+    "k": "volatilidad ×1,8 sobre lo normal + sube ≥5 % en 24 h",
+    "horas_pct": 1.43,
+    "tr_pct": 13.08,
+    "tr_n": 604,
+    "te_pct": 8.66,
+    "te_n": 254,
+    "veces_base_te": 3.24,
+    "veces_base_tr": 2.07,
+    "avisa_eventos_pct": 11.2
+   },
+   {
+    "k": "fin de semana + sube ≥5 % en 24 h",
+    "horas_pct": 0.69,
+    "tr_pct": 12.79,
+    "tr_n": 344,
+    "te_pct": 7.14,
+    "te_n": 70,
+    "veces_base_te": 2.67,
+    "veces_base_tr": 2.03,
+    "avisa_eventos_pct": 8.6
+   },
+   {
+    "k": "cae ≥10 % en 3 días + fin de semana",
+    "horas_pct": 0.86,
+    "tr_pct": 12.3,
+    "tr_n": 439,
+    "te_pct": 1.28,
+    "te_n": 78,
+    "veces_base_te": 0.48,
+    "veces_base_tr": 1.95,
+    "avisa_eventos_pct": 5.3
+   },
+   {
+    "k": "sube ≥5 % en 24 h",
+    "horas_pct": 4.93,
+    "tr_pct": 11.03,
+    "tr_n": 2185,
+    "te_pct": 7.45,
+    "te_n": 765,
+    "veces_base_te": 2.79,
+    "veces_base_tr": 1.75,
+    "avisa_eventos_pct": 35.5
+   },
+   {
+    "k": "tendencia bajista (bajo EMA 200 de 4 h) + ≥ 80 % de las alts bajo su EMA 200",
+    "horas_pct": 28.85,
+    "tr_pct": 8.52,
+    "tr_n": 9529,
+    "te_pct": 4.82,
+    "te_n": 7720,
+    "veces_base_te": 1.8,
+    "veces_base_tr": 1.35,
+    "avisa_eventos_pct": 43.4
+   },
+   {
+    "k": "tendencia bajista (bajo EMA 200 de 4 h)",
+    "horas_pct": 44.83,
+    "tr_pct": 7.82,
+    "tr_n": 15144,
+    "te_pct": 3.76,
+    "te_n": 11661,
+    "veces_base_te": 1.41,
+    "veces_base_tr": 1.24,
+    "avisa_eventos_pct": 55.3
+   },
+   {
+    "k": "≥ 80 % de las alts bajo su EMA 200",
+    "horas_pct": 38.58,
+    "tr_pct": 7.58,
+    "tr_n": 12289,
+    "te_pct": 4.05,
+    "te_n": 10780,
+    "veces_base_te": 1.52,
+    "veces_base_tr": 1.2,
+    "avisa_eventos_pct": 53.3
+   },
+   {
+    "k": "≥ 80 % de las alts bajo su EMA 200 + fin de semana",
+    "horas_pct": 11.07,
+    "tr_pct": 6.37,
+    "tr_n": 3502,
+    "te_pct": 3.89,
+    "te_n": 3114,
+    "veces_base_te": 1.45,
+    "veces_base_tr": 1.01,
+    "avisa_eventos_pct": 21.7
+   },
+   {
+    "k": "tendencia bajista (bajo EMA 200 de 4 h) + fin de semana",
+    "horas_pct": 13.29,
+    "tr_pct": 5.84,
+    "tr_n": 4502,
+    "te_pct": 3.02,
+    "te_n": 3444,
+    "veces_base_te": 1.13,
+    "veces_base_tr": 0.93,
+    "avisa_eventos_pct": 22.4
+   },
+   {
+    "k": "fin de semana",
+    "horas_pct": 28.56,
+    "tr_pct": 5.48,
+    "tr_n": 9782,
+    "te_pct": 1.92,
+    "te_n": 7296,
+    "veces_base_te": 0.72,
+    "veces_base_tr": 0.87,
+    "avisa_eventos_pct": 46.1
+   }
+  ]
+ },
+ "C": {
+  "ia_sh_long": {
+   "n": 2789,
+   "desde": "2026-10-21",
+   "por_senal": [
+    {
+     "k": "cae ≥5 % en 24 h",
+     "con_n": 321,
+     "con_gana_pct": 62.9,
+     "con_resultado": -1274.72,
+     "sin_n": 2468,
+     "sin_gana_pct": 59.6,
+     "sin_resultado": -5075.07
+    },
+    {
+     "k": "cae ≥10 % en 3 días",
+     "con_n": 221,
+     "con_gana_pct": 62.9,
+     "con_resultado": -1036.95,
+     "sin_n": 2568,
+     "sin_gana_pct": 59.8,
+     "sin_resultado": -5312.84
+    },
+    {
+     "k": "tendencia bajista (bajo EMA 200 de 4 h)",
+     "con_n": 2681,
+     "con_gana_pct": 60.5,
+     "con_resultado": -5799.28,
+     "sin_n": 108,
+     "sin_gana_pct": 48.1,
+     "sin_resultado": -550.51
+    },
+    {
+     "k": "volatilidad ×1,8 sobre lo normal",
+     "con_n": 192,
+     "con_gana_pct": 68.2,
+     "con_resultado": -451.23,
+     "sin_n": 2597,
+     "sin_gana_pct": 59.4,
+     "sin_resultado": -5898.56
+    },
+    {
+     "k": "rompe el mínimo de 20 días",
+     "con_n": 242,
+     "con_gana_pct": 58.3,
+     "con_resultado": -986.13,
+     "sin_n": 2547,
+     "sin_gana_pct": 60.2,
+     "sin_resultado": -5363.66
+    },
+    {
+     "k": "≥ 80 % de las alts bajo su EMA 200",
+     "con_n": 2343,
+     "con_gana_pct": 60.6,
+     "con_resultado": -5372.75,
+     "sin_n": 446,
+     "sin_gana_pct": 56.7,
+     "sin_resultado": -977.04
+    },
+    {
+     "k": "funding alto (> 0,03 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 2789,
+     "sin_gana_pct": 60,
+     "sin_resultado": -6349.79
+    },
+    {
+     "k": "funding negativo (< −0,01 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 2789,
+     "sin_gana_pct": 60,
+     "sin_resultado": -6349.79
+    },
+    {
+     "k": "fin de semana",
+     "con_n": 698,
+     "con_gana_pct": 56.3,
+     "con_resultado": -1046.44,
+     "sin_n": 2091,
+     "sin_gana_pct": 61.3,
+     "sin_resultado": -5303.35
+    },
+    {
+     "k": "sube ≥5 % en 24 h",
+     "con_n": 13,
+     "con_gana_pct": 53.8,
+     "con_resultado": 6.14,
+     "sin_n": 2776,
+     "sin_gana_pct": 60.1,
+     "sin_resultado": -6355.93
+    },
+    {
+     "k": "TODAS",
+     "con_n": 2789,
+     "con_gana_pct": 60,
+     "con_resultado": -6349.79,
+     "sin_n": 0,
+     "sin_gana_pct": null,
+     "sin_resultado": 0
+    }
+   ]
+  },
+  "ia_tr_long": {
+   "n": 125,
+   "desde": "2026-10-21",
+   "por_senal": [
+    {
+     "k": "cae ≥5 % en 24 h",
+     "con_n": 14,
+     "con_gana_pct": 64.3,
+     "con_resultado": 425.6,
+     "sin_n": 111,
+     "sin_gana_pct": 42.3,
+     "sin_resultado": -4436.32
+    },
+    {
+     "k": "cae ≥10 % en 3 días",
+     "con_n": 8,
+     "con_gana_pct": 37.5,
+     "con_resultado": -265.3,
+     "sin_n": 117,
+     "sin_gana_pct": 45.3,
+     "sin_resultado": -3745.42
+    },
+    {
+     "k": "tendencia bajista (bajo EMA 200 de 4 h)",
+     "con_n": 112,
+     "con_gana_pct": 49.1,
+     "con_resultado": -2505.1,
+     "sin_n": 13,
+     "sin_gana_pct": 7.7,
+     "sin_resultado": -1505.62
+    },
+    {
+     "k": "volatilidad ×1,8 sobre lo normal",
+     "con_n": 13,
+     "con_gana_pct": 46.2,
+     "con_resultado": -230.3,
+     "sin_n": 112,
+     "sin_gana_pct": 44.6,
+     "sin_resultado": -3780.42
+    },
+    {
+     "k": "rompe el mínimo de 20 días",
+     "con_n": 5,
+     "con_gana_pct": 40,
+     "con_resultado": -185.5,
+     "sin_n": 120,
+     "sin_gana_pct": 45,
+     "sin_resultado": -3825.22
+    },
+    {
+     "k": "≥ 80 % de las alts bajo su EMA 200",
+     "con_n": 78,
+     "con_gana_pct": 55.1,
+     "con_resultado": -784.29,
+     "sin_n": 47,
+     "sin_gana_pct": 27.7,
+     "sin_resultado": -3226.43
+    },
+    {
+     "k": "funding alto (> 0,03 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 125,
+     "sin_gana_pct": 44.8,
+     "sin_resultado": -4010.72
+    },
+    {
+     "k": "funding negativo (< −0,01 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 125,
+     "sin_gana_pct": 44.8,
+     "sin_resultado": -4010.72
+    },
+    {
+     "k": "fin de semana",
+     "con_n": 19,
+     "con_gana_pct": 42.1,
+     "con_resultado": -704.9,
+     "sin_n": 106,
+     "sin_gana_pct": 45.3,
+     "sin_resultado": -3305.82
+    },
+    {
+     "k": "sube ≥5 % en 24 h",
+     "con_n": 1,
+     "con_gana_pct": 0,
+     "con_resultado": -83.92,
+     "sin_n": 124,
+     "sin_gana_pct": 45.2,
+     "sin_resultado": -3926.8
+    },
+    {
+     "k": "TODAS",
+     "con_n": 125,
+     "con_gana_pct": 44.8,
+     "con_resultado": -4010.72,
+     "sin_n": 0,
+     "sin_gana_pct": null,
+     "sin_resultado": 0
+    }
+   ]
+  },
+  "ia_tr_short": {
+   "n": 81,
+   "desde": "2026-10-21",
+   "por_senal": [
+    {
+     "k": "cae ≥5 % en 24 h",
+     "con_n": 12,
+     "con_gana_pct": 41.7,
+     "con_resultado": -319.2,
+     "sin_n": 69,
+     "sin_gana_pct": 68.1,
+     "sin_resultado": 1861.78
+    },
+    {
+     "k": "cae ≥10 % en 3 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 81,
+     "sin_gana_pct": 64.2,
+     "sin_resultado": 1542.58
+    },
+    {
+     "k": "tendencia bajista (bajo EMA 200 de 4 h)",
+     "con_n": 74,
+     "con_gana_pct": 62.2,
+     "con_resultado": 1054.87,
+     "sin_n": 7,
+     "sin_gana_pct": 85.7,
+     "sin_resultado": 487.71
+    },
+    {
+     "k": "volatilidad ×1,8 sobre lo normal",
+     "con_n": 5,
+     "con_gana_pct": 100,
+     "con_resultado": 310.22,
+     "sin_n": 76,
+     "sin_gana_pct": 61.8,
+     "sin_resultado": 1232.36
+    },
+    {
+     "k": "rompe el mínimo de 20 días",
+     "con_n": 3,
+     "con_gana_pct": 100,
+     "con_resultado": 235.2,
+     "sin_n": 78,
+     "sin_gana_pct": 62.8,
+     "sin_resultado": 1307.38
+    },
+    {
+     "k": "≥ 80 % de las alts bajo su EMA 200",
+     "con_n": 69,
+     "con_gana_pct": 58,
+     "con_resultado": 129.28,
+     "sin_n": 12,
+     "sin_gana_pct": 100,
+     "sin_resultado": 1413.3
+    },
+    {
+     "k": "funding alto (> 0,03 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 81,
+     "sin_gana_pct": 64.2,
+     "sin_resultado": 1542.58
+    },
+    {
+     "k": "funding negativo (< −0,01 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 81,
+     "sin_gana_pct": 64.2,
+     "sin_resultado": 1542.58
+    },
+    {
+     "k": "fin de semana",
+     "con_n": 6,
+     "con_gana_pct": 50,
+     "con_resultado": 68.83,
+     "sin_n": 75,
+     "sin_gana_pct": 65.3,
+     "sin_resultado": 1473.75
+    },
+    {
+     "k": "sube ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 81,
+     "sin_gana_pct": 64.2,
+     "sin_resultado": 1542.58
+    },
+    {
+     "k": "TODAS",
+     "con_n": 81,
+     "con_gana_pct": 64.2,
+     "con_resultado": 1542.58,
+     "sin_n": 0,
+     "sin_gana_pct": null,
+     "sin_resultado": 0
+    }
+   ]
+  },
+  "bot_medio_short": {
+   "n": 17,
+   "por_senal": [
+    {
+     "k": "cae ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 17,
+     "sin_gana_pct": 70.6,
+     "sin_resultado": 186.44
+    },
+    {
+     "k": "cae ≥10 % en 3 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 17,
+     "sin_gana_pct": 70.6,
+     "sin_resultado": 186.44
+    },
+    {
+     "k": "tendencia bajista (bajo EMA 200 de 4 h)",
+     "con_n": 10,
+     "con_gana_pct": 70,
+     "con_resultado": 79.73,
+     "sin_n": 7,
+     "sin_gana_pct": 71.4,
+     "sin_resultado": 106.71
+    },
+    {
+     "k": "volatilidad ×1,8 sobre lo normal",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 17,
+     "sin_gana_pct": 70.6,
+     "sin_resultado": 186.44
+    },
+    {
+     "k": "rompe el mínimo de 20 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 17,
+     "sin_gana_pct": 70.6,
+     "sin_resultado": 186.44
+    },
+    {
+     "k": "≥ 80 % de las alts bajo su EMA 200",
+     "con_n": 13,
+     "con_gana_pct": 61.5,
+     "con_resultado": 73.02,
+     "sin_n": 4,
+     "sin_gana_pct": 100,
+     "sin_resultado": 113.42
+    },
+    {
+     "k": "funding alto (> 0,03 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 17,
+     "sin_gana_pct": 70.6,
+     "sin_resultado": 186.44
+    },
+    {
+     "k": "funding negativo (< −0,01 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 17,
+     "sin_gana_pct": 70.6,
+     "sin_resultado": 186.44
+    },
+    {
+     "k": "fin de semana",
+     "con_n": 3,
+     "con_gana_pct": 66.7,
+     "con_resultado": -2.02,
+     "sin_n": 14,
+     "sin_gana_pct": 71.4,
+     "sin_resultado": 188.46
+    },
+    {
+     "k": "sube ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 17,
+     "sin_gana_pct": 70.6,
+     "sin_resultado": 186.44
+    },
+    {
+     "k": "TODAS",
+     "con_n": 17,
+     "con_gana_pct": 70.6,
+     "con_resultado": 186.44,
+     "sin_n": 0,
+     "sin_gana_pct": null,
+     "sin_resultado": 0
+    }
+   ]
+  },
+  "bot_tx_short": {
+   "n": 14,
+   "por_senal": [
+    {
+     "k": "cae ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 14,
+     "sin_gana_pct": 85.7,
+     "sin_resultado": 64.9
+    },
+    {
+     "k": "cae ≥10 % en 3 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 14,
+     "sin_gana_pct": 85.7,
+     "sin_resultado": 64.9
+    },
+    {
+     "k": "tendencia bajista (bajo EMA 200 de 4 h)",
+     "con_n": 14,
+     "con_gana_pct": 85.7,
+     "con_resultado": 64.9,
+     "sin_n": 0,
+     "sin_gana_pct": null,
+     "sin_resultado": 0
+    },
+    {
+     "k": "volatilidad ×1,8 sobre lo normal",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 14,
+     "sin_gana_pct": 85.7,
+     "sin_resultado": 64.9
+    },
+    {
+     "k": "rompe el mínimo de 20 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 14,
+     "sin_gana_pct": 85.7,
+     "sin_resultado": 64.9
+    },
+    {
+     "k": "≥ 80 % de las alts bajo su EMA 200",
+     "con_n": 11,
+     "con_gana_pct": 81.8,
+     "con_resultado": 28.09,
+     "sin_n": 3,
+     "sin_gana_pct": 100,
+     "sin_resultado": 36.81
+    },
+    {
+     "k": "funding alto (> 0,03 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 14,
+     "sin_gana_pct": 85.7,
+     "sin_resultado": 64.9
+    },
+    {
+     "k": "funding negativo (< −0,01 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 14,
+     "sin_gana_pct": 85.7,
+     "sin_resultado": 64.9
+    },
+    {
+     "k": "fin de semana",
+     "con_n": 4,
+     "con_gana_pct": 100,
+     "con_resultado": 39.56,
+     "sin_n": 10,
+     "sin_gana_pct": 80,
+     "sin_resultado": 25.34
+    },
+    {
+     "k": "sube ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 14,
+     "sin_gana_pct": 85.7,
+     "sin_resultado": 64.9
+    },
+    {
+     "k": "TODAS",
+     "con_n": 14,
+     "con_gana_pct": 85.7,
+     "con_resultado": 64.9,
+     "sin_n": 0,
+     "sin_gana_pct": null,
+     "sin_resultado": 0
+    }
+   ]
+  },
+  "bot_x_long": {
+   "n": 40,
+   "por_senal": [
+    {
+     "k": "cae ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 40,
+     "sin_gana_pct": 72.5,
+     "sin_resultado": -123.16
+    },
+    {
+     "k": "cae ≥10 % en 3 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 40,
+     "sin_gana_pct": 72.5,
+     "sin_resultado": -123.16
+    },
+    {
+     "k": "tendencia bajista (bajo EMA 200 de 4 h)",
+     "con_n": 6,
+     "con_gana_pct": 50,
+     "con_resultado": -174.41,
+     "sin_n": 34,
+     "sin_gana_pct": 76.5,
+     "sin_resultado": 51.25
+    },
+    {
+     "k": "volatilidad ×1,8 sobre lo normal",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 40,
+     "sin_gana_pct": 72.5,
+     "sin_resultado": -123.16
+    },
+    {
+     "k": "rompe el mínimo de 20 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 40,
+     "sin_gana_pct": 72.5,
+     "sin_resultado": -123.16
+    },
+    {
+     "k": "≥ 80 % de las alts bajo su EMA 200",
+     "con_n": 29,
+     "con_gana_pct": 75.9,
+     "con_resultado": -16.11,
+     "sin_n": 11,
+     "sin_gana_pct": 63.6,
+     "sin_resultado": -107.05
+    },
+    {
+     "k": "funding alto (> 0,03 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 40,
+     "sin_gana_pct": 72.5,
+     "sin_resultado": -123.16
+    },
+    {
+     "k": "funding negativo (< −0,01 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 40,
+     "sin_gana_pct": 72.5,
+     "sin_resultado": -123.16
+    },
+    {
+     "k": "fin de semana",
+     "con_n": 15,
+     "con_gana_pct": 86.7,
+     "con_resultado": 229.42,
+     "sin_n": 25,
+     "sin_gana_pct": 64,
+     "sin_resultado": -352.58
+    },
+    {
+     "k": "sube ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 40,
+     "sin_gana_pct": 72.5,
+     "sin_resultado": -123.16
+    },
+    {
+     "k": "TODAS",
+     "con_n": 40,
+     "con_gana_pct": 72.5,
+     "con_resultado": -123.16,
+     "sin_n": 0,
+     "sin_gana_pct": null,
+     "sin_resultado": 0
+    }
+   ]
+  },
+  "bot_x_short": {
+   "n": 8,
+   "por_senal": [
+    {
+     "k": "cae ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "cae ≥10 % en 3 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "tendencia bajista (bajo EMA 200 de 4 h)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "volatilidad ×1,8 sobre lo normal",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "rompe el mínimo de 20 días",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "≥ 80 % de las alts bajo su EMA 200",
+     "con_n": 6,
+     "con_gana_pct": 100,
+     "con_resultado": 141.26,
+     "sin_n": 2,
+     "sin_gana_pct": 100,
+     "sin_resultado": 29
+    },
+    {
+     "k": "funding alto (> 0,03 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "funding negativo (< −0,01 %)",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "fin de semana",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "sube ≥5 % en 24 h",
+     "con_n": 0,
+     "con_gana_pct": null,
+     "con_resultado": 0,
+     "sin_n": 8,
+     "sin_gana_pct": 100,
+     "sin_resultado": 170.26
+    },
+    {
+     "k": "TODAS",
+     "con_n": 8,
+     "con_gana_pct": 100,
+     "con_resultado": 170.26,
+     "sin_n": 0,
+     "sin_gana_pct": null,
+     "sin_resultado": 0
+    }
+   ]
+  }
+ }
+}
