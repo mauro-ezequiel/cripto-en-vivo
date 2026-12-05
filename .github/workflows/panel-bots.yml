@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: '20'
       - name: En vivo (rápido, conserva el último backtest)
-        run: node herramientas/panel-bots.js && node herramientas/publicar.js panel-bots.json "Panel: en vivo"
+        run: node herramientas/panel-bots.js && node herramientas/publicar.js panel-bots.json "Panel en vivo"
       - name: Backtest de 4 años con las reglas actuales
         continue-on-error: true
         timeout-minutes: 300
@@ -44,4 +44,4 @@ jobs:
           BT_DAYS: '1460'
           NO_PUBLISH: '1'
       - name: Panel completo
-        run: node herramientas/panel-bots.js && node herramientas/publicar.js panel-bots.json "Panel: backtest de 4 años + en vivo"
+        run: node herramientas/panel-bots.js && node herramientas/publicar.js panel-bots.json "Panel con backtest de 4 años"
