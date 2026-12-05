@@ -17,9 +17,11 @@ const pct = (a, b) => b ? +(100 * a / b).toFixed(1) : null, r2 = x => x == null 
 const day = t => new Date(t).toISOString().slice(0, 10);
 
 (async () => {
+  const F = 'https://fapi.binance.com';
   const R = { nota: 'Ver comentario al inicio del script. Caída violenta = toca −7 % o menos en las 24 h siguientes (BTC).', A: {}, B: {}, C: {} };
   const save = () => fs.writeFileSync('investigacion-crash.json', JSON.stringify(R, null, 1));
   /* ---------- A) últimos 30 días ---------- */
+  if (!process.env.SOLO_B) {
   const T30 = NOW - 32 * 864e5, ALTS = ['ETH','SOL','XRP','BNB','DOGE','ADA','LINK','AVAX','LTC','DOT','TRX','BCH','NEAR','UNI','SUI','HYPE','PEPE','ENA','ZEC','AAVE'];
   const rec = {}; for (const s of ['BTC'].concat(ALTS)) { rec[s] = await kl(s + 'USDT', '1h', T30); }
   const worst = (B, w) => { let best = { d: 0 }; for (let i = w; i < B.length; i++) { const hi = Math.max(...B.slice(i - w, i).map(x => x.h)), d = (B[i].l / hi - 1) * 100; if (d < best.d) best = { d: r2(d), hasta: new Date(B[i].t).toISOString().slice(0, 16), desde_max: r2(hi) }; } return best; };
@@ -28,8 +30,7 @@ const day = t => new Date(t).toISOString().slice(0, 10);
   const btc = rec.BTC; R.A.btc_diario = []; { const byD = {}; for (const b of btc) { const d = day(b.t); (byD[d] = byD[d] || []).push(b); }
     for (const [d, L] of Object.entries(byD).slice(-21)) R.A.btc_diario.push({ d, ap: r2(L[0].o), max: r2(Math.max(...L.map(x => x.h))), min: r2(Math.min(...L.map(x => x.l))), ci: r2(L.at(-1).c), cambio: r2((L.at(-1).c / L[0].o - 1) * 100) }); }
   /* derivados */
-  const F = 'https://fapi.binance.com';
-  const oi = await J(`${F}/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=180`), ls = await J(`${F}/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=4h&limit=180`), fr = await J(`${F}/fapi/v1/fundingRate?symbol=BTCUSDT&limit=90`);
+    const oi = await J(`${F}/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=180`), ls = await J(`${F}/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=4h&limit=180`), fr = await J(`${F}/fapi/v1/fundingRate?symbol=BTCUSDT&limit=90`);
   R.A.derivados = { interes_abierto_btc: oi && oi.filter((_, i) => i % 6 === 5).map(x => ({ d: new Date(+x.timestamp).toISOString().slice(0, 13), oi_usd_mil_m: r2(+x.sumOpenInterestValue / 1e9) })),
     long_short_cuentas: ls && ls.filter((_, i) => i % 6 === 5).map(x => ({ d: new Date(+x.timestamp).toISOString().slice(0, 13), longs_pct: r2(+x.longAccount * 100) })),
     funding_btc: fr && fr.filter((_, i) => i % 3 === 2).map(x => ({ d: new Date(+x.fundingTime).toISOString().slice(0, 13), pct: +(+x.fundingRate * 100).toFixed(4) })) };
@@ -38,7 +39,7 @@ const day = t => new Date(t).toISOString().slice(0, 10);
     const q = j && j.chart && j.chart.result && j.chart.result[0]; if (!q) continue; const C = q.indicators.quote[0].close, Tm = q.timestamp; const L = Tm.map((t, i) => ({ d: day(t * 1e3), c: C[i] })).filter(x => x.c != null);
     let pe = { d: 0 }; for (let i = 1; i < L.length; i++) { const d = (L[i].c / L[i - 1].c - 1) * 100; if (d < pe.d) pe = { d: r2(d), dia: L[i].d }; }
     R.A.acciones[s] = { ultimo: r2(L.at(-1).c), cambio_1m: r2((L.at(-1).c / L[0].c - 1) * 100), peor_dia: pe, ultimos: L.slice(-8).map(x => [x.d, r2(x.c)]) }; }
-  save(); console.log('A listo');
+  save(); console.log('A listo'); }
 
   /* ---------- B) señales previas a caídas violentas, BTC 1 h desde 2020 ---------- */
   const T0 = Date.UTC(2020, 0, 1); const B = await kl('BTCUSDT', '1h', T0); console.log('btc 1h', B.length);
@@ -70,15 +71,30 @@ const day = t => new Date(t).toISOString().slice(0, 10);
   R.B.base = { tr_pct: r2(bT * 100), te_pct: r2(bE * 100), eventos: ev.length, eventos_lista: ev.map(i => ({ d: new Date(B[i].t).toISOString().slice(0, 13), cae_pct: r2(fut[i] * 100) })) };
   R.B.senales = Object.entries(st).map(([k, o]) => ({ k, horas_pct: r2(100 * (o.tr[1] + o.te[1]) / hrs), tr_pct: r2(P(o.tr) * 100), tr_n: o.tr[1], te_pct: r2(P(o.te) * 100), te_n: o.te[1], veces_base_te: r2(P(o.te) / bE), veces_base_tr: r2(P(o.tr) / bT), avisa_eventos_pct: pct(o.ev.size, ev.length) }))
     .filter(r => r.tr_n >= 150).sort((a, b) => (b.veces_base_tr || 0) - (a.veces_base_tr || 0));
+  /* regla compuesta que usa la página: TORMENTA / PRECAUCIÓN / NORMAL */
+  const nivel = i => { const S = sig(i), v = S['volatilidad ×1,8 sobre lo normal'], d1 = S['cae ≥5 % en 24 h'], d3 = S['cae ≥10 % en 3 días'];
+    return (d1 && v) || (d3 && v) || (d1 && d3) ? 2 : d1 || d3 || v ? 1 : 0; };
+  { const g = {}; const eAlt = {}; const altFut = (i) => { let k = 0, s = 0; for (const L of Object.values(AL)) { const j = L.findIndex ? null : null; } return null; };
+    for (let i = 900; i < n - 24; i++) { if (isNaN(fut[i]) || isNaN(atrMed[i])) continue; const lv = nivel(i), part = B[i].t < SPLIT ? 'tr' : 'te', k = lv + part, o = g[k] = g[k] || { n: 0, c7: 0, c5: 0, c10: 0, peor: 0 };
+      o.n++; o.c7 += fut[i] <= -.07; o.c5 += fut[i] <= -.05; o.c10 += fut[i] <= -.10; o.peor = Math.min(o.peor, fut[i]); }
+    R.B.niveles = Object.fromEntries(Object.entries(g).map(([k, o]) => [k, { horas: o.n, cae5_pct: pct(o.c5, o.n), cae7_pct: pct(o.c7, o.n), cae10_pct: pct(o.c10, o.n), peor_pct: r2(o.peor * 100) }]));
+    R.B.niveles_eventos = { avisados_en_24h_previas: pct(ev.filter(i0 => { for (let j = Math.max(900, i0 - 24); j <= i0; j++) if (nivel(j) === 2) return true; return false; }).length, ev.length),
+      con_precaucion_o_mas: pct(ev.filter(i0 => { for (let j = Math.max(900, i0 - 24); j <= i0; j++) if (nivel(j) >= 1) return true; return false; }).length, ev.length) };
+    /* alts: ¿la tormenta de BTC anticipa caídas de las alts? (mínimo de 24 h ≤ −10 %) */
+    const ga = {}; for (const [s, L] of Object.entries(AL)) { const im = new Map(L.map((b, k) => [b.t, k])); for (let i = 900; i < n - 24; i += 1) { const k = im.get(B[i].t); if (k == null || k + 24 >= L.length || isNaN(atrMed[i])) continue;
+        let mn = Infinity; for (let j = k + 1; j <= k + 24; j++) mn = Math.min(mn, L[j].l); const y = mn / L[k].c - 1 <= -.10, lv = nivel(i), part = B[i].t < SPLIT ? 'tr' : 'te', o = ga[lv + part] = ga[lv + part] || [0, 0]; o[0] += y; o[1]++; } }
+    R.B.alts_cae10_24h = Object.fromEntries(Object.entries(ga).map(([k, o]) => [k, pct(o[0], o[1])])); }
+  /* hoy */
+  R.B.hoy = Array.from({ length: 72 }, (_, q) => n - 72 + q).map(i => ({ h: new Date(B[i].t).toISOString().slice(5, 13), nivel: nivel(i), r24: r2((c[i] / c[i - 24] - 1) * 100), vol: r2(A[i] / atrMed[i]) }));
   save(); console.log('B listo');
 
   /* ---------- C) ¿un freno en los bots habría ayudado? ---------- */
   const raw = f => J(`https://raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/${f}`);
   const ia = await raw('ia-ops.json'), bit = await raw('bitacora.json'); const idx = t => { let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (B[m].t <= t) lo = m; else hi = m - 1; } return lo; };
   const grp = (ops, val, dirF) => { const out = {}; for (const o of ops) { const v = val(o); if (v == null) continue; const i = idx(o.t - 1); if (i < 900) continue; const S = sig(i), d = dirF(o);
-      for (const k of keys.concat(['TODAS'])) { const on = k === 'TODAS' ? true : !!S[k]; const g = out[k] = out[k] || { on: [0, 0, 0], off: [0, 0, 0] }, x = g[on ? 'on' : 'off']; x[0]++; x[1] += v > 0; x[2] += v; } }
+      const lvv = nivel(i); for (const k of keys.concat(['TODAS', 'NIVEL tormenta', 'NIVEL precaución o más'])) { const on = k === 'TODAS' ? true : k === 'NIVEL tormenta' ? lvv === 2 : k === 'NIVEL precaución o más' ? lvv >= 1 : !!S[k]; const g = out[k] = out[k] || { on: [0, 0, 0], off: [0, 0, 0] }, x = g[on ? 'on' : 'off']; x[0]++; x[1] += v > 0; x[2] += v; } }
     return Object.entries(out).map(([k, g]) => ({ k, con_n: g.on[0], con_gana_pct: pct(g.on[1], g.on[0]), con_resultado: r2(g.on[2]), sin_n: g.off[0], sin_gana_pct: pct(g.off[1], g.off[0]), sin_resultado: r2(g.off[2]) })); };
-  if (ia && ia.ops) { const L = ia.ops.filter(o => o.st !== 'open'); for (const f of ['sh', 'tr']) for (const dir of [1, -1]) { const M = L.filter(o => o.f === f && o.dir === dir); if (M.length < 20) continue;
+  if (ia && ia.ops) { const L = ia.ops.filter(o => o.st !== 'open'); for (const pr of [0, 1]) { const M = L.filter(o => !!o.pr === !!pr && o.dir === 1); if (M.length >= 20) R.C['ia_long_' + (pr ? 'practica' : 'real')] = { n: M.length, por_senal: grp(M, o => o.pnl, o => o.dir).filter(r => r.k.startsWith('NIVEL') || r.k === 'TODAS') }; } for (const f of ['sh', 'tr']) for (const dir of [1, -1]) { const M = L.filter(o => o.f === f && o.dir === dir); if (M.length < 20) continue;
       R.C['ia_' + f + (dir > 0 ? '_long' : '_short')] = { n: M.length, desde: day(Math.min(...M.map(o => o.t))), por_senal: grp(M, o => o.pnl, o => o.dir) }; } }
   if (bit && bit.ops) { const L = bit.ops.filter(o => o.out && o.out.pct != null); for (const m of ['medio', 'tx', 'x']) for (const dir of [1, -1]) { const M = L.filter(o => o.m === m && o.dir === dir); if (M.length < 8) continue;
       R.C['bot_' + m + (dir > 0 ? '_long' : '_short')] = { n: M.length, por_senal: grp(M, o => o.out.pct, o => o.dir) }; } }
