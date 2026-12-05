@@ -1627,7 +1627,8 @@ function calcEsc0(b){const n=b.length;if(n<200)return null;const A=[];{let a=0;f
    · su lectura de la última vela cerrada (4 h para TRADING; 15 o 30 min para SHOOTER): si cumple su regla de entrada, el puntaje y si entraría.
    La lectura queda fija hasta que cierra la vela siguiente. No cambia los bots ni las señales. */
 /* textos de encabezado del gráfico con fondo oscuro, para que se lean aunque pasen por encima de otras líneas */
-function hdrTxt(ctx,t,x,y){const m=ctx.measureText(t),a=m.actualBoundingBoxAscent||9,d=m.actualBoundingBoxDescent||3,f=ctx.fillStyle;ctx.fillStyle='rgba(8,10,16,.72)';ctx.fillRect(x-3,y-a-2,m.width+6,a+d+4);ctx.fillStyle=f;ctx.fillText(t,x,y);}
+var HDRQ=[];function hdrTxt(ctx,t,x,y){HDRQ.push({t,x,y,f:ctx.font,c:ctx.fillStyle,b:ctx.textBaseline});}
+function hdrFlush(ctx){ctx.save();ctx.textAlign='left';for(const q of HDRQ){ctx.font=q.f;ctx.textBaseline=q.b;const m=ctx.measureText(q.t),a=m.actualBoundingBoxAscent||9,d=m.actualBoundingBoxDescent||3;ctx.fillStyle='rgba(8,10,16,.9)';ctx.fillRect(q.x-3,q.y-a-2,m.width+6,a+d+4);ctx.fillStyle=q.c;ctx.fillText(q.t,q.x,q.y);}ctx.restore();HDRQ=[];}
 var IAWT={},IAMF='',IAMOK=0;
 const IAF2IND={r14:'rsi',r7:'rsi',adx:'adx',di:'adx',d21:'ema',d50:'ema',d200:'ema',e921:'ema',st:'supertrend',fl6:'cvd',vr:'vprofile',z:'bollinger',atrP:'bollinger',fig:'fig',mh:'macd',hl20:'canal',agF:'kon',agC:'kon'};
 function iaModeApply(force){const f=iavFam(),ok=!!(typeof IAM!=='undefined'&&IAM&&IAM[f]&&IAM[f].entry);if(!force&&IAMF===f&&IAMOK===+ok)return;IAMF=f;IAMOK=+ok;
@@ -1793,6 +1794,7 @@ function drawInd(ctx,w,h){
         ctx.strokeStyle=col;ctx.globalAlpha=l===.618?.95:.6;ctx.lineWidth=l===.618?1.5:1;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(paneW,y);ctx.stroke();
         ctx.fillStyle=col;ctx.fillText(`${l} (${fp(p)})`,fx,y-1);ctx.globalAlpha=1;});
     }
+    try{hdrFlush(ctx);}catch(e){HDRQ=[];}
   }
   ctx.restore();
 
