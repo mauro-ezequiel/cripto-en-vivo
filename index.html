@@ -697,6 +697,7 @@ body.fs-on .mnav,.lqx.big~.mnav{display:none!important}
 .cal-d b{font-size:12px}.cal-d i{font-style:normal;font-size:12px}.cal-d em{position:absolute;top:1px;right:4px;font-style:normal;font-size:10px;color:#f0b90b}.cal-d.r-long{background:rgba(32,178,108,.12)}.cal-d.r-cuid{background:rgba(239,69,74,.12)}.cal-d.r-no{background:rgba(120,120,120,.18)}.cal-d.r-short{background:rgba(239,69,74,.06)}
 .cal-d.hoy{outline:2px solid #f0b90b}.cal-d.sel{outline:2px solid #8c9eff}.cal-e{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:10px}.cal-o{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.cal-o button{background:#2a2f3d;border:1px solid transparent;color:#fff;border-radius:8px;padding:5px 8px;font:inherit;font-size:12px;cursor:pointer}.cal-o button.on{border-color:#f0b90b}
 .cal-e input{width:100%}.cal-w{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cal-w label{display:flex;flex-direction:column;font-size:11px;color:var(--mut,#8a8f9c);gap:2px}.cal-w select{min-width:0;width:100%}.cal-l{font-size:12px;margin-top:8px;display:grid;gap:3px}
+.estr-pre{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.estr-pre button{background:#2a2f3d;border:1px solid transparent;color:#fff;border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer}.estr-pre button.on{border-color:#f0b90b}
 </style>
 <style id="pulido">
 /* ---------- PULIDO DE DISEÑO (octubre 2026) · criterios de Emil Kowalski (design engineering) y tasteskill ----------
@@ -5616,33 +5617,48 @@ function pilGoChart(p,scroll=true){const a=p.mk==='a';if(a&&mode!=='a')applyMode
    Estrategia: un esquema editable para organizar cada operación: entrar con poco margen y poco apalancamiento, tomar ganancia,
    salvavidas (abrir otra posición cerca de la liquidación) y, si sigue en contra, agregar margen en vez de abrir otra.
    Las cuentas de liquidación son aproximadas (margen aislado, mantenimiento 0,5 %); Binance puede variar un poco. */
-var ESTR={mg:50,lev:3,tp:10,trig:5,sv:1,am:1,px:'',dir:1};try{const e=JSON.parse(localStorage.getItem('cv_estr')||'null');if(e)ESTR=Object.assign(ESTR,e);}catch(e){}
+/* Estrategia por capital (diciembre 2026): capital total, cuántas operaciones y qué % va a cada una, salvavidas con su propio % y apalancamiento,
+   qué hacer al final (resto como margen, cerrar con un stop o nada) y qué % de cada ganancia va a Earn.
+   Dos esquemas listos: "Tu plan" (el que propuso el usuario) y "Recomendada" (muy difícil de liquidar: × 2, salvavidas × 2 a −15 % y cierre a −30 %). */
+const ESTR_PRE={
+  tuyo:{n:'Tu plan',cap:1000,ops:2,pct:20,lev:3,tp:10,svM:'liq',svV:5,svP:15,svL:5,fin:'margen',stop:35,earn:70},
+  reco:{n:'Recomendada (difícil de liquidar)',cap:1000,ops:2,pct:20,lev:2,tp:10,svM:'caida',svV:15,svP:15,svL:2,fin:'stop',stop:30,earn:70}};
+var ESTR=Object.assign({pre:'reco',px:'',dir:1},ESTR_PRE.reco);try{const e=JSON.parse(localStorage.getItem('cv_estr')||'null');if(e&&e.cap)ESTR=Object.assign(ESTR,e);}catch(e){}
 const planT=()=>{try{localStorage.setItem('cv_plan_t',String(Date.now()));}catch(e){}if(typeof cloudSave==='function')cloudSave();};
 const estrSave=()=>{try{localStorage.setItem('cv_estr',JSON.stringify(ESTR));}catch(e){}planT();};
 const ESTR_MM=.005,estrLiq=(avg,not,mg,d)=>avg*(1-d*(mg/not-ESTR_MM));
-function estrPlan(px,d){const E=ESTR,m1=E.mg,n1=m1*E.lev,L1=estrLiq(px,n1,m1,d),tp1=px*(1+d*E.tp/100/E.lev),
-    t1=L1*(1+d*E.trig/100) /* precio de alarma: a trig % de la liquidación */,m2=m1*E.sv,n2=m2*E.lev,N=n1+n2,M=m1+m2,avg=N/(n1/px+n2/t1),L2=estrLiq(avg,N,M,d),tp2=avg*(1+d*E.tp/100*M/N),
-    t2=L2*(1+d*E.trig/100),add=m1*E.am,L3=estrLiq(avg,N,M+add,d),riesgo=M+add;
-  return {m1,n1,L1,tp1,t1,m2,n2,avg,L2,tp2,t2,add,L3,riesgo,M};}
-function estrRender(){const el=$('estrBody');if(!el)return;if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
-  const E=ESTR,ops=PIL.filter(p=>!p.closed&&p.mk!=='a'),px=parseFloat(String(E.px).replace(',','.')),ok=px>0,d=+E.dir||1,P=ok?estrPlan(px,d):null,f=v=>ok?fp(v):'—',u=v=>fusdN(v),pc=(a,b)=>ok?` (${((a/b-1)*100*d>=0?'+':'')}${((a/b-1)*100).toFixed(1).replace('.',',')} %)`:'';
+/* todo en precio relativo (1 = entrada); se multiplica por el precio si hay */
+function estrPlan(d){const E=ESTR,m1=E.cap*E.pct/100,n1=m1*E.lev,L1=estrLiq(1,n1,m1,d),tp1=1+d*E.tp/100/E.lev;
+  const T=E.svM==='liq'?L1*(1+d*E.svV/100):1-d*E.svV/100,svOk=d>0?T>L1:T<L1,m2=E.cap*E.svP/100,n2=m2*E.svL,N=n1+n2,M=m1+m2,avg=N/(n1/1+n2/T),L2=estrLiq(avg,N,M,d),tp2=avg*(1+d*E.tp/100*M/N);
+  const usado=E.ops*(m1+m2),resto=Math.max(0,E.cap-usado),add=resto/E.ops,T2=L2*(1+d*5/100),L3=estrLiq(avg,N,M+add,d),S=1-d*E.stop/100,stopOk=d>0?S>L2:S<L2,lossStop=-d*(S/avg-1)*N;
+  const perdOp=E.fin==='margen'?M+add:E.fin==='stop'&&stopOk?Math.min(M,lossStop):M;return {m1,n1,L1,tp1,T,svOk,m2,n2,N,M,avg,L2,tp2,usado,resto,add,T2,L3,S,stopOk,lossStop,perdOp};}
+function estrRender(){const el=$('estrBody');if(!el)return;if(el.contains(document.activeElement)&&['INPUT','SELECT'].includes(document.activeElement.tagName))return;
+  const E=ESTR,ops=PIL.filter(p=>!p.closed&&p.mk!=='a'),px=parseFloat(String(E.px).replace(',','.')),hp=px>0,d=+E.dir||1,P=estrPlan(d),u=v=>fusdN(v),n1=v=>(+v).toLocaleString('es-AR',{maximumFractionDigits:1});
+  const pr=r=>`<b>${hp?fp(r*px):''}</b>${hp?' ':''}<span class="mut">(${(r-1)*100>=0?'+':''}${n1((r-1)*100)} %)</span>`;
   const step=(n,ic,t,b,cl)=>`<div class="estr-s ${cl||''}"><span class="estr-n">${n}</span><div><b>${ic} ${t}</b><div>${b}</div></div></div>`;
-  el.innerHTML=`<div class="fond-f estr-f"><label>Margen inicial (USD)<input data-e="mg" type="text" inputmode="decimal" value="${E.mg}"></label><label>Apalancamiento<input data-e="lev" type="text" inputmode="decimal" value="${E.lev}"></label><label>Tomar ganancia (% del margen)<input data-e="tp" type="text" inputmode="decimal" value="${E.tp}"></label>
-      <label>Salvavidas a (% de la liquidación)<input data-e="trig" type="text" inputmode="decimal" value="${E.trig}"></label><label>Salvavidas (× margen inicial)<input data-e="sv" type="text" inputmode="decimal" value="${E.sv}"></label><label>Agregar margen (× margen inicial)<input data-e="am" type="text" inputmode="decimal" value="${E.am}"></label>
-      <label>Dirección<select data-e="dir"><option value="1"${d>0?' selected':''}>▲ LONG</option><option value="-1"${d<0?' selected':''}>▼ SHORT</option></select></label><label>Precio de entrada<input data-e="px" type="text" inputmode="decimal" placeholder="ej. 45000" value="${esc(String(E.px))}"></label>
+  const inp=(k,l,v)=>`<label>${l}<input data-e="${k}" type="text" inputmode="decimal" value="${esc(String(v))}"></label>`;
+  const g=E.cap*E.pct/100*E.tp/100,ge=g*E.earn/100,peorTot=P.perdOp*E.ops;
+  el.innerHTML=`<div class="estr-pre">${Object.entries(ESTR_PRE).map(([k,v])=>`<button type="button" data-ep="${k}" class="${E.pre===k?'on':''}">${k==='reco'?'⭐ ':''}${v.n}</button>`).join('')}</div>
+    <div class="fond-f estr-f">${inp('cap','Capital (USD)',E.cap)}${inp('ops','Operaciones',E.ops)}${inp('pct','% del capital por operación',E.pct)}${inp('lev','Apalancamiento',E.lev)}${inp('tp','Tomar ganancia (% del margen)',E.tp)}${inp('earn','% de la ganancia a Earn',E.earn)}
+      <label>Salvavidas cuando<select data-e="svM"><option value="liq"${E.svM==='liq'?' selected':''}>esté a X % de la liquidación</option><option value="caida"${E.svM==='caida'?' selected':''}>el precio caiga X % desde la entrada</option></select></label>${inp('svV','X (%)',E.svV)}${inp('svP','% del capital al salvavidas',E.svP)}${inp('svL','Apalancamiento del salvavidas',E.svL)}
+      <label>Al final<select data-e="fin"><option value="stop"${E.fin==='stop'?' selected':''}>cerrar a −X % de la entrada</option><option value="margen"${E.fin==='margen'?' selected':''}>poner el resto como margen</option><option value="nada"${E.fin==='nada'?' selected':''}>nada (esperar)</option></select></label>${E.fin==='stop'?inp('stop','Cerrar a − (%)',E.stop):'<span></span>'}
+      <label>Dirección<select data-e="dir"><option value="1"${d>0?' selected':''}>▲ LONG</option><option value="-1"${d<0?' selected':''}>▼ SHORT</option></select></label>${inp('px','Precio de entrada (opcional)',E.px)}
       <label>Usar una operación<select id="estrOp"><option value="">—</option>${ops.map(p=>`<option value="${p.id}">${p.dir>0?'▲':'▼'} ${esc(p.sym.replace('USDT',''))} × ${p.lev}</option>`).join('')}</select></label></div>
-    ${ok?'':'<div class="mut" style="font-size:12px;margin:6px 0">Poné un precio de entrada (o elegí una operación de Pilotear) para ver los precios de cada paso.</div>'}
-    <div class="estr">
-    ${step(1,'🟢','Iniciar con poco',`${u(E.mg)} de margen × ${E.lev} → posición de ${u(P?P.n1:E.mg*E.lev)}${ok?` a ${f(px)}`:''}. Liquidación aprox. <b class="dn">${f(P&&P.L1)}</b>${ok?pc(P.L1,px):''}.`)}
-    ${step(2,'💰','Tomar ganancia',`Cuando ganes ${E.tp} % del margen (+${u(E.mg*E.tp/100)}): precio <b class="up">${f(P&&P.tp1)}</b>${ok?pc(P.tp1,px):''}.`,'ok')}
-    <div class="estr-o">Si en vez de subir, el precio va en contra…</div>
-    ${step(3,'🛟','Salvavidas: otra posición',`Si el precio llega a <b>${f(P&&P.t1)}</b> (a ${E.trig} % de la liquidación) o a un piso fuerte antes, abrí otra posición de ${u(E.mg*E.sv)} × ${E.lev}.${ok?` Nuevo promedio <b>${f(P.avg)}</b>, nueva liquidación <b class="dn">${f(P.L2)}</b>${pc(P.L2,px)}. Tomar ganancia (${E.tp} % de los ${u(P.M)}) en <b class="up">${f(P.tp2)}</b>.`:''}`,'sv')}
-    ${step(4,'➕','Si sigue cayendo: agregar margen, no otra posición',`Si vuelve a acercarse a la liquidación (<b>${f(P&&P.t2)}</b>), sumá ${u(E.mg*E.am)} de margen a la posición que ya tenés.${ok?` La liquidación baja a <b class="dn">${f(P.L3)}</b>${pc(P.L3,px)}.`:''}`,'am')}
-    ${step(5,'🛑','Lo máximo que arriesgás',`${u(P?P.riesgo:E.mg*(1+E.sv+E.am))} en total si toca la última liquidación.${ok?` Para eso el precio tiene que ir ${Math.abs((P.L3/px-1)*100).toFixed(1).replace('.',',')} % en contra.`:''}`,'stop')}
+    <div class="estr"><div class="estr-o">Cada operación (${E.ops} en total):</div>
+    ${step(1,'🟢','Entrada',`${u(P.m1)} de margen (${n1(E.pct)} % del capital) × ${E.lev} → posición de ${u(P.n1)}${hp?` a ${fp(px)}`:''}. Liquidación ${pr(P.L1)}.`)}
+    ${step(2,'💰','Tomar ganancia',`Al ganar ${n1(E.tp)} % del margen (+${u(P.m1*E.tp/100)}): precio ${pr(P.tp1)}. De la ganancia, ${n1(E.earn)} % (${u(P.m1*E.tp/100*E.earn/100)}) va a <b>Earn</b> y el resto (${u(P.m1*E.tp/100*(1-E.earn/100))}) vuelve al capital.`,'ok')}
+    <div class="estr-o">Si el precio va en contra…</div>
+    ${step(3,'🛟','Salvavidas',P.svOk?`Cuando el precio llegue a ${pr(P.T)}, abrí otra posición de ${u(P.m2)} × ${E.svL} (${u(P.n2)}). Promedio ${pr(P.avg)} · nueva liquidación ${pr(P.L2)}. Para tomar ganancia (${n1(E.tp)} % de ${u(P.M)}) tiene que volver a ${pr(P.tp2)}.`:`<b class="dn">Con estos números te liquidan antes de llegar al salvavidas</b> (liquidación ${pr(P.L1)}). Achicá el apalancamiento o activalo antes.`,'sv')}
+    ${E.fin==='margen'?step(4,'➕','Todo el resto como margen',`Si vuelve a quedar a 5 % de la liquidación (${pr(P.T2)}), sumá ${u(P.add)} de margen (el resto del capital dividido en ${E.ops}). La liquidación baja a ${pr(P.L3)}.`,'am')
+      :E.fin==='stop'?step(4,'✂️','Cerrar a tiempo',P.stopOk?`Si el precio llega a ${pr(P.S)}, cerrás la operación: perdés ${u(P.lossStop)} y nunca llegás a la liquidación (${pr(P.L2)}). Los ${u(P.resto)} que no se usaron quedan intactos.`:`<b class="dn">El cierre a −${n1(E.stop)} % queda después de la liquidación</b> (${pr(P.L2)}): poné un cierre más cerca.`,'am')
+      :step(4,'⏳','Esperar',`No agregás nada más. Si toca ${pr(P.L2)} te liquidan.`,'am')}
+    ${step(5,'🛑','Lo máximo que perdés',`<b>${u(P.perdOp)}</b> por operación (${n1(P.perdOp/E.cap*100)} % del capital). Si fallan las ${E.ops} juntas, como en una caída fuerte de todo el mercado: <b class="${peorTot>=E.cap*.5?'dn':''}">${u(peorTot)} (${n1(peorTot/E.cap*100)} % del capital)</b>.`,'stop')}
     </div>
-    <div class="pil-st y" style="font-size:12px">⚠️ <b>En contra de este esquema:</b> el salvavidas y el agregar margen aumentan la plata en juego justo cuando la operación va mal. Si el precio no rebota, perdés todo lo sumado (paso 5) en vez del margen inicial. En nuestras pruebas con los bots, rescatar fue peor que cerrar a tiempo. Usalo con plata que puedas perder y mirá la planilla de riesgo y la alerta de tormenta antes del paso 3.</div>`;
-  el.querySelectorAll('[data-e]').forEach(i=>{i.onchange=()=>{const k=i.dataset.e,v=k==='px'?i.value.trim():k==='dir'?+i.value:parseFloat(String(i.value).replace(',','.'));if(k==='px'||k==='dir'||(v>0&&v<1e7)){ESTR[k]=v;estrSave();}estrRender();};});
-  $('estrOp').onchange=()=>{const p=PIL.find(x=>x.id===$('estrOp').value);if(!p)return;Object.assign(ESTR,{mg:p.margin,lev:p.lev,dir:p.dir,px:String(pilAvg(p))});estrSave();estrRender();};}
+    <div class="pan-b"><div class="pan-h">🌾 Cosecha</div><div style="font-size:12.5px">Si una operación gana ${n1(E.tp)} % del margen (+${u(g)}): ${u(ge)} a Earn y ${u(g-ge)} al capital → <b>${u(E.cap+g-ge)}</b>. Para recuperar una operación perdida entera (${u(P.perdOp)}) hacen falta <b>${Math.ceil(P.perdOp/g)}</b> ganadoras así. ${Math.ceil(P.perdOp/g)>8?'<span class="dn">Es mucho: con esa relación necesitás acertar casi siempre.</span>':''}</div></div>
+    <div class="pil-st y" style="font-size:12px">⚠️ <b>Ojo:</b> ${E.fin==='margen'?'poner todo el resto como margen hace que una sola mala racha se lleve toda la cuenta. ':''}${E.svL>E.lev?'El salvavidas con más apalancamiento que la entrada suma riesgo justo cuando el mercado cae. ':''}Si tus operaciones son todas long en cripto, una caída fuerte las agarra a todas juntas (BTC cayó 29 % entre el 3 y el 4 de diciembre de 2026). Las liquidaciones son aproximadas (margen aislado, mantenimiento 0,5 %).</div>`;
+  el.querySelectorAll('[data-e]').forEach(i=>{i.onchange=()=>{const k=i.dataset.e;let v=i.value;if(k==='px')v=v.trim();else if(k==='dir')v=+v;else if(k!=='svM'&&k!=='fin'){v=parseFloat(String(v).replace(',','.'));if(!(v>0&&v<1e8))return estrRender();if(k==='ops')v=Math.max(1,Math.round(v));}ESTR[k]=v;ESTR.pre='';estrSave();estrRender();};});
+  el.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>{ESTR=Object.assign({},ESTR,ESTR_PRE[b.dataset.ep],{pre:b.dataset.ep});estrSave();estrRender();});
+  $('estrOp').onchange=()=>{const p=PIL.find(x=>x.id===$('estrOp').value);if(!p)return;Object.assign(ESTR,{lev:p.lev,dir:p.dir,px:String(pilAvg(p)),pct:Math.round(p.margin/ESTR.cap*1000)/10});estrSave();estrRender();};}
 
 /* Calendario: cada día con una regla. Por defecto (lo que pediste): lunes a jueves 🟢 long (evitar short; si short, poco margen); viernes a domingo 🔴 posibles caídas: no long y poca palanca.
    Dato (BTC 1 h 2020-2026, investigacion-crash.js): en fin de semana la chance de una caída de 7 % en 24 h fue 0,7 a 0,9 veces la de los días de semana, y las caídas fuertes empezaron más seguido jueves (29), miércoles y domingo (25) y lunes (28) que viernes (9). */
@@ -5673,7 +5689,7 @@ function calHoy(){const d=new Date(),k=calRegla(d),r=CAL_R[k],el=$('calHoy');if(
 /* aviso si la operación que vas a cargar no sigue la regla de hoy */
 function calCheck(){const w=$('calWarn');if(!w||!$('pilDir'))return;const k=calRegla(new Date()),d=+$('pilDir').value,x=+$('pilX').value||1,mg=+$('pilM').value||0;let t='';
   if(k==='no')t='⛔ Tu calendario dice <b>no operar hoy</b>.';else if(k==='cuid'&&d>0)t='🔴 Tu calendario dice <b>no abrir long hoy</b> (posibles caídas).';else if(k==='cuid'&&x>5)t=`🔴 Tu calendario dice <b>evitar mucha palanca hoy</b>: estás en × ${x}.`;
-  else if(k==='long'&&d<0)t=`🟢 Hoy tu regla es <b>long</b>. Si hacés short, que sea con poco margen${mg>(ESTR.mg||50)?` (estás poniendo ${fusdN(mg)}; tu margen inicial es ${fusdN(ESTR.mg)})`:''}.`;
+  else if(k==='long'&&d<0)t=`🟢 Hoy tu regla es <b>long</b>. Si hacés short, que sea con poco margen${mg>ESTR.cap*ESTR.pct/100?` (estás poniendo ${fusdN(mg)}; en tu estrategia cada operación es de ${fusdN(ESTR.cap*ESTR.pct/100)})`:''}.`;
   else if(k==='short'&&d>0)t='🔻 Hoy tu regla es <b>short</b>: long solo con poco margen.';
   w.hidden=!t;w.innerHTML=t;}
 ['pilDir','pilX','pilM'].forEach(id=>{const e=$(id);if(e)e.addEventListener('input',calCheck),e.addEventListener('change',calCheck);});
