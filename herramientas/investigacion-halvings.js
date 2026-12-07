@@ -8,6 +8,8 @@ async function J(u) { for (let k = 0; k < 4; k++) { try { const r = await fetch(
   /* Yahoo como respaldo y para comparar */
   const y = await J('https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1410912000&period2=' + Math.floor(Date.now() / 1000) + '&interval=1d');
   const Y = []; try { const q = y.chart.result[0], o = q.indicators.quote[0]; q.timestamp.forEach((t, i) => { if (o.close[i]) Y.push({ t: t * 1000, h: o.high[i], l: o.low[i], c: o.close[i] }); }); } catch (e) {}
-  fs.writeFileSync('investigacion-halvings.json', JSON.stringify({ cc: B.map(x => [x.t, +x.h.toPrecision(6), +x.l.toPrecision(6), +x.c.toPrecision(6)]), yahoo: Y.map(x => [x.t, +x.h.toPrecision(6), +x.l.toPrecision(6), +x.c.toPrecision(6)]) }));
-  console.log('cc', B.length, 'yahoo', Y.length);
+  let CM = []; { let u = 'https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD&frequency=1d&start_time=2010-07-01&page_size=10000';
+    for (let k = 0; k < 5 && u; k++) { const r = await J(u); if (!r) break; CM = CM.concat((r.data || []).map(x => [Date.parse(x.time), +(+x.PriceUSD).toPrecision(6)])); u = r.next_page_url; } }
+  fs.writeFileSync('investigacion-halvings.json', JSON.stringify({ cm: CM, cc: B.map(x => [x.t, +x.h.toPrecision(6), +x.l.toPrecision(6), +x.c.toPrecision(6)]), yahoo: Y.map(x => [x.t, +x.h.toPrecision(6), +x.l.toPrecision(6), +x.c.toPrecision(6)]) }));
+  console.log('cm', CM.length, 'cc', B.length, 'yahoo', Y.length);
 })();
