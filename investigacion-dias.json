@@ -1,0 +1,479 @@
+{
+ "nota": "Día y hora de Argentina (UTC−3). cambio = cierre/apertura del día − 1. rango = (máx − mín)/apertura. vol_rel = volumen del día / promedio de su semana. fragilidad = |cambio| / vol_rel (más alto = se mueve más con menos volumen). ee = error estándar del promedio.",
+ "dias": {
+  "4 años": {
+   "BTC": {
+    "domingo": {
+     "n": 209,
+     "cambio_prom": 0.19,
+     "ee": 0.16,
+     "cambio_mediano": 0.2,
+     "sube_pct": 55.98,
+     "volat": 1.63,
+     "rango": 3.15,
+     "cae_fuerte_pct": 5.74,
+     "sube_fuerte_pct": 8.13,
+     "vol_rel": 0.72,
+     "fragilidad": 2.19
+    },
+    "lunes": {
+     "n": 208,
+     "cambio_prom": 0.45,
+     "ee": 0.2,
+     "cambio_mediano": 0.08,
+     "sube_pct": 50.48,
+     "volat": 1.99,
+     "rango": 4.13,
+     "cae_fuerte_pct": 7.21,
+     "sube_fuerte_pct": 15.87,
+     "vol_rel": 1.16,
+     "fragilidad": 1.69
+    },
+    "martes": {
+     "n": 209,
+     "cambio_prom": 0.03,
+     "ee": 0.16,
+     "cambio_mediano": -0.06,
+     "sube_pct": 49.28,
+     "volat": 1.7,
+     "rango": 3.73,
+     "cae_fuerte_pct": 6.7,
+     "sube_fuerte_pct": 8.13,
+     "vol_rel": 1.15,
+     "fragilidad": 1.47
+    },
+    "miércoles": {
+     "n": 209,
+     "cambio_prom": 0.4,
+     "ee": 0.19,
+     "cambio_mediano": 0.2,
+     "sube_pct": 53.11,
+     "volat": 2.02,
+     "rango": 4.1,
+     "cae_fuerte_pct": 7.66,
+     "sube_fuerte_pct": 14.35,
+     "vol_rel": 1.17,
+     "fragilidad": 1.7
+    },
+    "jueves": {
+     "n": 209,
+     "cambio_prom": -0.46,
+     "ee": 0.18,
+     "cambio_mediano": -0.31,
+     "sube_pct": 43.06,
+     "volat": 1.91,
+     "rango": 4.01,
+     "cae_fuerte_pct": 11.48,
+     "sube_fuerte_pct": 6.7,
+     "vol_rel": 1.14,
+     "fragilidad": 1.6
+    },
+    "viernes": {
+     "n": 209,
+     "cambio_prom": 0.07,
+     "ee": 0.19,
+     "cambio_mediano": -0.01,
+     "sube_pct": 49.76,
+     "volat": 1.84,
+     "rango": 3.91,
+     "cae_fuerte_pct": 9.57,
+     "sube_fuerte_pct": 9.57,
+     "vol_rel": 1.12,
+     "fragilidad": 1.59
+    },
+    "sábado": {
+     "n": 209,
+     "cambio_prom": 0.02,
+     "ee": 0.08,
+     "cambio_mediano": 0.07,
+     "sube_pct": 55.98,
+     "volat": 0.75,
+     "rango": 2,
+     "cae_fuerte_pct": 1.91,
+     "sube_fuerte_pct": 0.96,
+     "vol_rel": 0.55,
+     "fragilidad": 1.32
+    }
+   },
+   "30 criptos": {
+    "domingo": {
+     "n": 6097,
+     "cambio_prom": -0.1,
+     "ee": 0.06,
+     "cambio_mediano": -0.09,
+     "sube_pct": 48.27,
+     "volat": 3.02,
+     "rango": 6.35,
+     "cae_fuerte_pct": 8.25,
+     "sube_fuerte_pct": 8.12,
+     "vol_rel": 0.84,
+     "fragilidad": 3.56
+    },
+    "lunes": {
+     "n": 6067,
+     "cambio_prom": 0.2,
+     "ee": 0.07,
+     "cambio_mediano": -0.06,
+     "sube_pct": 49,
+     "volat": 3.49,
+     "rango": 7.38,
+     "cae_fuerte_pct": 9.68,
+     "sube_fuerte_pct": 11.49,
+     "vol_rel": 1.13,
+     "fragilidad": 3.32
+    },
+    "martes": {
+     "n": 6092,
+     "cambio_prom": -0.01,
+     "ee": 0.06,
+     "cambio_mediano": -0.21,
+     "sube_pct": 46.96,
+     "volat": 3.1,
+     "rango": 6.85,
+     "cae_fuerte_pct": 9.04,
+     "sube_fuerte_pct": 8.91,
+     "vol_rel": 1.07,
+     "fragilidad": 3.12
+    },
+    "miércoles": {
+     "n": 6094,
+     "cambio_prom": 0.38,
+     "ee": 0.06,
+     "cambio_mediano": -0.21,
+     "sube_pct": 47.57,
+     "volat": 3.48,
+     "rango": 7.25,
+     "cae_fuerte_pct": 8.76,
+     "sube_fuerte_pct": 13.11,
+     "vol_rel": 1.09,
+     "fragilidad": 3.33
+    },
+    "jueves": {
+     "n": 6095,
+     "cambio_prom": -0.43,
+     "ee": 0.06,
+     "cambio_mediano": -0.53,
+     "sube_pct": 43.23,
+     "volat": 3.37,
+     "rango": 7.07,
+     "cae_fuerte_pct": 11.68,
+     "sube_fuerte_pct": 8.74,
+     "vol_rel": 1.07,
+     "fragilidad": 3.13
+    },
+    "viernes": {
+     "n": 6096,
+     "cambio_prom": 0.48,
+     "ee": 0.07,
+     "cambio_mediano": 0.27,
+     "sube_pct": 53.56,
+     "volat": 3.59,
+     "rango": 7.48,
+     "cae_fuerte_pct": 9.69,
+     "sube_fuerte_pct": 13.17,
+     "vol_rel": 1.06,
+     "fragilidad": 3.24
+    },
+    "sábado": {
+     "n": 6097,
+     "cambio_prom": -0.02,
+     "ee": 0.05,
+     "cambio_mediano": -0.07,
+     "sube_pct": 48.01,
+     "volat": 2.44,
+     "rango": 5.52,
+     "cae_fuerte_pct": 6.15,
+     "sube_fuerte_pct": 5.97,
+     "vol_rel": 0.74,
+     "fragilidad": 3.24
+    }
+   }
+  },
+  "último año": {
+   "BTC": {
+    "domingo": {
+     "n": 52,
+     "cambio_prom": 0.29,
+     "ee": 0.26,
+     "cambio_mediano": 0.44,
+     "sube_pct": 59.62,
+     "volat": 1.43,
+     "rango": 3,
+     "cae_fuerte_pct": 3.85,
+     "sube_fuerte_pct": 3.85,
+     "vol_rel": 0.71,
+     "fragilidad": 2
+    },
+    "lunes": {
+     "n": 52,
+     "cambio_prom": 0.15,
+     "ee": 0.29,
+     "cambio_mediano": -0.22,
+     "sube_pct": 44.23,
+     "volat": 1.53,
+     "rango": 3.66,
+     "cae_fuerte_pct": 5.77,
+     "sube_fuerte_pct": 13.46,
+     "vol_rel": 1.11,
+     "fragilidad": 1.36
+    },
+    "martes": {
+     "n": 52,
+     "cambio_prom": -0.16,
+     "ee": 0.27,
+     "cambio_mediano": -0.28,
+     "sube_pct": 42.31,
+     "volat": 1.48,
+     "rango": 3.34,
+     "cae_fuerte_pct": 3.85,
+     "sube_fuerte_pct": 5.77,
+     "vol_rel": 1.09,
+     "fragilidad": 1.36
+    },
+    "miércoles": {
+     "n": 52,
+     "cambio_prom": -0.29,
+     "ee": 0.34,
+     "cambio_mediano": -0.47,
+     "sube_pct": 42.31,
+     "volat": 1.76,
+     "rango": 3.86,
+     "cae_fuerte_pct": 5.77,
+     "sube_fuerte_pct": 7.69,
+     "vol_rel": 1.13,
+     "fragilidad": 1.58
+    },
+    "jueves": {
+     "n": 52,
+     "cambio_prom": -0.64,
+     "ee": 0.43,
+     "cambio_mediano": -0.31,
+     "sube_pct": 40.38,
+     "volat": 2.12,
+     "rango": 4.11,
+     "cae_fuerte_pct": 13.46,
+     "sube_fuerte_pct": 5.77,
+     "vol_rel": 1.17,
+     "fragilidad": 1.64
+    },
+    "viernes": {
+     "n": 52,
+     "cambio_prom": -0.26,
+     "ee": 0.46,
+     "cambio_mediano": 0.02,
+     "sube_pct": 50,
+     "volat": 2.16,
+     "rango": 4,
+     "cae_fuerte_pct": 9.62,
+     "sube_fuerte_pct": 9.62,
+     "vol_rel": 1.15,
+     "fragilidad": 1.76
+    },
+    "sábado": {
+     "n": 52,
+     "cambio_prom": -0.15,
+     "ee": 0.2,
+     "cambio_mediano": 0.06,
+     "sube_pct": 53.85,
+     "volat": 0.96,
+     "rango": 2.48,
+     "cae_fuerte_pct": 3.85,
+     "sube_fuerte_pct": 0,
+     "vol_rel": 0.63,
+     "fragilidad": 1.39
+    }
+   },
+   "30 criptos": {
+    "domingo": {
+     "n": 1560,
+     "cambio_prom": 0.16,
+     "ee": 0.08,
+     "cambio_mediano": 0.06,
+     "sube_pct": 50.83,
+     "volat": 2.22,
+     "rango": 5.44,
+     "cae_fuerte_pct": 3.97,
+     "sube_fuerte_pct": 5.26,
+     "vol_rel": 0.83,
+     "fragilidad": 2.67
+    },
+    "lunes": {
+     "n": 1560,
+     "cambio_prom": 0.03,
+     "ee": 0.09,
+     "cambio_mediano": -0.09,
+     "sube_pct": 48.33,
+     "volat": 2.53,
+     "rango": 5.93,
+     "cae_fuerte_pct": 5.9,
+     "sube_fuerte_pct": 6.28,
+     "vol_rel": 1.07,
+     "fragilidad": 2.65
+    },
+    "martes": {
+     "n": 1560,
+     "cambio_prom": 0.09,
+     "ee": 0.1,
+     "cambio_mediano": -0.21,
+     "sube_pct": 46.22,
+     "volat": 2.61,
+     "rango": 5.71,
+     "cae_fuerte_pct": 5.58,
+     "sube_fuerte_pct": 7.05,
+     "vol_rel": 1.02,
+     "fragilidad": 2.68
+    },
+    "miércoles": {
+     "n": 1560,
+     "cambio_prom": -0.71,
+     "ee": 0.1,
+     "cambio_mediano": -1.09,
+     "sube_pct": 35.32,
+     "volat": 3.01,
+     "rango": 6.54,
+     "cae_fuerte_pct": 10.06,
+     "sube_fuerte_pct": 7.56,
+     "vol_rel": 1.1,
+     "fragilidad": 2.95
+    },
+    "jueves": {
+     "n": 1560,
+     "cambio_prom": -0.51,
+     "ee": 0.12,
+     "cambio_mediano": -0.46,
+     "sube_pct": 43.27,
+     "volat": 3.26,
+     "rango": 6.73,
+     "cae_fuerte_pct": 11.54,
+     "sube_fuerte_pct": 7.82,
+     "vol_rel": 1.11,
+     "fragilidad": 2.9
+    },
+    "viernes": {
+     "n": 1560,
+     "cambio_prom": 0.42,
+     "ee": 0.14,
+     "cambio_mediano": -0.13,
+     "sube_pct": 47.82,
+     "volat": 3.63,
+     "rango": 6.78,
+     "cae_fuerte_pct": 8.65,
+     "sube_fuerte_pct": 14.74,
+     "vol_rel": 1.07,
+     "fragilidad": 3.16
+    },
+    "sábado": {
+     "n": 1560,
+     "cambio_prom": -0.46,
+     "ee": 0.09,
+     "cambio_mediano": -0.38,
+     "sube_pct": 41.6,
+     "volat": 2.38,
+     "rango": 5.57,
+     "cae_fuerte_pct": 6.86,
+     "sube_fuerte_pct": 4.36,
+     "vol_rel": 0.8,
+     "fragilidad": 2.93
+    }
+   }
+  }
+ },
+ "horas": {
+  "0": {
+   "volat_btc": 0.29,
+   "vol_btc_mill": 46.42
+  },
+  "1": {
+   "volat_btc": 0.24,
+   "vol_btc_mill": 42.39
+  },
+  "2": {
+   "volat_btc": 0.26,
+   "vol_btc_mill": 44.96
+  },
+  "3": {
+   "volat_btc": 0.25,
+   "vol_btc_mill": 46.22
+  },
+  "4": {
+   "volat_btc": 0.25,
+   "vol_btc_mill": 58.81
+  },
+  "5": {
+   "volat_btc": 0.3,
+   "vol_btc_mill": 58.1
+  },
+  "6": {
+   "volat_btc": 0.28,
+   "vol_btc_mill": 54.37
+  },
+  "7": {
+   "volat_btc": 0.23,
+   "vol_btc_mill": 45.32
+  },
+  "8": {
+   "volat_btc": 0.25,
+   "vol_btc_mill": 45.16
+  },
+  "9": {
+   "volat_btc": 0.32,
+   "vol_btc_mill": 60.22
+  },
+  "10": {
+   "volat_btc": 0.42,
+   "vol_btc_mill": 81.3
+  },
+  "11": {
+   "volat_btc": 0.49,
+   "vol_btc_mill": 100.38
+  },
+  "12": {
+   "volat_btc": 0.5,
+   "vol_btc_mill": 100.61
+  },
+  "13": {
+   "volat_btc": 0.32,
+   "vol_btc_mill": 75.13
+  },
+  "14": {
+   "volat_btc": 0.35,
+   "vol_btc_mill": 64.47
+  },
+  "15": {
+   "volat_btc": 0.32,
+   "vol_btc_mill": 55.15
+  },
+  "16": {
+   "volat_btc": 0.27,
+   "vol_btc_mill": 48.86
+  },
+  "17": {
+   "volat_btc": 0.26,
+   "vol_btc_mill": 44.57
+  },
+  "18": {
+   "volat_btc": 0.28,
+   "vol_btc_mill": 39.98
+  },
+  "19": {
+   "volat_btc": 0.31,
+   "vol_btc_mill": 45.48
+  },
+  "20": {
+   "volat_btc": 0.27,
+   "vol_btc_mill": 45.2
+  },
+  "21": {
+   "volat_btc": 0.28,
+   "vol_btc_mill": 52.04
+  },
+  "22": {
+   "volat_btc": 0.34,
+   "vol_btc_mill": 51.72
+  },
+  "23": {
+   "volat_btc": 0.32,
+   "vol_btc_mill": 50.34
+  }
+ }
+}
