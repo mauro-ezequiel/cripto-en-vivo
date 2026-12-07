@@ -5621,7 +5621,8 @@ function pilGoChart(p,scroll=true){const a=p.mk==='a';if(a&&mode!=='a')applyMode
    qué hacer al final (resto como margen, cerrar con un stop o nada) y qué % de cada ganancia va a Earn.
    Dos esquemas listos: "Tu plan" (el que propuso el usuario) y "Recomendada" (muy difícil de liquidar: × 2, salvavidas × 2 a −15 % y cierre a −30 %). */
 const ESTR_PRE={
-  tuyo:{n:'Tu plan',cap:1000,ops:2,pct:20,lev:3,tp:10,svM:'liq',svV:5,svP:15,svL:5,fin:'margen',stop:35,earn:70},
+  t45:{n:'Tu plan × 4 → × 5',cap:1000,ops:2,pct:20,lev:4,tp:10,svM:'liq',svV:5,svP:15,svL:5,fin:'margen',stop:35,earn:70},
+  t34:{n:'Tu plan × 3 → × 4',cap:1000,ops:2,pct:20,lev:3,tp:10,svM:'liq',svV:5,svP:15,svL:4,fin:'margen',stop:35,earn:70},
   reco:{n:'Recomendada (difícil de liquidar)',cap:1000,ops:2,pct:20,lev:2,tp:10,svM:'caida',svV:15,svP:15,svL:2,fin:'stop',stop:30,earn:70}};
 var ESTR=Object.assign({pre:'reco',px:'',dir:1},ESTR_PRE.reco);try{const e=JSON.parse(localStorage.getItem('cv_estr')||'null');if(e&&e.cap)ESTR=Object.assign(ESTR,e);}catch(e){}
 const planT=()=>{try{localStorage.setItem('cv_plan_t',String(Date.now()));}catch(e){}if(typeof cloudSave==='function')cloudSave();};
