@@ -1,0 +1,196 @@
+{
+ "nota": "Ver comentario al inicio. pnl en USDT.",
+ "por_operacion": {
+  "A25": {
+   "n": 1500,
+   "gana_pct": 96.5,
+   "liquida_pct": 3.5,
+   "corta_pct": 0,
+   "abierta_pct": 0,
+   "usa_salvavidas_pct": 9.5,
+   "resultado_prom": 2.73,
+   "peor": -568,
+   "dias_mediana_ganar": 3.1
+  },
+  "A50": {
+   "n": 1500,
+   "gana_pct": 94.1,
+   "liquida_pct": 5.9,
+   "corta_pct": 0,
+   "abierta_pct": 0,
+   "usa_salvavidas_pct": 15.9,
+   "resultado_prom": 10.74,
+   "peor": -570,
+   "dias_mediana_ganar": 9.4
+  },
+  "A100": {
+   "n": 1500,
+   "gana_pct": 87,
+   "liquida_pct": 12.9,
+   "corta_pct": 0,
+   "abierta_pct": 0.1,
+   "usa_salvavidas_pct": 29,
+   "resultado_prom": 7.96,
+   "peor": -577,
+   "dias_mediana_ganar": 25.3
+  },
+  "B25": {
+   "n": 1500,
+   "gana_pct": 95.6,
+   "liquida_pct": 0,
+   "corta_pct": 4.4,
+   "abierta_pct": 0,
+   "usa_salvavidas_pct": 9.5,
+   "resultado_prom": 7.64,
+   "peor": -328,
+   "dias_mediana_ganar": 3.1
+  },
+  "B50": {
+   "n": 1500,
+   "gana_pct": 92.2,
+   "liquida_pct": 0,
+   "corta_pct": 7.8,
+   "abierta_pct": 0,
+   "usa_salvavidas_pct": 15.9,
+   "resultado_prom": 17.02,
+   "peor": -339,
+   "dias_mediana_ganar": 9.2
+  },
+  "B100": {
+   "n": 1500,
+   "gana_pct": 83.4,
+   "liquida_pct": 0,
+   "corta_pct": 16.6,
+   "abierta_pct": 0,
+   "usa_salvavidas_pct": 29,
+   "resultado_prom": 23.37,
+   "peor": -339,
+   "dias_mediana_ganar": 23.9
+  },
+  "C25": {
+   "n": 1500,
+   "gana_pct": 97.2,
+   "liquida_pct": 2.4,
+   "corta_pct": 0,
+   "abierta_pct": 0.4,
+   "usa_salvavidas_pct": 9.5,
+   "resultado_prom": -0.47,
+   "peor": -869,
+   "dias_mediana_ganar": 3.1
+  },
+  "C50": {
+   "n": 1500,
+   "gana_pct": 95.5,
+   "liquida_pct": 3.6,
+   "corta_pct": 0,
+   "abierta_pct": 0.9,
+   "usa_salvavidas_pct": 15.9,
+   "resultado_prom": 7.79,
+   "peor": -869,
+   "dias_mediana_ganar": 9.7
+  },
+  "C100": {
+   "n": 1500,
+   "gana_pct": 90.5,
+   "liquida_pct": 5.5,
+   "corta_pct": 0,
+   "abierta_pct": 4.1,
+   "usa_salvavidas_pct": 29,
+   "resultado_prom": 10.25,
+   "peor": -869,
+   "dias_mediana_ganar": 26.7
+  }
+ },
+ "un_anio": {
+  "A25": {
+   "recorridos": 300,
+   "total_mediana": 1638,
+   "total_peor_10pct": 501,
+   "total_mejor_10pct": 2750,
+   "peor": 91,
+   "termina_ganando_pct": 75.7,
+   "con_alguna_liquidacion_pct": 48.3,
+   "operaciones_prom": 43.4
+  },
+  "A50": {
+   "recorridos": 300,
+   "total_mediana": 1630,
+   "total_peor_10pct": 482,
+   "total_mejor_10pct": 2651,
+   "peor": 163,
+   "termina_ganando_pct": 72.7,
+   "con_alguna_liquidacion_pct": 48.7,
+   "operaciones_prom": 21.3
+  },
+  "A100": {
+   "recorridos": 300,
+   "total_mediana": 1603,
+   "total_peor_10pct": 481,
+   "total_mejor_10pct": 2494,
+   "peor": 63,
+   "termina_ganando_pct": 70.3,
+   "con_alguna_liquidacion_pct": 56.7,
+   "operaciones_prom": 10.2
+  },
+  "B25": {
+   "recorridos": 300,
+   "total_mediana": 1507,
+   "total_peor_10pct": 574,
+   "total_mejor_10pct": 2765,
+   "peor": 436,
+   "termina_ganando_pct": 72.7,
+   "con_alguna_liquidacion_pct": 0,
+   "operaciones_prom": 43.3
+  },
+  "B50": {
+   "recorridos": 300,
+   "total_mediana": 1641,
+   "total_peor_10pct": 670,
+   "total_mejor_10pct": 2860,
+   "peor": 394,
+   "termina_ganando_pct": 78,
+   "con_alguna_liquidacion_pct": 0,
+   "operaciones_prom": 23.4
+  },
+  "B100": {
+   "recorridos": 300,
+   "total_mediana": 1667,
+   "total_peor_10pct": 575,
+   "total_mejor_10pct": 2881,
+   "peor": 382,
+   "termina_ganando_pct": 76,
+   "con_alguna_liquidacion_pct": 0,
+   "operaciones_prom": 11.3
+  },
+  "C25": {
+   "recorridos": 300,
+   "total_mediana": 1583,
+   "total_peor_10pct": 316,
+   "total_mejor_10pct": 2811,
+   "peor": 172,
+   "termina_ganando_pct": 68.7,
+   "con_alguna_liquidacion_pct": 35.7,
+   "operaciones_prom": 35.5
+  },
+  "C50": {
+   "recorridos": 300,
+   "total_mediana": 1601,
+   "total_peor_10pct": 315,
+   "total_mejor_10pct": 2789,
+   "peor": 158,
+   "termina_ganando_pct": 66.7,
+   "con_alguna_liquidacion_pct": 36.7,
+   "operaciones_prom": 17.4
+  },
+  "C100": {
+   "recorridos": 300,
+   "total_mediana": 1561,
+   "total_peor_10pct": 290,
+   "total_mejor_10pct": 2744,
+   "peor": 158,
+   "termina_ganando_pct": 61,
+   "con_alguna_liquidacion_pct": 36,
+   "operaciones_prom": 8.7
+  }
+ }
+}
