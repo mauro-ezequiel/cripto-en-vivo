@@ -12,9 +12,10 @@ const MARG = { medio: 350, tx: 350, x: 50 }, NOM = { medio: 'TRADING', tx: 'TRAD
 async function kl(s, from) { const out = []; let t = from; while (t < NOW) { let j = null; for (let k = 0; k < 4 && !j; k++) { try { const r = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${s}USDT&interval=1h&startTime=${t}&limit=1000`); if (r.ok) j = await r.json(); } catch (e) {} if (!j) await sleep(1500); }
     if (!j || !j.length) break; for (const x of j) out.push({ t: +x[0], h: +x[2], l: +x[3], c: +x[4] }); t = +j[j.length - 1][0] + 1; if (j.length < 1000) break; await sleep(30); } return out; }
 const liq = (avg, N, M, d) => avg * (1 - d * (M / N - MM));
-function sim(B, i0, P, d, G, V) { let q = 800 / P, N = 800, M = 200, avg = P, fees = 800 * FEE, sv = 0, mg = 0, L = liq(avg, N, M, d);
+function sim(B, i0, P, d, G, V, SL) { let q = 800 / P, N = 800, M = 200, avg = P, fees = 800 * FEE, sv = 0, mg = 0, L = liq(avg, N, M, d);
   const bad = b => d > 0 ? b.l : b.h, good = b => d > 0 ? b.h : b.l, past = (x, y) => d > 0 ? x <= y : x >= y;
   for (let i = i0; i < B.length && i <= i0 + 8760; i++) { const b = B[i]; if ((i - i0) % 8 === 7) fees += N * FUND;
+    if (V === 'D') { if (SL && past(bad(b), SL)) return { r: 'stop', pnl: d * (SL / P - 1) * N - fees - N * FEE, tEnd: b.t + 36e5, sv: 0 }; if (past(bad(b), L)) return { r: 'liquida', pnl: -M - fees, tEnd: b.t + 36e5, sv: 0 }; const tp = P * (1 + d * G / N); if (d > 0 ? good(b) >= tp : good(b) <= tp) return { r: 'gana', pnl: G - fees - N * FEE, tEnd: b.t + 36e5, sv: 0 }; continue; }
     const T1 = L * (1 + d * .05); if (!sv && past(bad(b), T1)) { q += 750 / T1; N += 750; M += 150; avg = N / q; fees += 750 * FEE; sv = 1; L = liq(avg, N, M, d); }
     const T2 = L * (1 + d * .04); if (sv && !mg && past(bad(b), T2)) { if (V === 'B') return { r: 'corta', pnl: d * (T2 / avg - 1) * N - fees - N * FEE, tEnd: b.t + 36e5, sv }; M += 150; mg = 1; L = liq(avg, N, M, d); }
     if (past(bad(b), L)) return { r: 'liquida', pnl: -M - fees, tEnd: b.t + 36e5, sv };
@@ -24,24 +25,24 @@ const r1 = x => +(+x).toFixed(1);
 (async () => {
   if (!fs.existsSync('historial.json') || process.env.REHACER) execSync('node --max-old-space-size=6500 herramientas/historial-anual.js', { stdio: 'inherit', env: Object.assign({}, process.env, { BT_DAYS: '1460', NO_PUBLISH: '1' }) });
   let H = JSON.parse(fs.readFileSync('historial.json', 'utf8')); if (H.cl_enc) { H = require('./cifra.js').decJ(fs.readFileSync('historial.json', 'utf8')); }
-  const ops = H.ops.filter(o => o[6] !== 0 && MARG[o[0]]).map(o => ({ m: o[0], s: o[2], t: o[3], d: o[4], usd: o[7], P: o[10], tEnd: o[9] })).sort((a, b) => a.t - b.t);
+  const ops = H.ops.filter(o => o[6] !== 0 && (o[0] === 'medio' || o[0] === 'tx')).map(o => ({ m: o[0], s: o[2], t: o[3], d: o[4], usd: o[7], P: o[10], tEnd: o[9], sl: o[11] })).sort((a, b) => a.t - b.t);
   console.log('señales', ops.length, 'desde', new Date(ops[0].t).toISOString());
   const K = {}; for (const s of [...new Set(ops.map(o => o.s))]) { K[s] = await kl(s, ops.filter(o => o.s === s)[0].t - 36e5); console.log(s, K[s].length); }
   const idx = (B, t) => { let lo = 0, hi = B.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m].t < t) lo = m + 1; else hi = m; } return lo; };
   const R = { nota: 'Ver comentario al inicio. Resultados en USDT por operación de 200 USDT de entrada. bot_200 = lo que hizo el bot con su propia salida, llevado a 200 USDT de margen.', desde: ops[0].t, por_bot: {}, cuenta: {} };
-  const VAR = []; for (const V of ['A', 'B']) for (const G of [25, 50, 100]) VAR.push(V + G);
-  for (const o of ops) { const B = K[o.s]; if (!B || !B.length) continue; const i = idx(B, o.t); if (i >= B.length - 1) continue; o.res = {}; for (const v of VAR) o.res[v] = sim(B, i, o.P, o.d, +v.slice(1), v[0]); o.bot200 = o.usd / MARG[o.m] * 200; }
+  const VAR = []; for (const V of ['A', 'B', 'D']) for (const G of [25, 50, 100]) VAR.push(V + G);
+  for (const o of ops) { const B = K[o.s]; if (!B || !B.length) continue; const i = idx(B, o.t); if (i >= B.length - 1) continue; o.res = {}; for (const v of VAR) o.res[v] = sim(B, i, o.P, o.d, +v.slice(1), v[0], o.sl); o.bot200 = o.usd / MARG[o.m] * 200; }
   const done = ops.filter(o => o.res);
-  for (const [per, T] of [['4 años', 0], ['último año', NOW - 365 * D]]) { R.por_bot[per] = {}; R.cuenta[per] = {};
-    for (const m of ['medio', 'tx', 'x', 'todos']) { const L = done.filter(o => o.t >= T && (m === 'todos' || o.m === m)); if (!L.length) continue; const x = { n: L.length, bot_200_total: r1(L.reduce((a, o) => a + o.bot200, 0)), bot_200_gana_pct: r1(100 * L.filter(o => o.bot200 > 0).length / L.length) };
+  for (const [per, T] of [['4 años', 0], ['2 años', NOW - 730 * D], ['último año', NOW - 365 * D]]) { R.por_bot[per] = {}; R.cuenta[per] = {};
+    for (const m of ['medio', 'tx', 'tr+tx']) { const L = done.filter(o => o.t >= T && (m === 'tr+tx' ? o.m !== 'x' : o.m === m)); if (!L.length) continue; const x = { n: L.length, bot_200_total: r1(L.reduce((a, o) => a + o.bot200, 0)), bot_200_gana_pct: r1(100 * L.filter(o => o.bot200 > 0).length / L.length) };
       for (const v of VAR) { const P = L.map(o => o.res[v]); x[v] = { gana_pct: r1(100 * P.filter(p => p.r === 'gana').length / P.length), liquida_pct: r1(100 * P.filter(p => p.r === 'liquida').length / P.length), corta_pct: r1(100 * P.filter(p => p.r === 'corta').length / P.length),
-          total: r1(P.reduce((a, p) => a + p.pnl, 0)), por_op: r1(P.reduce((a, p) => a + p.pnl, 0) / P.length), peor: r1(Math.min(...P.map(p => p.pnl))), salvavidas_pct: r1(100 * P.filter(p => p.sv).length / P.length) }; }
-      R.por_bot[per][NOM[m] || 'Todos'] = x; }
+          total: r1(P.reduce((a, p) => a + p.pnl, 0)), por_op: r1(P.reduce((a, p) => a + p.pnl, 0) / P.length), peor: r1(Math.min(...P.map(p => p.pnl))), salvavidas_pct: r1(100 * P.filter(p => p.sv).length / P.length), stop_pct: r1(100 * P.filter(p => p.r === 'stop').length / P.length), abierta_pct: r1(100 * P.filter(p => p.r === 'abierta').length / P.length) }; }
+      x.stop_pct = {}; R.por_bot[per][NOM[m] || 'TRADING + TRADING X'] = x; }
     /* cuenta de 1.000 con 2 lugares */
-    for (const m of ['medio', 'tx', 'x', 'todos']) for (const v of ['bot'].concat(VAR)) { let cta = 1000, earn = 0, abiertas = [], tomadas = 0, salteadas = 0, liqs = 0, pk = 1000, dd = 0;
-      for (const o of done.filter(o => o.t >= T && (m === 'todos' || o.m === m))) { abiertas = abiertas.filter(a => { if (a.tEnd <= o.t) { if (a.pnl > 0) { earn += a.pnl * .8; cta += a.pnl * .2; } else cta += a.pnl; pk = Math.max(pk, cta + earn); dd = Math.min(dd, cta + earn - pk); return false; } return true; });
+    for (const m of ['tr+tx']) for (const v of ['bot'].concat(VAR)) { let cta = 1000, earn = 0, abiertas = [], tomadas = 0, salteadas = 0, liqs = 0, pk = 1000, dd = 0;
+      for (const o of done.filter(o => o.t >= T && o.m !== 'x')) { abiertas = abiertas.filter(a => { if (a.tEnd <= o.t) { if (a.pnl > 0) { earn += a.pnl * .8; cta += a.pnl * .2; } else cta += a.pnl; pk = Math.max(pk, cta + earn); dd = Math.min(dd, cta + earn - pk); return false; } return true; });
         if (abiertas.length >= 2 || cta < 500) { salteadas++; continue; } const res = v === 'bot' ? { pnl: o.bot200, tEnd: o.tEnd || o.t + 3 * D, r: '' } : o.res[v]; abiertas.push(res); tomadas++; if (res.r === 'liquida') liqs++; }
       for (const a of abiertas) { if (a.pnl > 0) { earn += a.pnl * .8; cta += a.pnl * .2; } else cta += a.pnl; }
-      (R.cuenta[per][NOM[m] || 'Todos'] = R.cuenta[per][NOM[m] || 'Todos'] || {})[v] = { final: r1(cta + earn), en_earn: r1(earn), cuenta: r1(cta), tomadas, salteadas, liquidaciones: liqs, peor_caida: r1(dd) }; } }
+      (R.cuenta[per]['TRADING + TRADING X'] = R.cuenta[per]['TRADING + TRADING X'] || {})[v] = { final: r1(cta + earn), en_earn: r1(earn), cuenta: r1(cta), tomadas, salteadas, liquidaciones: liqs, peor_caida: r1(dd) }; } }
   fs.writeFileSync('investigacion-bots-gestion.json', JSON.stringify(R, null, 1)); console.log('listo');
 })();
