@@ -1,0 +1,1008 @@
+{
+ "nota": "Ver comentario al inicio. Resultados en USDT por operación de 200 USDT de entrada. bot_200 = lo que hizo el bot con su propia salida, llevado a 200 USDT de margen.",
+ "desde": 1671047100000,
+ "por_bot": {
+  "4 años": {
+   "TRADING": {
+    "n": 156,
+    "bot_200_total": 4328.1,
+    "bot_200_gana_pct": 75,
+    "A25": {
+     "gana_pct": 94.9,
+     "liquida_pct": 5.1,
+     "corta_pct": 0,
+     "total": -1071.7,
+     "por_op": -6.9,
+     "peor": -542.5,
+     "salvavidas_pct": 10.9
+    },
+    "A50": {
+     "gana_pct": 91,
+     "liquida_pct": 9,
+     "corta_pct": 0,
+     "total": -1296.4,
+     "por_op": -8.3,
+     "peor": -562.2,
+     "salvavidas_pct": 17.9
+    },
+    "A100": {
+     "gana_pct": 84,
+     "liquida_pct": 15.4,
+     "corta_pct": 0,
+     "total": -1188.8,
+     "por_op": -7.6,
+     "peor": -642.5,
+     "salvavidas_pct": 25.6
+    },
+    "B25": {
+     "gana_pct": 92.3,
+     "liquida_pct": 0,
+     "corta_pct": 7.7,
+     "total": -304.8,
+     "por_op": -2,
+     "peor": -312.2,
+     "salvavidas_pct": 10.9
+    },
+    "B50": {
+     "gana_pct": 85.9,
+     "liquida_pct": 0,
+     "corta_pct": 14.1,
+     "total": -274.7,
+     "por_op": -1.8,
+     "peor": -312.2,
+     "salvavidas_pct": 17.9
+    },
+    "B100": {
+     "gana_pct": 78.8,
+     "liquida_pct": 0,
+     "corta_pct": 21.2,
+     "total": 1653.6,
+     "por_op": 10.6,
+     "peor": -321.8,
+     "salvavidas_pct": 25.6
+    }
+   },
+   "TRADING X": {
+    "n": 317,
+    "bot_200_total": 3161.1,
+    "bot_200_gana_pct": 83.6,
+    "A25": {
+     "gana_pct": 92.7,
+     "liquida_pct": 7.3,
+     "corta_pct": 0,
+     "total": -5706.2,
+     "por_op": -18,
+     "peor": -574.1,
+     "salvavidas_pct": 12.9
+    },
+    "A50": {
+     "gana_pct": 86.8,
+     "liquida_pct": 13.2,
+     "corta_pct": 0,
+     "total": -10202,
+     "por_op": -32.2,
+     "peor": -574.1,
+     "salvavidas_pct": 23
+    },
+    "A100": {
+     "gana_pct": 81.1,
+     "liquida_pct": 17.4,
+     "corta_pct": 0,
+     "total": -6758.6,
+     "por_op": -21.3,
+     "peor": -642.5,
+     "salvavidas_pct": 31.5
+    },
+    "B25": {
+     "gana_pct": 89.9,
+     "liquida_pct": 0,
+     "corta_pct": 10.1,
+     "total": -3076.8,
+     "por_op": -9.7,
+     "peor": -312.2,
+     "salvavidas_pct": 12.9
+    },
+    "B50": {
+     "gana_pct": 80.8,
+     "liquida_pct": 0,
+     "corta_pct": 19.2,
+     "total": -6327.8,
+     "por_op": -20,
+     "peor": -320.4,
+     "salvavidas_pct": 23
+    },
+    "B100": {
+     "gana_pct": 73.8,
+     "liquida_pct": 0,
+     "corta_pct": 26.2,
+     "total": -3028.8,
+     "por_op": -9.6,
+     "peor": -321.7,
+     "salvavidas_pct": 31.5
+    }
+   },
+   "SHOOTER": {
+    "n": 1631,
+    "bot_200_total": 8380,
+    "bot_200_gana_pct": 84.6,
+    "A25": {
+     "gana_pct": 96.4,
+     "liquida_pct": 3.6,
+     "corta_pct": 0,
+     "total": 7020.5,
+     "por_op": 4.3,
+     "peor": -533.8,
+     "salvavidas_pct": 9.7
+    },
+    "A50": {
+     "gana_pct": 92.3,
+     "liquida_pct": 7.7,
+     "corta_pct": 0,
+     "total": 7329,
+     "por_op": 4.5,
+     "peor": -547,
+     "salvavidas_pct": 19.5
+    },
+    "A100": {
+     "gana_pct": 85.8,
+     "liquida_pct": 14.2,
+     "corta_pct": 0,
+     "total": 15957.4,
+     "por_op": 9.8,
+     "peor": -557.3,
+     "salvavidas_pct": 31
+    },
+    "B25": {
+     "gana_pct": 94.5,
+     "liquida_pct": 0,
+     "corta_pct": 5.5,
+     "total": 9655.6,
+     "por_op": 5.9,
+     "peor": -312.1,
+     "salvavidas_pct": 9.7
+    },
+    "B50": {
+     "gana_pct": 87.9,
+     "liquida_pct": 0,
+     "corta_pct": 12.1,
+     "total": 10029.6,
+     "por_op": 6.1,
+     "peor": -314.8,
+     "salvavidas_pct": 19.5
+    },
+    "B100": {
+     "gana_pct": 78.9,
+     "liquida_pct": 0,
+     "corta_pct": 21.1,
+     "total": 21657.9,
+     "por_op": 13.3,
+     "peor": -322.6,
+     "salvavidas_pct": 31
+    }
+   },
+   "Todos": {
+    "n": 2104,
+    "bot_200_total": 15869.1,
+    "bot_200_gana_pct": 83.7,
+    "A25": {
+     "gana_pct": 95.7,
+     "liquida_pct": 4.3,
+     "corta_pct": 0,
+     "total": 242.6,
+     "por_op": 0.1,
+     "peor": -574.1,
+     "salvavidas_pct": 10.3
+    },
+    "A50": {
+     "gana_pct": 91.3,
+     "liquida_pct": 8.7,
+     "corta_pct": 0,
+     "total": -4169.5,
+     "por_op": -2,
+     "peor": -574.1,
+     "salvavidas_pct": 19.9
+    },
+    "A100": {
+     "gana_pct": 85,
+     "liquida_pct": 14.7,
+     "corta_pct": 0,
+     "total": 8010,
+     "por_op": 3.8,
+     "peor": -642.5,
+     "salvavidas_pct": 30.7
+    },
+    "B25": {
+     "gana_pct": 93.6,
+     "liquida_pct": 0,
+     "corta_pct": 6.4,
+     "total": 6274,
+     "por_op": 3,
+     "peor": -312.2,
+     "salvavidas_pct": 10.3
+    },
+    "B50": {
+     "gana_pct": 86.7,
+     "liquida_pct": 0,
+     "corta_pct": 13.3,
+     "total": 3427,
+     "por_op": 1.6,
+     "peor": -320.4,
+     "salvavidas_pct": 19.9
+    },
+    "B100": {
+     "gana_pct": 78.1,
+     "liquida_pct": 0,
+     "corta_pct": 21.9,
+     "total": 20282.7,
+     "por_op": 9.6,
+     "peor": -322.6,
+     "salvavidas_pct": 30.7
+    }
+   }
+  },
+  "último año": {
+   "TRADING": {
+    "n": 89,
+    "bot_200_total": 2520.8,
+    "bot_200_gana_pct": 78.7,
+    "A25": {
+     "gana_pct": 95.5,
+     "liquida_pct": 4.5,
+     "corta_pct": 0,
+     "total": -428,
+     "por_op": -4.8,
+     "peor": -519.8,
+     "salvavidas_pct": 13.5
+    },
+    "A50": {
+     "gana_pct": 88.8,
+     "liquida_pct": 11.2,
+     "corta_pct": 0,
+     "total": -2108.6,
+     "por_op": -23.7,
+     "peor": -562.2,
+     "salvavidas_pct": 25.8
+    },
+    "A100": {
+     "gana_pct": 78.7,
+     "liquida_pct": 21.3,
+     "corta_pct": 0,
+     "total": -4081.2,
+     "por_op": -45.9,
+     "peor": -642.5,
+     "salvavidas_pct": 37.1
+    },
+    "B25": {
+     "gana_pct": 91,
+     "liquida_pct": 0,
+     "corta_pct": 9,
+     "total": -517.8,
+     "por_op": -5.8,
+     "peor": -312.2,
+     "salvavidas_pct": 13.5
+    },
+    "B50": {
+     "gana_pct": 79.8,
+     "liquida_pct": 0,
+     "corta_pct": 20.2,
+     "total": -1943.5,
+     "por_op": -21.8,
+     "peor": -312.2,
+     "salvavidas_pct": 25.8
+    },
+    "B100": {
+     "gana_pct": 69.7,
+     "liquida_pct": 0,
+     "corta_pct": 30.3,
+     "total": -2138.2,
+     "por_op": -24,
+     "peor": -316.2,
+     "salvavidas_pct": 37.1
+    }
+   },
+   "TRADING X": {
+    "n": 180,
+    "bot_200_total": 2353.9,
+    "bot_200_gana_pct": 86.7,
+    "A25": {
+     "gana_pct": 91.7,
+     "liquida_pct": 8.3,
+     "corta_pct": 0,
+     "total": -4371.7,
+     "por_op": -24.3,
+     "peor": -574.1,
+     "salvavidas_pct": 15
+    },
+    "A50": {
+     "gana_pct": 82.2,
+     "liquida_pct": 17.8,
+     "corta_pct": 0,
+     "total": -10492.9,
+     "por_op": -58.3,
+     "peor": -574.1,
+     "salvavidas_pct": 29.4
+    },
+    "A100": {
+     "gana_pct": 75.6,
+     "liquida_pct": 24.4,
+     "corta_pct": 0,
+     "total": -11179.2,
+     "por_op": -62.1,
+     "peor": -642.5,
+     "salvavidas_pct": 41.1
+    },
+    "B25": {
+     "gana_pct": 88.3,
+     "liquida_pct": 0,
+     "corta_pct": 11.7,
+     "total": -2558.1,
+     "por_op": -14.2,
+     "peor": -312.2,
+     "salvavidas_pct": 15
+    },
+    "B50": {
+     "gana_pct": 73.9,
+     "liquida_pct": 0,
+     "corta_pct": 26.1,
+     "total": -7496.5,
+     "por_op": -41.6,
+     "peor": -315.1,
+     "salvavidas_pct": 29.4
+    },
+    "B100": {
+     "gana_pct": 65,
+     "liquida_pct": 0,
+     "corta_pct": 35,
+     "total": -7530.1,
+     "por_op": -41.8,
+     "peor": -316.2,
+     "salvavidas_pct": 41.1
+    }
+   },
+   "SHOOTER": {
+    "n": 234,
+    "bot_200_total": 1994.4,
+    "bot_200_gana_pct": 85.9,
+    "A25": {
+     "gana_pct": 93.6,
+     "liquida_pct": 6.4,
+     "corta_pct": 0,
+     "total": -2477.5,
+     "por_op": -10.6,
+     "peor": -521.9,
+     "salvavidas_pct": 10.7
+    },
+    "A50": {
+     "gana_pct": 85.9,
+     "liquida_pct": 14.1,
+     "corta_pct": 0,
+     "total": -7270.9,
+     "por_op": -31.1,
+     "peor": -521.9,
+     "salvavidas_pct": 23.1
+    },
+    "A100": {
+     "gana_pct": 78.6,
+     "liquida_pct": 21.4,
+     "corta_pct": 0,
+     "total": -7783.4,
+     "por_op": -33.3,
+     "peor": -524.7,
+     "salvavidas_pct": 30.8
+    },
+    "B25": {
+     "gana_pct": 93.2,
+     "liquida_pct": 0,
+     "corta_pct": 6.8,
+     "total": 356.6,
+     "por_op": 1.5,
+     "peor": -306.3,
+     "salvavidas_pct": 10.7
+    },
+    "B50": {
+     "gana_pct": 84.2,
+     "liquida_pct": 0,
+     "corta_pct": 15.8,
+     "total": -1684,
+     "por_op": -7.2,
+     "peor": -313.1,
+     "salvavidas_pct": 23.1
+    },
+    "B100": {
+     "gana_pct": 76.5,
+     "liquida_pct": 0,
+     "corta_pct": 23.5,
+     "total": 788,
+     "por_op": 3.4,
+     "peor": -315.2,
+     "salvavidas_pct": 30.8
+    }
+   },
+   "Todos": {
+    "n": 503,
+    "bot_200_total": 6869.1,
+    "bot_200_gana_pct": 84.9,
+    "A25": {
+     "gana_pct": 93.2,
+     "liquida_pct": 6.8,
+     "corta_pct": 0,
+     "total": -7277.2,
+     "por_op": -14.5,
+     "peor": -574.1,
+     "salvavidas_pct": 12.7
+    },
+    "A50": {
+     "gana_pct": 85.1,
+     "liquida_pct": 14.9,
+     "corta_pct": 0,
+     "total": -19872.4,
+     "por_op": -39.5,
+     "peor": -574.1,
+     "salvavidas_pct": 25.8
+    },
+    "A100": {
+     "gana_pct": 77.5,
+     "liquida_pct": 22.5,
+     "corta_pct": 0,
+     "total": -23043.8,
+     "por_op": -45.8,
+     "peor": -642.5,
+     "salvavidas_pct": 35.6
+    },
+    "B25": {
+     "gana_pct": 91.1,
+     "liquida_pct": 0,
+     "corta_pct": 8.9,
+     "total": -2719.3,
+     "por_op": -5.4,
+     "peor": -312.2,
+     "salvavidas_pct": 12.7
+    },
+    "B50": {
+     "gana_pct": 79.7,
+     "liquida_pct": 0,
+     "corta_pct": 20.3,
+     "total": -11124,
+     "por_op": -22.1,
+     "peor": -315.1,
+     "salvavidas_pct": 25.8
+    },
+    "B100": {
+     "gana_pct": 71.2,
+     "liquida_pct": 0,
+     "corta_pct": 28.8,
+     "total": -8880.3,
+     "por_op": -17.7,
+     "peor": -316.2,
+     "salvavidas_pct": 35.6
+    }
+   }
+  }
+ },
+ "cuenta": {
+  "4 años": {
+   "TRADING": {
+    "bot": {
+     "final": 1394.1,
+     "en_earn": 931.9,
+     "cuenta": 462.2,
+     "tomadas": 24,
+     "salteadas": 132,
+     "liquidaciones": 0,
+     "peor_caida": -369.1
+    },
+    "A25": {
+     "final": 761.9,
+     "en_earn": 617.1,
+     "cuenta": 144.9,
+     "tomadas": 37,
+     "salteadas": 119,
+     "liquidaciones": 2,
+     "peor_caida": -1009.4
+    },
+    "A50": {
+     "final": 1740.7,
+     "en_earn": 1428.4,
+     "cuenta": 312.3,
+     "tomadas": 41,
+     "salteadas": 115,
+     "liquidaciones": 2,
+     "peor_caida": -813.4
+    },
+    "A100": {
+     "final": 2123.4,
+     "en_earn": 1862,
+     "cuenta": 261.4,
+     "tomadas": 28,
+     "salteadas": 128,
+     "liquidaciones": 2,
+     "peor_caida": -561.6
+    },
+    "B25": {
+     "final": 985,
+     "en_earn": 708.5,
+     "cuenta": 276.5,
+     "tomadas": 43,
+     "salteadas": 113,
+     "liquidaciones": 0,
+     "peor_caida": -809.1
+    },
+    "B50": {
+     "final": 1883.8,
+     "en_earn": 1428.4,
+     "cuenta": 455.4,
+     "tomadas": 42,
+     "salteadas": 114,
+     "liquidaciones": 0,
+     "peor_caida": -631.6
+    },
+    "B100": {
+     "final": 2104.4,
+     "en_earn": 1858,
+     "cuenta": 246.5,
+     "tomadas": 30,
+     "salteadas": 126,
+     "liquidaciones": 0,
+     "peor_caida": -791
+    }
+   },
+   "TRADING X": {
+    "bot": {
+     "final": 593.5,
+     "en_earn": 169.7,
+     "cuenta": 423.8,
+     "tomadas": 23,
+     "salteadas": 294,
+     "liquidaciones": 0,
+     "peor_caida": -415.4
+    },
+    "A25": {
+     "final": 583,
+     "en_earn": 873.8,
+     "cuenta": -290.7,
+     "tomadas": 55,
+     "salteadas": 262,
+     "liquidaciones": 3,
+     "peor_caida": -1046
+    },
+    "A50": {
+     "final": 947.9,
+     "en_earn": 1212.6,
+     "cuenta": -264.7,
+     "tomadas": 38,
+     "salteadas": 279,
+     "liquidaciones": 3,
+     "peor_caida": -1062.9
+    },
+    "A100": {
+     "final": 2661.1,
+     "en_earn": 2010.4,
+     "cuenta": 650.7,
+     "tomadas": 31,
+     "salteadas": 286,
+     "liquidaciones": 1,
+     "peor_caida": -504.9
+    },
+    "B25": {
+     "final": 885.4,
+     "en_earn": 871.7,
+     "cuenta": 13.6,
+     "tomadas": 55,
+     "salteadas": 262,
+     "liquidaciones": 0,
+     "peor_caida": -593.7
+    },
+    "B50": {
+     "final": 1472.1,
+     "en_earn": 1360.1,
+     "cuenta": 112,
+     "tomadas": 42,
+     "salteadas": 275,
+     "liquidaciones": 0,
+     "peor_caida": -617.4
+    },
+    "B100": {
+     "final": 1889.5,
+     "en_earn": 1710.9,
+     "cuenta": 178.6,
+     "tomadas": 28,
+     "salteadas": 289,
+     "liquidaciones": 0,
+     "peor_caida": -638.5
+    }
+   },
+   "SHOOTER": {
+    "bot": {
+     "final": 2193.2,
+     "en_earn": 1766.1,
+     "cuenta": 427.1,
+     "tomadas": 79,
+     "salteadas": 1552,
+     "liquidaciones": 0,
+     "peor_caida": -313.6
+    },
+    "A25": {
+     "final": 1724.5,
+     "en_earn": 1405.2,
+     "cuenta": 319.3,
+     "tomadas": 76,
+     "salteadas": 1555,
+     "liquidaciones": 2,
+     "peor_caida": -960.1
+    },
+    "A50": {
+     "final": 1919.3,
+     "en_earn": 1974.7,
+     "cuenta": -55.4,
+     "tomadas": 54,
+     "salteadas": 1577,
+     "liquidaciones": 3,
+     "peor_caida": -1039.6
+    },
+    "A100": {
+     "final": 878.4,
+     "en_earn": 770.6,
+     "cuenta": 107.8,
+     "tomadas": 12,
+     "salteadas": 1619,
+     "liquidaciones": 2,
+     "peor_caida": -1084.9
+    },
+    "B25": {
+     "final": 819.3,
+     "en_earn": 806.4,
+     "cuenta": 12.9,
+     "tomadas": 46,
+     "salteadas": 1585,
+     "liquidaciones": 0,
+     "peor_caida": -996.2
+    },
+    "B50": {
+     "final": 1415,
+     "en_earn": 1284.1,
+     "cuenta": 130.9,
+     "tomadas": 37,
+     "salteadas": 1594,
+     "liquidaciones": 0,
+     "peor_caida": -798.6
+    },
+    "B100": {
+     "final": 1726,
+     "en_earn": 1564.7,
+     "cuenta": 161.3,
+     "tomadas": 24,
+     "salteadas": 1607,
+     "liquidaciones": 0,
+     "peor_caida": -920.8
+    }
+   },
+   "Todos": {
+    "bot": {
+     "final": 2303.1,
+     "en_earn": 1854,
+     "cuenta": 449.1,
+     "tomadas": 81,
+     "salteadas": 2023,
+     "liquidaciones": 0,
+     "peor_caida": -313.6
+    },
+    "A25": {
+     "final": 1582,
+     "en_earn": 1291.2,
+     "cuenta": 290.8,
+     "tomadas": 71,
+     "salteadas": 2033,
+     "liquidaciones": 2,
+     "peor_caida": -1032
+    },
+    "A50": {
+     "final": 1919.2,
+     "en_earn": 1974.6,
+     "cuenta": -55.4,
+     "tomadas": 54,
+     "salteadas": 2050,
+     "liquidaciones": 3,
+     "peor_caida": -1039.6
+    },
+    "A100": {
+     "final": 778.6,
+     "en_earn": 690.8,
+     "cuenta": 87.8,
+     "tomadas": 11,
+     "salteadas": 2093,
+     "liquidaciones": 2,
+     "peor_caida": -1084.9
+    },
+    "B25": {
+     "final": 819.3,
+     "en_earn": 806.3,
+     "cuenta": 12.9,
+     "tomadas": 46,
+     "salteadas": 2058,
+     "liquidaciones": 0,
+     "peor_caida": -996.2
+    },
+    "B50": {
+     "final": 1414.9,
+     "en_earn": 1284,
+     "cuenta": 130.9,
+     "tomadas": 37,
+     "salteadas": 2067,
+     "liquidaciones": 0,
+     "peor_caida": -798.6
+    },
+    "B100": {
+     "final": 1626,
+     "en_earn": 1484.9,
+     "cuenta": 141.2,
+     "tomadas": 23,
+     "salteadas": 2081,
+     "liquidaciones": 0,
+     "peor_caida": -921
+    }
+   }
+  },
+  "último año": {
+   "TRADING": {
+    "bot": {
+     "final": 2009.4,
+     "en_earn": 1573.2,
+     "cuenta": 436.2,
+     "tomadas": 44,
+     "salteadas": 45,
+     "liquidaciones": 0,
+     "peor_caida": -275.5
+    },
+    "A25": {
+     "final": 684.4,
+     "en_earn": 219.9,
+     "cuenta": 464.5,
+     "tomadas": 15,
+     "salteadas": 74,
+     "liquidaciones": 1,
+     "peor_caida": -590.5
+    },
+    "A50": {
+     "final": 1298.6,
+     "en_earn": 290.8,
+     "cuenta": 1007.8,
+     "tomadas": 10,
+     "salteadas": 79,
+     "liquidaciones": 0,
+     "peor_caida": -64.9
+    },
+    "A100": {
+     "final": 684.5,
+     "en_earn": 261.6,
+     "cuenta": 422.9,
+     "tomadas": 5,
+     "salteadas": 84,
+     "liquidaciones": 1,
+     "peor_caida": 0
+    },
+    "B25": {
+     "final": 644.3,
+     "en_earn": 206.1,
+     "cuenta": 438.2,
+     "tomadas": 14,
+     "salteadas": 75,
+     "liquidaciones": 0,
+     "peor_caida": -495.7
+    },
+    "B50": {
+     "final": 728.1,
+     "en_earn": 250.3,
+     "cuenta": 477.8,
+     "tomadas": 10,
+     "salteadas": 79,
+     "liquidaciones": 0,
+     "peor_caida": -324.6
+    },
+    "B100": {
+     "final": 618.7,
+     "en_earn": 187.1,
+     "cuenta": 431.6,
+     "tomadas": 5,
+     "salteadas": 84,
+     "liquidaciones": 0,
+     "peor_caida": -527.7
+    }
+   },
+   "TRADING X": {
+    "bot": {
+     "final": 1973.5,
+     "en_earn": 1526.4,
+     "cuenta": 447,
+     "tomadas": 69,
+     "salteadas": 111,
+     "liquidaciones": 0,
+     "peor_caida": -282.2
+    },
+    "A25": {
+     "final": 113.1,
+     "en_earn": 155.4,
+     "cuenta": -42.2,
+     "tomadas": 11,
+     "salteadas": 169,
+     "liquidaciones": 2,
+     "peor_caida": -1003.7
+    },
+    "A50": {
+     "final": 528.7,
+     "en_earn": 30.9,
+     "cuenta": 497.8,
+     "tomadas": 2,
+     "salteadas": 178,
+     "liquidaciones": 1,
+     "peor_caida": -509.9
+    },
+    "A100": {
+     "final": 1139.2,
+     "en_earn": 519.3,
+     "cuenta": 619.9,
+     "tomadas": 9,
+     "salteadas": 171,
+     "liquidaciones": 1,
+     "peor_caida": -509.9
+    },
+    "B25": {
+     "final": 492.2,
+     "en_earn": 74.4,
+     "cuenta": 417.9,
+     "tomadas": 6,
+     "salteadas": 174,
+     "liquidaciones": 0,
+     "peor_caida": -600.7
+    },
+    "B50": {
+     "final": 676.9,
+     "en_earn": 208.6,
+     "cuenta": 468.3,
+     "tomadas": 9,
+     "salteadas": 171,
+     "liquidaciones": 0,
+     "peor_caida": -375.8
+    },
+    "B100": {
+     "final": 799.4,
+     "en_earn": 331,
+     "cuenta": 468.4,
+     "tomadas": 7,
+     "salteadas": 173,
+     "liquidaciones": 0,
+     "peor_caida": -345.7
+    }
+   },
+   "SHOOTER": {
+    "bot": {
+     "final": 1609.2,
+     "en_earn": 1151,
+     "cuenta": 458.2,
+     "tomadas": 47,
+     "salteadas": 187,
+     "liquidaciones": 0,
+     "peor_caida": -252.8
+    },
+    "A25": {
+     "final": 125.1,
+     "en_earn": 116,
+     "cuenta": 9.1,
+     "tomadas": 8,
+     "salteadas": 226,
+     "liquidaciones": 2,
+     "peor_caida": -1019.9
+    },
+    "A50": {
+     "final": 225.2,
+     "en_earn": 196.1,
+     "cuenta": 29.1,
+     "tomadas": 7,
+     "salteadas": 227,
+     "liquidaciones": 2,
+     "peor_caida": -1019.9
+    },
+    "A100": {
+     "final": 182.4,
+     "en_earn": 158.1,
+     "cuenta": 24.3,
+     "tomadas": 4,
+     "salteadas": 230,
+     "liquidaciones": 2,
+     "peor_caida": -1015.2
+    },
+    "B25": {
+     "final": 538.9,
+     "en_earn": 116,
+     "cuenta": 422.9,
+     "tomadas": 8,
+     "salteadas": 226,
+     "liquidaciones": 0,
+     "peor_caida": -606.1
+    },
+    "B50": {
+     "final": 639,
+     "en_earn": 196.1,
+     "cuenta": 442.9,
+     "tomadas": 7,
+     "salteadas": 227,
+     "liquidaciones": 0,
+     "peor_caida": -606.1
+    },
+    "B100": {
+     "final": 691.6,
+     "en_earn": 235.5,
+     "cuenta": 456.1,
+     "tomadas": 5,
+     "salteadas": 229,
+     "liquidaciones": 0,
+     "peor_caida": -602.8
+    }
+   },
+   "Todos": {
+    "bot": {
+     "final": 2347.4,
+     "en_earn": 1853.8,
+     "cuenta": 493.6,
+     "tomadas": 67,
+     "salteadas": 436,
+     "liquidaciones": 0,
+     "peor_caida": -396.3
+    },
+    "A25": {
+     "final": 172.7,
+     "en_earn": 154.1,
+     "cuenta": 18.6,
+     "tomadas": 10,
+     "salteadas": 493,
+     "liquidaciones": 2,
+     "peor_caida": -1019.9
+    },
+    "A50": {
+     "final": 2186.1,
+     "en_earn": 948.9,
+     "cuenta": 1237.2,
+     "tomadas": 27,
+     "salteadas": 476,
+     "liquidaciones": 0,
+     "peor_caida": 0
+    },
+    "A100": {
+     "final": 2231,
+     "en_earn": 984.8,
+     "cuenta": 1246.2,
+     "tomadas": 14,
+     "salteadas": 489,
+     "liquidaciones": 0,
+     "peor_caida": 0
+    },
+    "B25": {
+     "final": 586.5,
+     "en_earn": 154.1,
+     "cuenta": 432.4,
+     "tomadas": 10,
+     "salteadas": 493,
+     "liquidaciones": 0,
+     "peor_caida": -606.1
+    },
+    "B50": {
+     "final": 1549.6,
+     "en_earn": 925.3,
+     "cuenta": 624.4,
+     "tomadas": 28,
+     "salteadas": 475,
+     "liquidaciones": 0,
+     "peor_caida": -307.8
+    },
+    "B100": {
+     "final": 1646.2,
+     "en_earn": 998,
+     "cuenta": 648.2,
+     "tomadas": 16,
+     "salteadas": 487,
+     "liquidaciones": 0,
+     "peor_caida": -302.1
+    }
+   }
+  }
+ }
+}
