@@ -24,7 +24,7 @@ const r1 = x => +(+x).toFixed(1);
 (async () => {
   if (!fs.existsSync('historial.json') || process.env.REHACER) execSync('node --max-old-space-size=6500 herramientas/historial-anual.js', { stdio: 'inherit', env: Object.assign({}, process.env, { BT_DAYS: '1460', NO_PUBLISH: '1' }) });
   let H = JSON.parse(fs.readFileSync('historial.json', 'utf8')); if (H.cl_enc) { H = require('./cifra.js').decJ(fs.readFileSync('historial.json', 'utf8')); }
-  const ops = H.ops.filter(o => o[6] !== 0 && MARG[o[0]]).map(o => ({ m: o[0], s: o[2], t: o[3], d: o[4], usd: o[7], P: o[10] })).sort((a, b) => a.t - b.t);
+  const ops = H.ops.filter(o => o[6] !== 0 && MARG[o[0]]).map(o => ({ m: o[0], s: o[2], t: o[3], d: o[4], usd: o[7], P: o[10], tEnd: o[9] })).sort((a, b) => a.t - b.t);
   console.log('señales', ops.length, 'desde', new Date(ops[0].t).toISOString());
   const K = {}; for (const s of [...new Set(ops.map(o => o.s))]) { K[s] = await kl(s, ops.filter(o => o.s === s)[0].t - 36e5); console.log(s, K[s].length); }
   const idx = (B, t) => { let lo = 0, hi = B.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m].t < t) lo = m + 1; else hi = m; } return lo; };
@@ -40,7 +40,7 @@ const r1 = x => +(+x).toFixed(1);
     /* cuenta de 1.000 con 2 lugares */
     for (const m of ['medio', 'tx', 'x', 'todos']) for (const v of ['bot'].concat(VAR)) { let cta = 1000, earn = 0, abiertas = [], tomadas = 0, salteadas = 0, liqs = 0, pk = 1000, dd = 0;
       for (const o of done.filter(o => o.t >= T && (m === 'todos' || o.m === m))) { abiertas = abiertas.filter(a => { if (a.tEnd <= o.t) { if (a.pnl > 0) { earn += a.pnl * .8; cta += a.pnl * .2; } else cta += a.pnl; pk = Math.max(pk, cta + earn); dd = Math.min(dd, cta + earn - pk); return false; } return true; });
-        if (abiertas.length >= 2 || cta < 500) { salteadas++; continue; } const res = v === 'bot' ? { pnl: o.bot200, tEnd: o.t + 3 * D, r: '' } : o.res[v]; abiertas.push(res); tomadas++; if (res.r === 'liquida') liqs++; }
+        if (abiertas.length >= 2 || cta < 500) { salteadas++; continue; } const res = v === 'bot' ? { pnl: o.bot200, tEnd: o.tEnd || o.t + 3 * D, r: '' } : o.res[v]; abiertas.push(res); tomadas++; if (res.r === 'liquida') liqs++; }
       for (const a of abiertas) { if (a.pnl > 0) { earn += a.pnl * .8; cta += a.pnl * .2; } else cta += a.pnl; }
       (R.cuenta[per][NOM[m] || 'Todos'] = R.cuenta[per][NOM[m] || 'Todos'] || {})[v] = { final: r1(cta + earn), en_earn: r1(earn), cuenta: r1(cta), tomadas, salteadas, liquidaciones: liqs, peor_caida: r1(dd) }; } }
   fs.writeFileSync('investigacion-bots-gestion.json', JSON.stringify(R, null, 1)); console.log('listo');
