@@ -31,7 +31,7 @@ const r1 = x => +(+x).toFixed(1);
   const idx = (B, t) => { let lo = 0, hi = B.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m].t < t) lo = m + 1; else hi = m; } return lo; };
   const R = { nota: 'Ver comentario al inicio. Resultados en USDT por operación de 200 USDT de entrada. bot_200 = lo que hizo el bot con su propia salida, llevado a 200 USDT de margen.', desde: ops[0].t, por_bot: {}, cuenta: {} };
   const VAR = []; for (const V of ['A', 'B', 'D']) for (const G of [25, 50, 100]) VAR.push(V + G);
-  for (const o of ops) { const B = K[o.s]; if (!B || !B.length) continue; const i = idx(B, o.t); if (i >= B.length - 1) continue; o.res = {}; for (const v of VAR) o.res[v] = sim(B, i, o.P, o.d, +v.slice(1), v[0], o.sl); o.bot200 = o.usd / MARG[o.m] * 200; }
+  for (const o of ops) { const B = K[o.s]; if (!B || !B.length) continue; const i = idx(B, o.t); if (i >= B.length - 1) continue; o.res = {}; for (const v of VAR) o.res[v] = sim(B, i, o.P, o.d, +v.slice(1), v[0], o.sl > 0 && o.sl < .5 ? o.P * (1 - o.d * o.sl) : null); o.bot200 = o.usd / MARG[o.m] * 200; }
   const done = ops.filter(o => o.res);
   for (const [per, T] of [['4 años', 0], ['2 años', NOW - 730 * D], ['último año', NOW - 365 * D]]) { R.por_bot[per] = {}; R.cuenta[per] = {};
     for (const m of ['medio', 'tx', 'tr+tx']) { const L = done.filter(o => o.t >= T && (m === 'tr+tx' ? o.m !== 'x' : o.m === m)); if (!L.length) continue; const x = { n: L.length, bot_200_total: r1(L.reduce((a, o) => a + o.bot200, 0)), bot_200_gana_pct: r1(100 * L.filter(o => o.bot200 > 0).length / L.length) };
