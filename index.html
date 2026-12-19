@@ -2405,6 +2405,7 @@ function setTool(t){
   if(t!=='ruler'&&ruler&&ruler.phase===1) ruler=null;
   if(t!=='tline'&&typeof TLnew!=='undefined'&&TLnew){TLnew=null;ovReq();}
   if(t!=='cursor'&&typeof SEL!=='undefined'&&SEL)selSet(null);
+  try{const on=(t==='tline'||t==='hline'||t==='ruler')&&coarse();if(on&&!PTR.on)ptrReset();PTR.on=on;PTR.f=null;if(on)ptrAplicar();else{SNAPPT=null;ovReq();}}catch(_){}
 }
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 /* regla: tocar y arrastrar (como TradingView); también funciona con dos toques */
@@ -2573,6 +2574,32 @@ const tUp=e=>{if(DRG){e.preventDefault();e.stopPropagation();drgEnd();return;}if
   const c=tapC;tapC=null;if(!c||tool!=='cursor'||performance.now()-c.t>450)return;const h=hitAt(c.x,c.y);
   if(h){selSet({k:h.k,i:h.i});noClick=performance.now()+400;}else if(SEL)selSet(null);};
 chartEl.addEventListener('touchend',tUp,{capture:true,passive:false});chartEl.addEventListener('touchcancel',tUp,{capture:true,passive:false});
+/* diciembre 2026 · PUNTERO COMO TRADINGVIEW (solo con el dedo y solo con las herramientas de dibujo: línea, horizontal y regla).
+   El dedo no apunta donde toca: mueve una cruz como un touchpad, así el dedo nunca tapa el punto. Un toque corto fija el punto donde está la cruz
+   (con el imán, en la punta de vela más cercana). La cruz muestra su precio en el eje de la derecha y su fecha abajo. */
+var PTR={on:false,x:0,y:0,f:null};
+const ptrDib=()=>tool==='tline'||tool==='hline'||tool==='ruler';
+const ptrArea=()=>{const W=chartEl.clientWidth-(chart.priceScale('right').width()||0),pH=chartEl.clientHeight-(chart.timeScale().height()||0);let b=0;try{b=paneG().block||0;}catch(_){}return {W,H:pH*(1-b)};};
+function ptrReset(){const {W,H}=ptrArea();PTR.x=W*.55;PTR.y=H*.45;}
+function ptrQ(){return snapAt(PTR.x,PTR.y)||snapAt(PTR.x,PTR.y,false);}
+function ptrAplicar(){const q=ptrQ();if(!q)return;if(TLnew&&TLnew.wait){TLnew.b={t:q.t,p:q.p};}if(tool==='ruler'&&ruler&&ruler.phase===1)ruler.b={l:q.l,p:q.p};
+  SNAPPT=MAG&&q.x!=null&&q.y!=null?{x:q.x,y:q.y}:null;ovReq();}
+function ptrToque(){const q=ptrQ();if(!q)return;noClick=performance.now()+500;
+  if(tool==='hline'){addLine(q.p);setTool('cursor');selSet({k:'h',i:(hlines[symbol]||[]).length-1});return;}
+  if(tool==='tline'){if(TLnew&&TLnew.wait){TLnew.b={t:q.t,p:q.p};tlDone();}else{TLnew={a:{t:q.t,p:q.p},b:{t:q.t,p:q.p},x0:PTR.x,y0:PTR.y,moved:false,wait:true};ovReq();}return;}
+  if(tool==='ruler'){if(ruler&&ruler.phase===1){ruler.b={l:q.l,p:q.p};ruler.phase=2;setTool('cursor');}else ruler={phase:1,a:{l:q.l,p:q.p},b:{l:q.l,p:q.p}};ovReq();}}
+{const host=chartEl.parentElement||chartEl,act=e=>PTR.on&&ptrDib()&&!e.target.closest('button,a,input,select,#drwBar,.fsbar,.fs-exit');
+  host.addEventListener('touchstart',e=>{if(!act(e))return;if(e.touches.length!==1){PTR.f=null;return;}e.preventDefault();e.stopPropagation();const t=e.touches[0];PTR.f={x:t.clientX,y:t.clientY,cx:PTR.x,cy:PTR.y,moved:false,t:performance.now()};},{capture:true,passive:false});
+  host.addEventListener('touchmove',e=>{if(!act(e)||!PTR.f)return;e.preventDefault();e.stopPropagation();const t=e.touches[0],dx=t.clientX-PTR.f.x,dy=t.clientY-PTR.f.y;if(Math.hypot(dx,dy)>6)PTR.f.moved=true;
+    const {W,H}=ptrArea();PTR.x=Math.max(2,Math.min(W-2,PTR.f.cx+dx));PTR.y=Math.max(2,Math.min(H-2,PTR.f.cy+dy));ptrAplicar();},{capture:true,passive:false});
+  const fin=e=>{if(!act(e)||!PTR.f)return;e.preventDefault();e.stopPropagation();const f=PTR.f;PTR.f=null;if(!f.moved&&performance.now()-f.t<500)ptrToque();ovReq();};
+  host.addEventListener('touchend',fin,{capture:true,passive:false});host.addEventListener('touchcancel',e=>{PTR.f=null;},{capture:true,passive:true});}
+function ptrDraw(c){if(!PTR.on||!ptrDib())return;const {W,H}=ptrArea(),q=ptrQ(),x=PTR.x,y=PTR.y;c.save();c.strokeStyle='rgba(220,225,235,.75)';c.lineWidth=1;c.setLineDash([4,4]);
+  c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.moveTo(x+.5,0);c.lineTo(x+.5,H);c.stroke();c.setLineDash([]);
+  c.fillStyle='#fff';c.beginPath();c.arc(x,y,3.5,0,7);c.fill();c.strokeStyle='#1a6bff';c.lineWidth=2;c.stroke();c.restore();
+  const pr=series.coordinateToPrice(y);if(pr!=null)tagP(c,y,pr,'#2a2e39');if(q&&q.t)tagT(c,x,q.t,'#2a2e39');
+  const msg=tool==='ruler'?(ruler&&ruler.phase===1?'Mové la cruz y tocá para terminar la medición':'Arrastrá el dedo para mover la cruz · tocá para empezar a medir'):tool==='tline'?(TLnew&&TLnew.wait?'Mové la cruz y tocá para el segundo punto':'Arrastrá el dedo para mover la cruz · tocá para el primer punto'):'Arrastrá el dedo para mover la cruz · tocá para poner la línea';
+  c.save();c.font='600 11.5px system-ui,sans-serif';const tw=c.measureText(msg).width+16,bx=Math.max(4,(W-tw)/2);c.fillStyle='rgba(20,24,34,.88)';c.fillRect(bx,6,tw,22);c.fillStyle='#e6e8ee';c.textAlign='center';c.textBaseline='middle';c.fillText(msg,bx+tw/2,17);c.restore();}
 chart.subscribeCrosshairMove(p=>{if(TLnew&&TLnew.wait&&p.point){const q=snapAt(p.point.x,p.point.y);if(q){TLnew.b={t:q.t,p:q.p};ovReq();}}
   const dib=tool==='tline'||tool==='hline'||tool==='ruler';const n=dib&&MAG&&p.point?snapAt(p.point.x,p.point.y):null;const prev=SNAPPT;SNAPPT=n&&n.x!=null&&n.y!=null?{x:n.x,y:n.y}:null;if(prev||SNAPPT)ovReq();});
 /* barra del dibujo elegido: borrar o soltar */
@@ -2587,7 +2614,7 @@ function tagP(c,y,p,bg){const ps=chart.priceScale('right').width();if(!ps||y==nu
 function tagT(c,x,t,bg){const th=chart.timeScale().height();if(!th||x==null)return;const W=chartEl.clientWidth-chart.priceScale('right').width(),H=chartEl.clientHeight;if(x<0||x>W)return;
   const s=new Date(t*1000).toLocaleString('es-AR',{timeZone:'UTC',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
   c.font='600 11px system-ui,sans-serif';const tw=c.measureText(s).width+12,bx=Math.max(0,Math.min(W-tw,x-tw/2));c.fillStyle=bg;c.fillRect(bx,H-th,tw,th);c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(s,bx+tw/2,H-th/2);}
-function drawDrawings(c){if(SNAPPT&&MAG&&(tool==='tline'||tool==='hline'||tool==='ruler')){c.save();c.strokeStyle='#ffca28';c.lineWidth=2;c.beginPath();c.arc(SNAPPT.x,SNAPPT.y,6,0,7);c.stroke();c.fillStyle='rgba(255,202,40,.35)';c.fill();c.restore();}
+function drawDrawings(c){try{ptrDraw(c);}catch(_){}if(SNAPPT&&MAG&&(tool==='tline'||tool==='hline'||tool==='ruler')){c.save();c.strokeStyle='#ffca28';c.lineWidth=2;c.beginPath();c.arc(SNAPPT.x,SNAPPT.y,6,0,7);c.stroke();c.fillStyle='rgba(255,202,40,.35)';c.fill();c.restore();}
   const all=tls().map((L,i)=>[L,i]);if(TLnew)all.push([TLnew,-1]);
   for(const [L,i] of all){const a=ptXY(L.a),b=ptXY(L.b);if(!a||!b)continue;const sel=(SEL&&SEL.k==='t'&&SEL.i===i)||i<0,col=sel?'#64b5f6':'#1a6bff';
     c.strokeStyle=col;c.lineWidth=sel?2.5:1.6;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
