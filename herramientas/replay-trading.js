@@ -6,7 +6,7 @@ const DVL = require('./dvol-lib.js');
 let src = fs.readFileSync(path.join(__dirname, '..', 'senales-bot.js'), 'utf8');
 src = src.replace('const kl = (s, t, n) => getJ(`${API}/klines?symbol=${s}&interval=${t}&limit=${n}`)', 'const kl = (s, t, n) => getJ(`${API}/klines?symbol=${s}&interval=${t}&limit=${n}&endTime=${globalThis.__T - 1}`)');
 if (!src.includes('globalThis.__T')) throw new Error('no pude parchear kl');
-src = src.replace(/\nrun\(\);\s*$/, '\nglobalThis.__B = { evalTrading, withCandles, calcADX, emaArr, kl, agg3h, SIGCFG, MINCERT, CAL, CALSET };\n');
+src = src.replace(/\nrun\(\);\s*$/, '\nglobalThis.__B = { calcRSI, calcST, wilder, trArr, closes, cycFall, lastBarStats, evalTrading, withCandles, calcADX, emaArr, kl, agg3h, SIGCFG, MINCERT, CAL, CALSET };\n');
 if (!src.includes('globalThis.__B')) throw new Error('no pude parchear run');
 const realNow = Date.now;
 const m = new Module(path.join(__dirname, '..', 'senales-bot.js'), module); m.filename = m.id; m.paths = Module._nodeModulePaths(path.join(__dirname, '..'));
@@ -28,6 +28,8 @@ const B = globalThis.__B;
       if (c.m === 'tx' && !e.dir) for (const [tf2, hh] of [['12h', 12], ['3h', 3]]) { const ms2 = hh * 36e5; if (now - Math.floor(now / ms2) * ms2 > 20 * 6e4) continue;
         const cs2 = tf2 === '3h' ? B.agg3h(await B.kl(c.s, '1h', 900)) : await B.kl(c.s, '12h', 300); if (cs2.length < 220) continue;
         const e2 = B.evalTrading(cs2, hc, 0, Math.sqrt(hh / 4)); if (e2.dir) { e = e2; e.atrSc = Math.sqrt(hh / 4); tf = tf2; break; } }
+      if (process.env.DET) { const cc = cs.slice(0, -1); r.det = B.withCandles(cc, () => { const i = cc.length - 1, cl = B.closes(), cb = cc[i].close, atr = B.wilder(B.trArr(), 14)[i], e50 = B.emaArr(cl, 50)[i], e200 = B.emaArr(cl, 200)[i];
+        return { vela: new Date(cc[i].t).toISOString(), n: cc.length, st: B.calcST(10, 3).dir[i], e21: B.emaArr(cl, 21)[i], e50, e200, cb, r14: B.calcRSI(14)[i], adx: B.calcADX(14).adx[i], atrP: atr / cb, vr: B.lastBarStats(cc, i).vr, d50: (cb - e50) / atr, d200: (cb / e200 - 1) * 100, cyc: B.cycFall(now), cycVela: B.cycFall(cc[i].t) }; }); }
       r.tf = tf; r.dirVivo = e.dir; r.setupVivo = e.setup; r.atrP = e.atr / e.c;
       const e40 = B.evalTrading(cs, hc, 50); r.dirRank50 = e40.dir; r.setupRank50 = e40.setup;
       const bk = await B.kl('BTCUSDT', '4h', 300), cc = bk.slice(0, -1), cl = cc.map(b => b.close), em = B.emaArr(cl, 50);

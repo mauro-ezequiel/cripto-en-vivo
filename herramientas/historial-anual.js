@@ -87,6 +87,10 @@ function smaStd(v, p) { const m = Array(v.length).fill(null), s = Array(v.length
    4 años de simulación: los shorts en las fases de subida (2022-11 → 2025-10) daban −3,9 % y −7,2 % del margen por operación con 55–59 % ganadas;
    en la caída, +13,5 % y 72 %. Sin ellos: 64 → 69 % ganadas y +3.884 → +6.597 USD en 4 años (mejoró en las dos mitades). Los longs no cambian. */
 const CYC_TOPS = ['2013-12-04', '2017-12-17', '2021-11-10', '2025-10-06'].map(d => Date.parse(d + 'T00:00:00Z')), cycFall = t => CYC_TOPS.some(a => t >= a && t < a + 400 * 864e5);
+/* prueba (dic 2026): la fase de caída de 400 días terminó el 10/11/2026 con BTC todavía cayendo. CICLO_DIN=1 la estira mientras
+   BTC cierre el día debajo de su media de 200 días (CICLO_MAX días como tope desde el techo, 600 por defecto) */
+let BTCD = null; const cycDin = t => { if (!process.env.CICLO_DIN || !BTCD) return false; const a = CYC_TOPS.filter(x => x <= t).pop(); if (a == null || t >= a + +(process.env.CICLO_MAX || 600) * 864e5) return false;
+  let lo = 0, hi = BTCD.t.length; while (lo < hi) { const m = (lo + hi) >> 1; if (BTCD.t[m] + 864e5 <= t) lo = m + 1; else hi = m; } const k = lo - 1; return k >= 0 && BTCD.sma[k] != null && BTCD.c[k] < BTCD.sma[k]; };
 /* TRADING y TRADING+ sobre la ventana de 299 velas cerradas (igual que la página y el bot) */
 /* velas de 3 h armadas con las de 1 h (desde las 00:00 UTC), con volumen y compras sumados */
 function agg3h(b) { const o = []; for (const x of b) { const k = Math.floor(x.t / (3 * 36e5)) * 3 * 36e5, l = o[o.length - 1];
@@ -96,7 +100,7 @@ function classify4h(cc, rank, sc = ATRSC) { candles = cc; const i = cc.length - 
   const st = calcST(10, 3).dir[i], e21 = emaArr(cl, 21)[i], e50 = emaArr(cl, 50)[i], e200 = emaArr(cl, 200)[i], r14 = calcRSI(14)[i];
   if (e200 == null || r14 == null) return null;
   const dir = st === 1 && e21 > e50 && cb > e200 ? 1 : st === -1 && e21 < e50 && cb < e200 ? -1 : 0; if (!dir) return null;
-  if (dir < 0 && !process.env.SIN_CICLO && !cycFall(cc[i].t)) return null; // shorts solo en la fase de caída del ciclo del halving
+  if (dir < 0 && !process.env.SIN_CICLO && !cycFall(cc[i].t) && !cycDin(cc[i].t)) return null; // shorts solo en la fase de caída del ciclo del halving
   let vs = 0; for (let j = Math.max(0, i - 19); j <= i; j++) vs += cc[j].v; const vr = cc[i].v / ((vs / Math.min(i + 1, 20)) || 1);
   if (!process.env.SIN_D200 && dir * (cb / e200 - 1) * 100 > 8) return null; // v7: no entrar si el precio ya se alejó más de 8 % de la EMA 200
   const rr = dir > 0 ? r14 : 100 - r14, core = vr < 1 && atrP > .01 * sc && atrP <= .05 / 3 * sc && atrP <= .017 * sc;
@@ -419,6 +423,7 @@ async function main() { const t0 = Date.now();
   let shList = base.slice(0, nS), trList = base.slice(0, n4);
   if (SH7) { const sup = base.slice(0, Math.max(70, 2 * +(process.env.SH7N || 30))); await sh7Build(sup); const ever = new Set(); for (const set of SH7DAY.values()) for (const x of set) ever.add(x); shList = sup.filter(x => ever.has(x)); if (shList.length < 10) { SH7 = false; shList = base.slice(0, nS); console.log('SHOOTER v8: sin volumen diario, se usa la lista fija'); } console.log('SHOOTER v8: monedas que pasaron por la lista de 7 días', shList.length); }
   if (FUTON) { let F = []; try { F = await futOnlyList(new Set(T.map(t => t.symbol))); } catch (e) { console.log('no se pudo listar las de futuros:', e.message); } F.forEach(s => FUTSET.add(s)); trList = trList.concat(F); shList = shList.concat(F); console.log('se suman', F.length, F.join(' ')); }
+  if (process.env.CICLO_DIN) { const b = await klRange('BTCUSDT', '1d', 864e5, FROM - 420 * 864e5, NOW), c = b.map(x => x.close), sma = c.map((_, k) => k >= 199 ? c.slice(k - 199, k + 1).reduce((x, y) => x + y, 0) / 200 : null); BTCD = { t: b.map(x => x.t), c, sma }; console.log('BTC diario', b.length); }
   { const b = await klRange('BTCUSDT', '4h', 144e5, FROM - 300 * 144e5, NOW); candles = b; BTC4 = { b, e: emaArr(closes(), 50), adx: calcADX(14).adx }; }
   { const b = await klRange('BTCUSDT', '1h', 36e5, FROM - 300 * 36e5, NOW); candles = b; const at = wilder(trArr(), 14); BTC1 = { b, e: emaArr(closes(), 50), atrP: b.map((x, i) => at[i] ? at[i] / x.close * 100 : null) }; }
   const err = [], par = +(process.env.BT_PAR || 3);
