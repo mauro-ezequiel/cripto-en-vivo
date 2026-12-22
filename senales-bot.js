@@ -370,7 +370,7 @@ async function main() {
     }
     console.log(cfg.name, 'revisadas', U.length, 'nuevas', sent, JSON.stringify(W));
     let dvE = null; try { const dv = await DVL.estado(now); if (dv && dv.v != null) dvE = { v: +dv.v.toFixed(1), v24: dv.v24 != null ? +(dv.v24 * 100).toFixed(1) : null }; } catch (er) {}
-    estBot(m, now, { rev: U.length, nuevas: sent, no: W, btc: btcDir, btcAdx: btcAdx != null ? +btcAdx.toFixed(1) : null, dvol: dvE });
+    estBot(m, now, { ...(m !== 'x' && btcDir === -1 && !cycFall(now) ? { pausa: 'BTC está bajista y la fase de caída del ciclo terminó el 10/11/2026 (400 días desde el techo): TRADING solo da shorts dentro de esa fase, así que espera. Probado en 8 años: estirar la fase mientras BTC siga bajo su media de 200 días daba menos ganancia' } : {}), rev: U.length, nuevas: sent, no: W, btc: btcDir, btcAdx: btcAdx != null ? +btcAdx.toFixed(1) : null, dvol: dvE });
   }
   try { VD.S = S; VD.dvol = await DVL.ahora(now); VD.dvx = await DVL.estado(now); await VERM.run(now, base, S.sh7 ? new Set(S.sh7.set) : null, VD); } catch (e) { console.log('versiones', e.message); }
   try { await semanal(now); } catch (e) { console.log('semanal', e.message); }
