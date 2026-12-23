@@ -79,5 +79,9 @@ async function run(now, U, D) { const { S, getJ, kl, API, cycFall, tg, fp, sleep
   if (A.ops.length > 3000) A.ops = A.ops.slice(-3000);
   if (ch) A.dirty = true;
   if (A.dirty && (!A.pubT || now - A.pubT >= 10 * 6e4) && process.env.GH_TOKEN) { const cl = A.ops.filter(o => o.st !== 'open');
-    if (await D.ghPut('ia-ops.json', JSON.stringify({ upd: now, nota: 'Operaciones de la IA en el bot 24 h. pr = 1: práctica (no se avisa ni usa la billetera). Solo son reales con el semáforo en verde (sem). st: open / win / fail / exp. pnl en USD con comisión.', sem: A.sem || {}, ops: A.ops }), 'iaSha', 'IA 24 h', A.ops.length + ' operaciones, ' + cl.length + ' cerradas')) { A.dirty = false; A.pubT = now; } } }
-module.exports = { run, CFG, step, gates, sem };
+    if (await D.ghPut('ia-ops.json', JSON.stringify({ upd: now, nota: 'Operaciones de la IA en el bot 24 h. pr = 1: práctica (no se avisa ni usa la billetera). Solo son reales con el semáforo en verde (sem). st: open / win / fail / exp. pnl en USD con comisión.', sem: A.sem || {}, ops: A.ops }), 'iaSha', 'IA 24 h', A.ops.length + ' operaciones, ' + cl.length + ' cerradas')) { A.dirty = false; A.pubT = now;
+      /* diciembre 2026: copia liviana para la página (sin los datos de aprendizaje x/why/thr/chk y con 6 cifras): pesa menos de la mitad */
+      try { await D.ghPut('ia-ops-web.json', JSON.stringify({ upd: now, sem: A.sem || {}, ops: A.ops.map(webOp) }), 'iaWebSha', 'IA 24 h (página)', A.ops.length + ' operaciones'); } catch (e) { console.log('ia-ops-web', e.message); } } } }
+const WEB_FUERA = new Set(['x', 'xv', 'why', 'thr', 'chk']), r6 = v => typeof v === 'number' && isFinite(v) && !Number.isInteger(v) ? +v.toPrecision(6) : v;
+function webOp(o) { const y = {}; for (const k in o) { if (WEB_FUERA.has(k)) continue; const v = o[k]; y[k] = Array.isArray(v) ? v.map(r6) : r6(v); } return y; }
+module.exports = { run, CFG, step, gates, sem, webOp };

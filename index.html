@@ -1142,7 +1142,7 @@ MODES.ia=Object.assign({},MODES.medio,{name:'GRÁFICO IA',tag:'Como lo ve la IA'
   inds:['iav','ema','rsi','supertrend','bollinger','adx','cvd','vprofile','fig','macd','canal','kon','liq','esc','sop','trend']});
 let mode = 'medio';
 let tickers = {}, symbol = 'BTCUSDT', tf = MODES[mode].tf, tool = 'cursor';
-let klineWs, candles = [], loadingMore = false, noMore = false;
+let klineWs, candles = [], loadingMore = false, noMore = false, WSRE = 0;
 let hlines = {}; // symbol -> [{price, line}]
 let ruler = null; // {phase, a:{l,p}, b:{l,p}}
 
@@ -1879,8 +1879,15 @@ let liqOpts={side:'both',sens:55,view:'zones'};
 try{Object.assign(liqOpts,JSON.parse(localStorage.getItem('cv_liqopts')||'{}'))}catch(e){}
 const saveLiqOpts=()=>{try{localStorage.setItem('cv_liqopts',JSON.stringify(liqOpts))}catch(e){}};
 
-const getJ=async(u,ms=9000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+const getJ0=async(u,ms=9000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await datosDec(await r.json());}finally{clearTimeout(t);}};
+/* diciembre 2026: varias partes de la página pedían las mismas velas al mismo tiempo (por ejemplo BTC 4 h y diario, dos veces al abrir).
+   Ahora un pedido igual de velas dentro de 15 s reusa el mismo (cada parte recibe su propia copia, así nadie le cambia los datos a otra) */
+const GJC=new Map();
+const getJ=(u,ms=9000)=>{if(!/\/klines\?/.test(u))return getJ0(u,ms);const now=Date.now();
+  for(const [k,v] of GJC)if(now-v.t>15e3)GJC.delete(k);
+  let e=GJC.get(u);if(!e){e={t:now,p:getJ0(u,ms)};GJC.set(u,e);e.p.catch(()=>GJC.delete(u));}
+  return e.p.then(d=>structuredClone(d));};
 /* DATOS CIFRADOS (noviembre 2026): el repositorio es público, así que las señales, la bitácora, el historial, la IA y las planillas
    se suben cifradas (AES-256-GCM). La clave está en Firebase (privado/datos) y solo la pueden leer las cuentas con suscripción activa
    y el dueño. Los archivos sin cifrar se siguen leyendo igual (durante el cambio conviven las dos formas). */
@@ -2351,9 +2358,12 @@ async function loadChart(){if(mode==='ia')iaModeApply();if(mode!=='a'&&mode!=='p
     const b={time:Math.floor(k.t/1000)+TZ,t:k.t,open:+k.o,high:+k.h,low:+k.l,close:+k.c,v:+k.v,tb:+k.V};
     const last=candles.at(-1);
     if(last&&last.time===b.time) candles[candles.length-1]=b; else if(!last||b.time>last.time) candles.push(b);
-    series.update(b); volume.update(volBar(b)); calcIndSoon(b.time!==(last&&last.time));
+    series.update(b); volume.update(volBar(b)); calcIndSoon(b.time!==(last&&last.time));WSRE=0;
   };
-  klineWs.onclose=()=>setTimeout(()=>{if(sym===symbol&&t===tf)loadChart();},3000);
+  /* diciembre 2026: si la conexión en vivo se corta, cada intento fallido espera el doble (3 s, 6 s, 12 s… hasta 1 min) en vez de recargar
+     todo el gráfico cada 3 s; con la página en segundo plano espera a que vuelvas */
+  klineWs.onclose=()=>{const w=Math.min(6e4,3000*2**Math.min(WSRE,5));WSRE++;const go=()=>{if(sym===symbol&&t===tf)loadChart();};
+    setTimeout(()=>{if(!document.hidden)go();else if(!window.WSWAIT){window.WSWAIT=1;document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);window.WSWAIT=0;go();}});}},w);};
 }
 
 // cargar más historial al desplazarse a la izquierda (y, en velas de 1 día o más, toda la historia de la moneda apenas abre)
@@ -4487,7 +4497,8 @@ function stk24(){const cerrado=!mktOpen();let n=0;
   return n;}
 /* con la bolsa cerrada, refresca el precio 24 h cada 15 s mientras estés en ACCIONES */
 setInterval(()=>{if(mode==='a')try{bxWant([symbol]);}catch(e){}if(mode!=='a'){stk24();return;}if(!mktOpen())try{pilMarks();}catch(e){}if(stk24()){renderList();updateTop();stkLiveBar();}},5000);
-(function poll(){setTimeout(async()=>{try{await loadStocks();}catch(e){}poll();},mode==='a'&&mktOpen()?20000:120000);})();
+/* diciembre 2026: fuera de ACCIONES las cotizaciones de la bolsa (unos 140 KB por vez) se refrescan cada 10 min en vez de cada 2, y nada con la página en segundo plano */
+(function poll(){setTimeout(async()=>{try{if(!document.hidden||mode==='a')await loadStocks();}catch(e){}poll();},mode==='a'?(mktOpen()?20000:120000):600000);})();
 loadStocks();
 const stkBar=r=>{const t=Date.parse(r.date+'T00:00:00Z'),v=+r.v||0;return {time:t/1000,t,open:+r.o,high:+r.h,low:+r.l,close:+r.c,v,tb:r.h>r.l?v*(r.c-r.l)/(r.h-r.l):v/2,date:r.date};};
 /* historial en dólares: cierres diarios de NYSE; la forma de cada vela (apertura, máximo, mínimo y volumen) sale del CEDEAR
@@ -7579,11 +7590,13 @@ function iaOpFix(x){const c=IAOP_CFG[x.f]||IAOP_CFG.sh;x.mg=x.mg||c.mg;x.lev=x.l
   if(x.st!=='open'&&x.pnl==null){const r=x.res!=null?x.res:x.real;x.real=r;x.pnl=Math.max(-x.mg,x.mg*x.lev*(r-IA_FEE));x.closeT=x.closeT||x.t;}if(x.st!=='open'&&!x.why)x.why=x.st==='fail'?'Tocó el stop':x.hit>=3?'Llegó a los 3 objetivos':x.st==='exp'?'Se cumplió el tiempo máximo':`Tocó ${x.hit}/3 objetivos`;return x;}
 try{IAOPS=JSON.parse(localStorage.getItem('cv_ia_ops')||'null');if(!Array.isArray(IAOPS))IAOPS=(JSON.parse(localStorage.getItem('cv_ia_ideas')||'[]')||[]);IAOPS=IAOPS.map(iaOpFix);IANTF=localStorage.getItem('cv_ia_ntf')==='1';}catch(e){IAOPS=[];}
 /* octubre 2026 · IA 24 h: la IA opera y practica dentro del bot 24 h (datos/ia-ops.json). Sus operaciones reales se ven acá; las de práctica solo suman a la estadística */
-var IABOT=null;const IABOT_URL='https://raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/ia-ops.json';
+var IABOT=null,IABOT_T=0;const IABOT_URL='https://raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/ia-ops.json';
+/* diciembre 2026: la página lee la copia liviana que publica el bot (ia-ops-web.json, menos de la mitad de peso); si todavía no existe, la completa */
+const IABOT_WEB='https://raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/ia-ops-web.json';
 /* noviembre 2026: el archivo pesa ~1,5 MB (2.000 operaciones de práctica + las reales): con 9 s en el celular a veces no llegaba y la billetera mostraba IA en 0.
    Ahora espera hasta 40 s, reintenta y, al llegar, vuelve a dibujar la billetera. */
 var IABOT_BUSY=0;
-async function iaBotLoad(){if(IABOT_BUSY)return;IABOT_BUSY=1;try{let j=null;for(let k=0;k<3&&!j;k++){try{j=await getJ(IABOT_URL+'?t='+Math.floor(Date.now()/6e4),40000);}catch(e){await new Promise(z=>setTimeout(z,2000));}}if(!j||!Array.isArray(j.ops))return;IABOT=j;
+async function iaBotLoad(){if(IABOT_BUSY||(IABOT&&Date.now()-IABOT_T<9e4))return;IABOT_BUSY=1;try{let j=null;for(let k=0;k<3&&!j;k++){const q='?t='+Math.floor(Date.now()/6e4);try{j=await getJ(IABOT_WEB+q,40000).catch(()=>getJ(IABOT_URL+q,40000));}catch(e){await new Promise(z=>setTimeout(z,2000));}}if(!j||!Array.isArray(j.ops))return;IABOT=j;IABOT_T=Date.now();
     const real=j.ops.filter(x=>!x.pr).map(x=>iaMgFix(iaOpFix(Object.assign({},x,{bot:1})))),ids=new Set(real.map(x=>x.id));
     try{const loc=IAOPS.filter(x=>!x.bot&&!ids.has(x.id));if(loc.length){const M=new Map(JSON.parse(localStorage.getItem('cv_ia_ops_local')||'[]').map(x=>[x.id,x]));for(const x of loc){const y=Object.assign({},x);delete y.loc;M.set(x.id,y);}localStorage.setItem('cv_ia_ops_local',JSON.stringify([...M.values()]));}}catch(_){}
     /* octubre 2026: las del bot 24 h (las mismas en todas las cuentas) + las que esta página había abierto antes del bot compartido (📱, sin borrar nada) */
