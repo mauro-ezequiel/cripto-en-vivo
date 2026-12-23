@@ -486,8 +486,8 @@ body.fs-on .fsbar{display:flex}
 @media (min-width:801px){#dash.dash{grid-template-columns:minmax(220px,260px) minmax(0,1fr)!important}}
 .liq-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 10px;font-size:11px;color:var(--mut);border-bottom:1px solid var(--line)}.liq-row .lopts{margin-left:0}body.fs-on .liq-row{display:none!important}@media (orientation:landscape) and (max-height:520px){.liq-row{display:none!important}}
 .bell-btn{margin-left:auto;background:none;border:1px solid var(--line);color:var(--txt);border-radius:50%;width:26px;height:26px;min-width:26px;padding:0;font-size:13px;line-height:1;cursor:pointer}.bell-btn~.i-btn{margin-left:0}
-@media (max-width:800px){body[data-v="main"] #sigBox,body[data-v="main"] #pilBox,body[data-v="main"] #cicBox,body[data-v="main"] #acuBox,body[data-v="main"] #pasBox,body[data-v="sig"] #pasBox,body[data-v="pil"] #pasBox{display:none!important}body[data-v="sig"] .app>aside,body[data-v="pil"] .app>aside,body[data-v="cic"] .app>aside{display:none!important}
-  body[data-v="cic"] main>*:not(#cicBox):not(#acuBox):not(#pasBox){display:none!important}body[data-v="cic"] #cicBox{border-top:0}body[data-v="cic"] #acuBox{min-height:50vh}
+@media (max-width:800px){body[data-v="main"] #sigBox,body[data-v="main"] #pilBox,body[data-v="main"] #cicBox,body[data-v="main"] #acuBox,body[data-v="main"] #pasBox,body[data-v="sig"] #pasBox,body[data-v="pil"] #pasBox,body[data-v="main"] #usdBox,body[data-v="sig"] #usdBox,body[data-v="pil"] #usdBox{display:none!important}body[data-v="sig"] .app>aside,body[data-v="pil"] .app>aside,body[data-v="cic"] .app>aside{display:none!important}
+  body[data-v="cic"] main>*:not(#cicBox):not(#acuBox):not(#pasBox):not(#usdBox){display:none!important}body[data-v="cic"] #cicBox{border-top:0}body[data-v="cic"] #acuBox{min-height:50vh}
   body[data-v="sig"] main>*:not(#sigBox),body[data-v="pil"] main>*:not(#pilBox){display:none!important}body[data-v="sig"] #sigBox,body[data-v="pil"] #pilBox{border-top:0;min-height:calc(100vh - 80px)}#pilDrw{display:none!important}}
 .ers-tip{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(20,23,29,.94);border:1px solid #ef454a;border-radius:14px;padding:6px 10px;font-size:12px;color:var(--txt);max-width:calc(100% - 20px)}.ers-tip button{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;cursor:pointer}.ers-tip #ersAll{border-color:#ef454a;color:#ff8a80}
 .rmt-n{font-size:12px;color:var(--mut);margin:0 0 4px;line-height:1.45}.rmt-f{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12px;line-height:1.45}.rmt-f ol{margin:0 0 8px;padding-left:18px}.rmt-f li{margin:3px 0}.rmt-f a{color:var(--acc)}
@@ -965,6 +965,10 @@ input,select,textarea{border-radius:12px}
       <div class="pas-f"><span class="mut">Cuánto ganás por cada</span><select id="pasMonto"><option value="1000000" selected>$1.000.000</option><option value="500000">$500.000</option><option value="5000000">$5.000.000</option><option value="10000000">$10.000.000</option></select><span class="mut">en 1 mes</span>
         <label class="pas-ck"><input type="checkbox" id="pasCripto"> mostrar también dólares y cripto (más riesgo)</label></div>
       <div id="pasBody"><div class="mut">Cargando tasas…</div></div></section>
+    <section class="acu pas" id="usdBox"><div class="dt"><span>💵 Dólar hoy y dónde vender tus USDT</span> <span class="mut" id="usdSub"></span></div>
+      <div class="pas-f"><span class="mut">Cuántos USDT</span><input id="usdCant" type="text" inputmode="decimal" value="100" style="width:90px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit;font-weight:700">
+        <select id="usdLado"><option value="v" selected>quiero vender (recibo pesos)</option><option value="c">quiero comprar (pago pesos)</option></select></div>
+      <div id="usdBody"><div class="mut">Cargando cotizaciones…</div></div></section>
     <section class="adat" id="datBox"><div class="dt"><span id="datHead">📋 Datos del activo</span><span class="mut" id="datSub"></span></div><div id="datBody"><div class="mut">Elegí una moneda o acción para ver de qué se trata.</div></div></section>
     <footer class="pie" id="pie">
       <div class="pie-l"><b>CRIPTO-LIVE</b> © <span id="pieY">2026</span> · Todos los derechos reservados.</div>
@@ -3719,6 +3723,34 @@ $('pasDrw').onclick=()=>{drawer(false);setView('cic');pasLoad();let yo=false;con
   const go=()=>{if(yo)return;const b=$('pasBox');if(b)try{b.scrollIntoView({block:'start'});}catch(e){}};[80,350,800,1500,2500,4000].forEach(t=>setTimeout(go,t));setTimeout(()=>['touchstart','wheel','keydown'].forEach(ev=>removeEventListener(ev,st)),4100);};
 $('pasMonto').onchange=pasRender;$('pasCripto').onchange=pasRender;
 setInterval(()=>{if(document.body.dataset.v==='cic'||innerWidth>800)pasLoad();},6e4);setTimeout(()=>{if(document.body.dataset.v==='cic'||innerWidth>800)pasLoad();},5000);
+
+/* ---------- 💵 DÓLAR HOY Y USDT EN PESOS (diciembre 2026) ----------
+   Cotizaciones del dólar de DolarApi (dolarapi.com) y precio del USDT en pesos en cada exchange y P2P de CriptoYa (criptoya.com),
+   con comisiones incluidas (totalBid / totalAsk) para la cantidad elegida. Las dos se leen desde el navegador (permiten CORS).
+   Se descartan precios que se alejan más de 4 % de la mediana (avisos viejos o sin volumen). */
+var USD={t:0,q:0,busy:false,dol:null,ex:null,err:null};
+const USD_N={binancep2p:'Binance P2P',bybitp2p:'Bybit P2P',okexp2p:'OKX P2P',bitgetp2p:'Bitget P2P',kucoinp2p:'KuCoin P2P',huobip2p:'HTX P2P',lemoncash:'Lemon',belo:'Belo',ripio:'Ripio',ripioexchange:'Ripio Trade',satoshitango:'SatoshiTango',letsbit:'Let\'sBit',fiwind:'Fiwind',buenbit:'Buenbit',decrypto:'Decrypto',universalcoins:'Universal Coins',vitawallet:'Vita Wallet',tiendacrypto:'TiendaCrypto',saldo:'Saldo',astropay:'AstroPay',cocoscrypto:'Cocos Crypto',bitsoalpha:'Bitso',eluter:'Eluter',pluscrypto:'Plus Crypto',paydecep2p:'Paydece P2P',wallbit:'Wallbit',trubit:'Trubit',lnp2pbot:'lnp2pbot',bitso:'Bitso',cryptomkt:'CryptoMKT',binance:'Binance'};
+const usdCant=()=>{const v=parseFloat(String($('usdCant').value||'').replace(/\./g,'').replace(',','.'));return v>0&&v<1e7?v:100;};
+async function usdLoad(force){const q=usdCant();if(USD.busy||(!force&&USD.ex&&USD.q===q&&Date.now()-USD.t<5*6e4))return;USD.busy=true;
+  const [d,x]=await Promise.all([getJ('https://dolarapi.com/v1/dolares',12000).catch(()=>null),getJ('https://criptoya.com/api/usdt/ars/'+encodeURIComponent(q),12000).catch(()=>null)]);
+  if(Array.isArray(d)&&d.length)USD.dol=d;if(x&&typeof x==='object'&&Object.keys(x).length){USD.ex=x;USD.q=q;USD.t=Date.now();USD.err=null;}else USD.err='sin respuesta de CriptoYa';
+  USD.busy=false;usdRender();}
+function usdRender(){const el=$('usdBody');if(!el)return;const f0=v=>'$'+Math.round(v).toLocaleString('es-AR'),f2=v=>'$'+v.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  let h='';const D=USD.dol;
+  if(D){const g=c=>D.find(x=>x.casa===c),O=[['oficial','Oficial'],['blue','Blue'],['bolsa','MEP'],['contadoconliqui','CCL'],['cripto','Cripto'],['tarjeta','Tarjeta']];
+    h+='<table><tr><th style="text-align:left">Dólar</th><th>Compra</th><th>Venta</th></tr>'+O.map(([c,n])=>{const x=g(c);return x?`<tr><td style="text-align:left">${n}</td><td>${x.compra?f2(x.compra):'—'}</td><td><b>${f2(x.venta)}</b></td></tr>`:'';}).join('')+'</table>';
+    const mep=g('bolsa'),cr=g('cripto');if(mep&&cr&&mep.venta>0)h+=`<div class="mut" style="margin:6px 0 10px;font-size:12px">Brecha cripto vs MEP: <b>${((cr.compra/mep.venta-1)*100).toFixed(1).replace('.',',')} %</b> (cuánto más pagan por tu USDT que lo que cuesta el dólar MEP). Es una referencia, no incluye comisiones ni los tiempos de cada paso.</div>`;}
+  const X=USD.ex,ven=$('usdLado').value!=='c';
+  if(X){let L=Object.entries(X).map(([k,v])=>({k,n:USD_N[k]||k,p:ven?+v.totalBid:+v.totalAsk,cruz:+v.totalAsk>0&&+v.totalBid>+v.totalAsk,t:+v.time})).filter(o=>o.p>0);const cruz=L.filter(o=>o.cruz).length;L=L.filter(o=>!o.cruz); /* compra más alta que la venta: aviso viejo o raro */
+    const S=L.map(o=>o.p).sort((a,b)=>a-b),med=S.length?S[S.length>>1]:0;const fuera=L.filter(o=>Math.abs(o.p/med-1)>.04).length;L=L.filter(o=>Math.abs(o.p/med-1)<=.04);
+    L.sort((a,b)=>ven?b.p-a.p:a.p-b.p);const q=USD.q,best=L[0];
+    h+=`<div class="mut" style="font-size:12px;margin-bottom:4px">${ven?'Lo que recibís por':'Lo que pagás por'} ${q.toLocaleString('es-AR')} USDT, con comisiones incluidas. Ordenado de ${ven?'más a menos pesos':'más barato a más caro'}.</div>`;
+    h+='<table><tr><th style="text-align:left">Dónde</th><th>Por USDT</th><th>Total</th><th>Dif.</th></tr>'+L.slice(0,12).map((o,i)=>`<tr><td style="text-align:left">${i===0?'🥇 ':''}${esc(o.n)}</td><td>${f2(o.p)}</td><td><b${i===0?' class="g"':''}>${f0(o.p*q)}</b></td><td>${i?(ven?'−':'+')+f0(Math.abs(o.p-best.p)*q):'—'}</td></tr>`).join('')+'</table>';
+    h+=`<div class="mut" style="font-size:11px;margin-top:6px">${fuera+cruz?'Ocultos por precio fuera de lugar: '+(fuera+cruz)+'. ':''}En los P2P el precio es el del mejor aviso y puede pedir un mínimo o un medio de pago puntual: confirmá antes de mandar. Fuente: CriptoYa y DolarApi.</div>`;}
+  else if(!D)h='<div class="mut">'+(USD.err?'No se pudieron leer las cotizaciones ('+esc(USD.err)+'). Reintenta solo en 1 minuto.':'Cargando cotizaciones…')+'</div>';
+  el.innerHTML=h;const s=$('usdSub');if(s)s.textContent=USD.t?'actualizado '+new Date(USD.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}):'';}
+{let tm=null;$('usdCant').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>usdLoad(true),700);});$('usdLado').addEventListener('change',usdRender);}
+setInterval(()=>{if(document.body.dataset.v==='cic'||innerWidth>800)usdLoad();},6e4);setTimeout(()=>{if(document.body.dataset.v==='cic'||innerWidth>800)usdLoad();},5500);
 /* lo que puso el usuario en cada opción: cuánto le tendría que rendir por mes (con topes y tramos) */
 var PASMIO=[];try{PASMIO=JSON.parse(localStorage.getItem('cv_pasmio')||'[]')||[];}catch(e){}
 function pasMioSave(){try{localStorage.setItem('cv_pasmio',JSON.stringify(PASMIO));}catch(e){}try{cloudSave();}catch(e){}}
@@ -6430,7 +6462,7 @@ $('sigBell').onclick=()=>{drawer(true);setTimeout(()=>{const n=$('drwNtf');if(n)
   row.innerHTML='<span>Zonas de liquidación:</span>';row.appendChild(lo);$('inds').after(row);row.hidden=!active.has('liq')||!MODES[mode].inds.length;})();
 /* ---------- celular: Señales y Pilotear se abren como pantallas desde el menú inferior ---------- */
 const isMob=()=>matchMedia('(max-width:800px)').matches;
-function setView(v){document.body.dataset.v=v;if(v==='cic')try{pasLoad();}catch(e){}if(v!=='main')window.scrollTo(0,0);document.querySelectorAll('#mnav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));}
+function setView(v){document.body.dataset.v=v;if(v==='cic'){try{pasLoad();}catch(e){}try{usdLoad();}catch(e){}}if(v!=='main')window.scrollTo(0,0);document.querySelectorAll('#mnav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));}
 document.body.dataset.v='main';
 (function(){const hook=(id,v)=>{const el=$(id);if(!el)return;const orig=el.scrollIntoView.bind(el);
     el.scrollIntoView=o=>{if(!isMob()){orig(o);return;}if(v==='main'){if(document.body.dataset.v!=='main'){setView('main');setTimeout(()=>orig(o),40);}else orig(o);}else setView(v);};};
