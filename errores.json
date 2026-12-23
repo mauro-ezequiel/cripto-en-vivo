@@ -1,0 +1,3023 @@
+{
+ "info": [
+  {
+   "rapidez": {
+    "primera": {
+     "grafico": 1294,
+     "lista": 1418,
+     "dom": 548
+    },
+    "segunda": {
+     "lista": 228,
+     "grafico": 228,
+     "dom": 176
+    },
+    "firebase_cargado": true
+   }
+  },
+  {
+   "rendimiento": {
+    "heap_mb": 33.3,
+    "js_s_por_min": 7.24,
+    "tareas_s_por_min": 38.98,
+    "layouts": 58,
+    "pedidos_por_min": 73,
+    "top": [
+     [
+      "https://fapi.binance.com/fapi/v1/premiumIndex *  ",
+      5
+     ],
+     [
+      "https://fapi.binance.com/fapi/v1/ticker/24hr",
+      4
+     ],
+     [
+      "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel",
+      3
+     ],
+     [
+      "https://fapi.binance.com/fapi/v1/premiumIndex BTCUSDT  ",
+      2
+     ],
+     [
+      "https://api.binance.com/api/v3/klines BTCUSDT 4h 1000",
+      2
+     ],
+     [
+      "https://fapi.binance.com/fapi/v1/premiumIndex 1000BTCUSDT  ",
+      2
+     ],
+     [
+      "https://fapi.binance.com/fapi/v1/premiumIndex 1000000BTCUSDT  ",
+      2
+     ],
+     [
+      "https://api.binance.com/api/v3/depth BTCUSDT  1000",
+      2
+     ],
+     [
+      "https://api.github.com/repos/mauro-ezequiel/cripto-en-vivo/contents/senales.json",
+      2
+     ],
+     [
+      "https://api.binance.com/api/v3/klines STRKUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines NVDABUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines HYPEUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines ENAUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines PEPEUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines HOMEUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines TRXUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines ADAUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines SUIUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines ANTBUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines UNIUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines WLDUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines TAOUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines SNDKBUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines LTCUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines PUMPUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines MSTRBUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines LINKUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines ONDOUSDT 15m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines BTCUSDT 30m 80",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines BTCUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines ETHUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines ZECUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines SOLUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines UUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines XRPUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines BNBUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines NEARUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines SOXLBUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines DOGEUSDT 30m 300",
+      1
+     ],
+     [
+      "https://api.binance.com/api/v3/klines STRKUSDT 30m 300",
+      1
+     ]
+    ],
+    "nodos": 4236,
+    "html_kb": 1272,
+    "ls_kb": 287,
+    "carga_ms": 176
+   }
+  },
+  {
+   "m": "medio",
+   "t": "4h",
+   "sym": "BTCUSDT",
+   "velas": 1000,
+   "rango": [
+    800,
+    1016
+   ],
+   "chartH": 1063,
+   "chartW": 412,
+   "overlayH": 2126,
+   "overlayCssH": 1063,
+   "ind": [
+    "iav",
+    "liq",
+    "sop",
+    "esc",
+    "cap",
+    "trend",
+    "canal",
+    "supertrend",
+    "ema",
+    "vprofile",
+    "fib",
+    "smc",
+    "div",
+    "rsi",
+    "adx",
+    "cvd",
+    "kon",
+    "fig"
+   ]
+  },
+  {
+   "m": "medio",
+   "t": "1h",
+   "sym": "ETHUSDT",
+   "velas": 1000,
+   "rango": [
+    800,
+    1016
+   ],
+   "chartH": 1063,
+   "chartW": 412,
+   "overlayH": 2126,
+   "overlayCssH": 1063,
+   "ind": [
+    "iav",
+    "liq",
+    "sop",
+    "esc",
+    "cap",
+    "trend",
+    "canal",
+    "supertrend",
+    "ema",
+    "vprofile",
+    "fib",
+    "smc",
+    "div",
+    "rsi",
+    "adx",
+    "cvd",
+    "kon",
+    "fig"
+   ]
+  },
+  {
+   "m": "medio",
+   "t": "1d",
+   "sym": "SOLUSDT",
+   "velas": 2326,
+   "rango": [
+    2126,
+    2342
+   ],
+   "chartH": 1063,
+   "chartW": 412,
+   "overlayH": 2126,
+   "overlayCssH": 1063,
+   "ind": [
+    "iav",
+    "liq",
+    "sop",
+    "esc",
+    "cap",
+    "trend",
+    "canal",
+    "supertrend",
+    "ema",
+    "vprofile",
+    "fib",
+    "smc",
+    "div",
+    "rsi",
+    "adx",
+    "cvd",
+    "kon",
+    "fig"
+   ]
+  },
+  {
+   "m": "tx",
+   "t": "4h",
+   "sym": "XRPUSDT",
+   "velas": 1000,
+   "rango": [
+    800,
+    1016
+   ],
+   "chartH": 1063,
+   "chartW": 412,
+   "overlayH": 2126,
+   "overlayCssH": 1063,
+   "ind": [
+    "iav",
+    "liq",
+    "sop",
+    "esc",
+    "cap",
+    "trend",
+    "canal",
+    "supertrend",
+    "ema",
+    "vprofile",
+    "fib",
+    "smc",
+    "div",
+    "rsi",
+    "adx",
+    "cvd",
+    "kon",
+    "fig"
+   ]
+  },
+  {
+   "m": "x",
+   "t": "15m",
+   "sym": "BTCUSDT",
+   "velas": 1000,
+   "rango": [
+    820,
+    1016
+   ],
+   "chartH": 1063,
+   "chartW": 412,
+   "overlayH": 2126,
+   "overlayCssH": 1063,
+   "ind": [
+    "iav",
+    "liq",
+    "sop",
+    "esc",
+    "cap",
+    "trend",
+    "canal",
+    "bollinger",
+    "vwap",
+    "smc",
+    "div",
+    "rsi",
+    "adx",
+    "cvd",
+    "kon",
+    "fig"
+   ]
+  },
+  {
+   "m": "x",
+   "t": "5m",
+   "sym": "SOLUSDT",
+   "velas": 1000,
+   "rango": [
+    820,
+    1016
+   ],
+   "chartH": 1063,
+   "chartW": 412,
+   "overlayH": 2126,
+   "overlayCssH": 1063,
+   "ind": [
+    "iav",
+    "liq",
+    "sop",
+    "esc",
+    "cap",
+    "trend",
+    "canal",
+    "bollinger",
+    "vwap",
+    "smc",
+    "div",
+    "rsi",
+    "adx",
+    "cvd",
+    "kon",
+    "fig"
+   ]
+  },
+  {
+   "m": "a",
+   "t": "1d",
+   "sym": "JPM",
+   "velas": 501,
+   "rango": [
+    341,
+    517
+   ],
+   "chartH": 1066,
+   "chartW": 412,
+   "overlayH": 2132,
+   "overlayCssH": 1066,
+   "ind": [
+    "liq",
+    "trend",
+    "canal",
+    "supertrend",
+    "ema",
+    "vprofile",
+    "rsi",
+    "adx",
+    "cvd",
+    "kon",
+    "sop",
+    "bollinger",
+    "fib",
+    "smc",
+    "div",
+    "fig"
+   ]
+  },
+  {
+   "paneles": {
+    "antes": {
+     "x": 137.33333333333334,
+     "ys": [
+      940.221875,
+      1074.771875,
+      1209.321875,
+      1343.871875
+     ],
+     "os": [
+      "rsi",
+      "kon",
+      "adx",
+      "cvd"
+     ],
+     "h": [
+      0.13,
+      0.13,
+      0.13,
+      0.13
+     ],
+     "ph": 1035
+    },
+    "tras_main": {
+     "os": [
+      "rsi",
+      "kon",
+      "adx",
+      "cvd"
+     ],
+     "h": [
+      0.2462,
+      0.13,
+      0.13,
+      0.13
+     ],
+     "top": [
+      0.3638,
+      0.61,
+      0.74,
+      0.87
+     ],
+     "block": 0.6362
+    },
+    "final": {
+     "G": {
+      "os": [
+       "rsi",
+       "kon",
+       "adx",
+       "cvd"
+      ],
+      "h": [
+       0.3227,
+       0.0535,
+       0.13,
+       0.13
+      ],
+      "top": [
+       0.3638,
+       0.6865,
+       0.74,
+       0.87
+      ],
+      "block": 0.6362
+     },
+     "psz": {
+      "rsi": 0.3227,
+      "kon": 0.0535,
+      "adx": 0.13,
+      "cvd": 0.13
+     },
+     "rango": {
+      "from": 800,
+      "to": 1016
+     }
+    }
+   }
+  },
+  {
+   "sri": {
+    "https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js": "sha384-OK7vELvjHdhUFi31JYioPIcRHTROLdcDa6ZsNWgvgLaKj+9JqhU0Ad8g4wz3CXjA",
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js": "sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9",
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js": "sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1",
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js": "sha384-qn4Jh88HhJA8dplNQyGjOh9OGI4izVhrfj/qIFgaKcdgOE06pXqIKGlsCILZcLAC"
+   }
+  },
+  {
+   "historia": {
+    "velas": 3416,
+    "desde": "2017-08-17",
+    "noMore": true
+   }
+  },
+  {
+   "sigrsi": {
+    "eth": " 15m 52 1h 50 4h 51 1d 47 1s 33 ",
+    "tarjetas": 1,
+    "con_rsi": 5
+   }
+  },
+  {
+   "hxrsi": " 15m 54 1h 48 4h 58 1d 50 1s 31 "
+  },
+  {
+   "rowrsi": {
+    "filas": 0,
+    "ej": [],
+    "con_final": [],
+    "final_pend": 0,
+    "ini_pend": 0
+   }
+  },
+  {
+   "rsicx": {
+    "ms": 1088,
+    "n": 52,
+    "tf": "4h",
+    "busy": false,
+    "tick": 723,
+    "aviso": "🔕 Avisarme con RSI ≤ 25",
+    "visible": true,
+    "celdas": 52,
+    "fng": "😱 Miedo y codicia 10 · miedo extremo (hace 7 días 6)"
+   }
+  },
+  {
+   "acciones_v7": {
+    "c-rsi": {
+     "n": 124,
+     "g": 68,
+     "pnl": 2701,
+     "gana": 55
+    },
+    "c-reb": {
+     "n": 196,
+     "g": 81,
+     "pnl": 7182,
+     "gana": 41
+    },
+    "c-rup": {
+     "n": 204,
+     "g": 88,
+     "pnl": 9166,
+     "gana": 43
+    }
+   }
+  },
+  {
+   "rsicx_tf": {
+    "tf": "1h",
+    "celdas": 0,
+    "vacias": 0,
+    "ej": [],
+    "botones": "1 h|4 h|8 h|12 h|1 día|1 semana|1 mes"
+   }
+  },
+  {
+   "rsicx_tf": {
+    "tf": "8h",
+    "celdas": 52,
+    "vacias": 0,
+    "ej": [
+     "53,4",
+     "52,4",
+     "52,5",
+     "52,2",
+     "48,5"
+    ],
+    "botones": "1 h|4 h|8 h|12 h|1 día|1 semana|1 mes"
+   }
+  },
+  {
+   "rsicx_tf": {
+    "tf": "1M",
+    "celdas": 52,
+    "vacias": 0,
+    "ej": [
+     "38,3",
+     "41,2",
+     "40,8",
+     "39,8",
+     "38,3"
+    ],
+    "botones": "1 h|4 h|8 h|12 h|1 día|1 semana|1 mes"
+   }
+  },
+  {
+   "rsi": {
+    "tf": "h",
+    "celdas": 96,
+    "vacias": 0,
+    "ej": [
+     "65,3",
+     "59,1",
+     "64,9",
+     "48,1",
+     "43,8"
+    ]
+   }
+  },
+  {
+   "rsi": {
+    "tf": "4h",
+    "celdas": 96,
+    "vacias": 0,
+    "ej": [
+     "59,1",
+     "59,1",
+     "54,2",
+     "47,0",
+     "43,9"
+    ]
+   }
+  },
+  {
+   "rsi": {
+    "tf": "d",
+    "celdas": 96,
+    "vacias": 0,
+    "ej": [
+     "52,5",
+     "54,0",
+     "48,1",
+     "45,3",
+     "43,6"
+    ]
+   }
+  },
+  {
+   "rsi": {
+    "tf": "w",
+    "celdas": 96,
+    "vacias": 0,
+    "ej": [
+     "48,0",
+     "48,2",
+     "45,3",
+     "43,0",
+     "38,9"
+    ]
+   }
+  },
+  {
+   "rsi": {
+    "tf": "m",
+    "celdas": 96,
+    "vacias": 0,
+    "ej": [
+     "63,9",
+     "59,0",
+     "58,2",
+     "55,0",
+     "50,6"
+    ]
+   }
+  },
+  {
+   "pilotear": {
+    "min0": 2,
+    "barTxt": [
+     "▸▲AAPL× 1+1,0 %+10 USD✅ DEJÁ CORRER📈",
+     "▸▼BTC× 10+9,9 %+9,9 USD✅ DEJÁ CORRER📈"
+    ],
+    "abiertas": 1,
+    "antes": [
+     {
+      "sym": "AAPL",
+      "tf": "1h",
+      "ok": true,
+      "title": "✅ DEJÁ CORRER",
+      "why": [
+       "Semáforo de entrada 0/5 · 🔴 entrada floja: en la prueba llegó al objetivo el 64–67 % · ✗ el S&P 500 a favor · ✗ tendencia alineada · ✗ lejos de la EMA 50 · ✗ flujo (CVD) a favor · ✗ 24 h a favor",
+       "tendencia 15 min a favor · 1 h a favor · 4 h neutral",
+       "RSI 1 h 60 · ADX 1 h 33 empujando a favor"
+      ]
+     },
+     {
+      "sym": "BTCUSDT",
+      "tf": "15m",
+      "ok": true,
+      "title": "✅ DEJÁ CORRER",
+      "why": [
+       "Semáforo de entrada 2/5 · 🔴 entrada floja: en la prueba llegó al objetivo el 64–67 % · ✗ BTC a favor · ✗ tendencia alineada · ✗ lejos de la EMA 50 · ✓ flujo (CVD) a favor · ✓ últimas 6 velas de 1 h a favor",
+       "tendencia 5 min a favor · 15 min a favor · 1 h en contra",
+       "RSI 15 min 48 · ADX 15 min 20"
+      ]
+     }
+    ],
+    "despues": [
+     {
+      "sym": "AAPL",
+      "tf": "1d",
+      "ok": true,
+      "title": "👍 MANTENER",
+      "why": [
+       "Semáforo de entrada 2/5 · 🔴 entrada floja: en la prueba llegó al objetivo el 64–67 % · ✗ el S&P 500 a favor · ✗ tendencia alineada · ✓ lejos de la EMA 50 · ✓ flujo (CVD) a favor · ✗ últimas 6 velas de 1 semana a favor",
+       "tendencia 4 h neutral · 1 día en contra · 1 semana neutral",
+       "RSI 1 día 49 · ADX 1 día 19"
+      ]
+     },
+     {
+      "sym": "BTCUSDT",
+      "tf": "15m",
+      "ok": true,
+      "title": "✅ DEJÁ CORRER",
+      "why": [
+       "Semáforo de entrada 2/5 · 🔴 entrada floja: en la prueba llegó al objetivo el 64–67 % · ✗ BTC a favor · ✗ tendencia alineada · ✗ lejos de la EMA 50 · ✓ flujo (CVD) a favor · ✓ últimas 6 velas de 1 h a favor",
+       "tendencia 5 min a favor · 15 min a favor · 1 h en contra",
+       "RSI 15 min 48 · ADX 15 min 20"
+      ]
+     }
+    ],
+    "lista_acciones": [
+     "NVDA",
+     "NVO",
+     "NVS"
+    ],
+    "liq": {
+     "aislado": 51880.269333,
+     "aislado_mas100": 56618.193473,
+     "cruzado_sin_saldo": "Infinity",
+     "cruzado_500": 75569.890033
+    }
+   }
+  },
+  {
+   "pilrsi": [
+    "RSI:ini 49ahora 49",
+    "RSI:ini 42ahora 48"
+   ]
+  },
+  {
+   "versiones": {
+    "versiones": true,
+    "trd": 5,
+    "cards": 13,
+    "bt": true
+   }
+  },
+  {
+   "listas": {
+    "favHead": "ParPrecio24hRSI 1d",
+    "favRows": [
+     "★BTCBitcoin/USDT 46,910.14+3.99%41"
+    ],
+    "F": [
+     {
+      "f": "★ Favoritos",
+      "filas": [
+       "BTCcripto46,910.14▲ 3.99 %RSI 41✕",
+       "AAPLacción341.68▲ 0.04 %RSI 49✕"
+      ]
+     },
+     {
+      "f": "Prueba",
+      "filas": [
+       "SOLcripto58.78▲ 2.89 %RSI 53✕",
+       "ETHcripto1,507.21▲ 2.96 %RSI 51✕",
+       "KOacción93.77▲ 0.53 %RSI 47✕"
+      ]
+     }
+    ],
+    "msg": "No encontré \"NOEXISTE\". Escribí el código, por ejemplo BTC o AAPL.",
+    "sug": [
+     "GOOG acción · NASDAQ284,13-0.66%",
+     "GOOGL acción · NASDAQ288,10-0.63%",
+     "GOOGLB cripto288.30+0.32%"
+    ],
+    "modos": [
+     "💸 Rendimientos pasivos"
+    ]
+   }
+  },
+  {
+   "rsiorden": {
+    "lab1": "Mejores · 1 de 9",
+    "labL": "Neutrales · 9 de 9",
+    "p1_primeros": [
+     52.5,
+     54,
+     48.1,
+     45.3,
+     43.6,
+     44.4,
+     51.3,
+     49.4,
+     59.3,
+     65.2,
+     64.7,
+     69.5,
+     46,
+     70.2,
+     71.3,
+     61.8
+    ],
+    "distancia_media_a_50": {
+     "pagina1": 7.1,
+     "ultima": 5.9
+    },
+    "ultima_primeros": [
+     46.4,
+     45.8,
+     41.7,
+     41.6,
+     54.8
+    ],
+    "cripto": [
+     "38,3 41,2 40,8 39,8 38,3 37,2 52,1 36,0",
+     "39,7 35,7 47,2 35,4 39,3 37,1 36,7 33,7 42,8 42,0 44,6 39,6",
+     "42,5 45,6 43,0 39,0 39,2 41,8 40,1 27,8 51,7"
+    ]
+   }
+  },
+  {
+   "datos_shot": "locator.screenshot: Timeout 14994.298999999999ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n "
+  },
+  {
+   "datos_shot": "locator.screenshot: Timeout 14994.618000000017ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n "
+  },
+  {
+   "datos_shot": "locator.screenshot: Timeout 14994.731000000029ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n "
+  },
+  {
+   "datos": {
+    "SOLUSDT": {
+     "titulo": "📋 Datos del activo · SOL",
+     "chips": [
+      "🪙 Criptomoneda",
+      "Plataforma de contratos inteligentes · Capa 1 (L1)",
+      "Puesto #7 por tamaño",
+      "Vale 35.0 mil millones USD",
+      "1 mes -21 %",
+      "1 año -53 %",
+      "-80 % desde su máximo histórico",
+      "RSI diario 43"
+     ],
+     "resumen": "Solana es una criptomoneda (Plataforma de contratos inteligentes). En el último año bajó 53 %, en el último mes bajó 21 %, está 80 % debajo de su máximo histórico.",
+     "desc": "¿Qué es Solana (SOL)? La criptomoneda Solana es un blockchain de alto rendimiento basado en el consenso prueba de historial (PoH) y prueba de participación (PoS).",
+     "ultimo": "📰 Lo último: Cuánto vale Solana hoy, 22 de diciembre de 2026 · iProUP · hace 1 días",
+     "ficha": "Nombre | Solana | Rubro | Plataforma de contratos inteligentes, Capa 1 (L1), Prueba de participación (PoS) | En circulación | 596 millones | Máximo histórico | 293.31 USD (ene 2025) | Web | solana.com",
+     "noticias": 8,
+     "icoHead": "https://coin-images.coingecko.com/coins/images/4128/small/solana.png?1718769756",
+     "icoLista": 1,
+     "nerr": ""
+    },
+    "NVDA": {
+     "titulo": "📋 Datos de la empresa · NVDA",
+     "chips": [
+      "🏢 Empresa",
+      "Tecnología",
+      "📍 Estados Unidos",
+      "1 mes -6.9 %",
+      "1 año -26 %",
+      "-43 % desde su máximo de 52 semanas",
+      "RSI diario 43"
+     ],
+     "resumen": "Nvidia es una empresa del sector Tecnología de Estados Unidos. En el último año bajó 26 %, en el último mes bajó 7 %, está 43 % debajo de su máximo de 52 semanas.",
+     "desc": "NVIDIA Corporation es una empresa tecnológica de software y fabless que desarrolla unidades de procesamientos gráficos (GPU), interfaz de programación de aplicaciones (API) para ciencia de datos y computación de alto ren",
+     "ultimo": "📰 Lo último: Jensen Huang, CEO de Nvidia: “Vamos a construir una de las mayores empresas del mundo por ingresos” · EL PAÍS · hace 9 h",
+     "ficha": "Nombre | Nvidia | Fundada | 1993 | Empleados | 42.000 | Sede | Santa Clara | Rubro | Semiconductores | Web | nvidia.com",
+     "noticias": 8,
+     "icoHead": "https://financialmodelingprep.com/image-stock/NVDA.png",
+     "icoLista": 1,
+     "nerr": ""
+    },
+    "YPF": {
+     "titulo": "📋 Datos de la empresa · YPF",
+     "chips": [
+      "🏢 Empresa",
+      "Argentina 🇦🇷",
+      "📍 Argentina",
+      "1 mes +14 %",
+      "1 año +6.7 %",
+      "-34 % desde su máximo de 52 semanas",
+      "RSI diario 59"
+     ],
+     "resumen": "Yacimientos Petrolíferos Fiscales es una empresa argentina que cotiza en EE. UU. En el último año subió 7 %, en el último mes subió 14 %, está 34 % debajo de su máximo de 52 semanas.",
+     "desc": "YPF, siglas de Yacimientos Petrolíferos Fiscales, S. A., es la empresa argentina de energía dedicada a la exploración, explotación, destilación, distribución y producción de gas, petróleo, energía eléctrica y derivados d",
+     "ultimo": "📰 Lo último: Intento de atentado en YPF: allanan en Avellaneda la casa de un sospechoso de haber plantado el paquete bomba · Clarin.com · hace 16 h",
+     "ficha": "Nombre | Yacimientos Petrolíferos Fiscales | Fundada | 1922 | Sede | Buenos Aires | Rubro | industria petrolera | Web | ypf.com/english/Paginas/Home.aspx",
+     "noticias": 8,
+     "icoHead": "https://financialmodelingprep.com/image-stock/YPF.png",
+     "icoLista": 1,
+     "nerr": ""
+    }
+   }
+  },
+  {
+   "bordes": [
+    {
+     "el": ".brand @main",
+     "x": 0,
+     "r": 0,
+     "t": "☰CRIPTO-LIVE⬇ Instalar app🔄 ActualizarEntrar"
+    },
+    {
+     "el": "B @main",
+     "x": 401,
+     "r": -60,
+     "t": "BNB +2.16%"
+    },
+    {
+     "el": ".up @main",
+     "x": 430,
+     "r": -60,
+     "t": "+2.16%"
+    },
+    {
+     "el": "SMALL @main",
+     "x": 401,
+     "r": -14,
+     "t": "450.0"
+    },
+    {
+     "el": ".hk @sig",
+     "x": 394,
+     "r": 0,
+     "t": "0/3"
+    }
+   ]
+  },
+  {
+   "pilcaptura": {
+    "pre": {
+     "texto": "📷 Lo que leí en la captura🆕 BTC nueva: se agrega a Pilotear.LONG 10x aislado · entrada 100,000.00 · margen 80 USD · liquidación 90,500.00 · incluye 30 USD que sumaste🆕 XRP nueva: se agrega a Pilotear.LONG 5x aislado · entrada 2.000 · margen 50 USD · liquidación 1.620Aplicar (2)Cancelar Revisá antes de aplicar: la lectura de la imagen puede equivocarse en algún número.",
+     "items": [
+      {
+       "k": "new",
+       "sym": "BTCUSDT",
+       "c": {
+        "dir": 1,
+        "lev": 10,
+        "entry": 100000,
+        "base": 50,
+        "extra": 30
+       }
+      },
+      {
+       "k": "new",
+       "sym": "XRPUSDT",
+       "c": {
+        "dir": 1,
+        "lev": 5,
+        "entry": 2,
+        "base": 50,
+        "extra": 0
+       }
+      }
+     ]
+    },
+    "post": [
+     {
+      "sym": "BTCUSDT",
+      "entry": 47379.2414,
+      "lev": 10,
+      "margin": 100,
+      "extra": 0,
+      "liq": 51880.269333,
+      "prom": 47379.2414,
+      "pnl_a_97500": -1057.86
+     },
+     {
+      "sym": "BTCUSDT",
+      "entry": 100000,
+      "lev": 10,
+      "margin": 50,
+      "extra": 30,
+      "qty": 0.005,
+      "liq": 90500,
+      "prom": 100000,
+      "pnl_a_97500": -12.5
+     },
+     {
+      "sym": "XRPUSDT",
+      "entry": 2,
+      "lev": 5,
+      "margin": 50,
+      "extra": 0,
+      "qty": 125,
+      "liq": 1.62,
+      "prom": 2,
+      "pnl_a_97500": 12187250
+     }
+    ],
+    "tfix": {
+     "form_tf": false,
+     "def_tf": "4h",
+     "estimado": "2026-12-22T22:30:00.000Z",
+     "horas_atras": 19
+    }
+   }
+  },
+  {
+   "capitulacion": {
+    "BTCUSDT": {
+     "velas": 2000,
+     "off": false,
+     "senales": [
+      "2022-01-24",
+      "2022-05-12",
+      "2022-06-15",
+      "2023-03-10",
+      "2023-08-21",
+      "2024-07-05",
+      "2025-02-28",
+      "2025-11-19",
+      "2026-06-04",
+      "2026-11-17",
+      "2026-11-21"
+     ]
+    },
+    "ETHUSDT": {
+     "velas": 2000,
+     "off": false,
+     "senales": [
+      "2022-01-10",
+      "2022-01-24",
+      "2022-06-14",
+      "2023-08-22",
+      "2025-02-28",
+      "2025-04-07",
+      "2025-11-22",
+      "2026-06-06",
+      "2026-11-17"
+     ]
+    },
+    "SOLUSDT": {
+     "velas": 1050,
+     "off": false,
+     "senales": [
+      "2025-02-25",
+      "2026-02-07",
+      "2026-12-05"
+     ]
+    },
+    "DOGEUSDT": {
+     "velas": 1050,
+     "off": false,
+     "senales": [
+      "2024-07-05",
+      "2025-02-25",
+      "2025-02-28",
+      "2026-06-06",
+      "2026-06-26",
+      "2026-06-30"
+     ]
+    },
+    "AVAXUSDT": {
+     "velas": 2234,
+     "off": false,
+     "senales": [
+      "2022-05-12",
+      "2023-06-12",
+      "2023-06-15",
+      "2023-08-19",
+      "2023-08-22",
+      "2024-06-24",
+      "2025-02-08",
+      "2025-06-22",
+      "2025-10-10",
+      "2026-06-06",
+      "2026-11-21",
+      "2026-12-05"
+     ]
+    },
+    "en4h": {
+     "off": 1
+    },
+    "planilla": {
+     "monedas": 52,
+     "caps": [
+      "ONDOUSDT:1"
+     ],
+     "aviso": "🟩 Capitulación (73 % en las pruebas, sin comisiones y quizás inflado · en vivo: se mide desde el 17/11/2026): ONDO (formándose)"
+    }
+   }
+  },
+  {
+   "acciones24": {
+    "bolsaAbierta": true,
+    "formato": [
+     "59,024.46",
+     "0.9068",
+     "157.63"
+    ],
+    "bingx": {
+     "NVDA": 136.55,
+     "TSLA": 392.28,
+     "YPF": 37.32,
+     "F": null,
+     "A": null,
+     "BIO": null,
+     "nombres": {
+      "JPM": "NCSKJPM2USD-USDT",
+      "NVDA": "NCSKNVDA2USD-USDT",
+      "YPF": "NCSKYPF2USD-USDT",
+      "TSLA": "NCSKTSLA2USD-USDT"
+     }
+    },
+    "bolsaF": 12.61,
+    "precioF": 12.61,
+    "bolsaTSLA": 391.23,
+    "preciosTSLA": 392.28,
+    "binanceNVDA": null,
+    "bolsa": 135.92,
+    "precio": 136.55,
+    "fuente": "BingX",
+    "cambio": 1.1968915538552505,
+    "etiqueta": "● BingX",
+    "cambiadas": 4
+   }
+  },
+  {
+   "byma": {
+    "GGAL.BA": {
+     "s": "GGAL.BA",
+     "hist": {
+      "n": 1500,
+      "primera": "2020-10-26",
+      "ultima": "2026-12-22",
+      "cierre": 5685
+     },
+     "ultC": 136.55,
+     "cnt": {
+      "US": 474,
+      "AR": 75,
+      "BONO": 160,
+      "LETRA": 20,
+      "ON": 252
+     },
+     "mep": 1662.9594721960416,
+     "titulo": "GGAL · BYMA · ARS",
+     "precio": 5680,
+     "velas": 501,
+     "ultima": "2026-12-23",
+     "lista": [
+      "Toca la ★ de una moneda para agregarla a tus favoritas."
+     ]
+    },
+    "YPFD.BA": {
+     "s": "YPFD.BA",
+     "hist": {
+      "n": 1500,
+      "primera": "2020-10-23",
+      "ultima": "2026-12-22",
+      "cierre": 6795
+     },
+     "ultC": 5680,
+     "cnt": {
+      "US": 474,
+      "AR": 75,
+      "BONO": 160,
+      "LETRA": 20,
+      "ON": 252
+     },
+     "mep": 1662.9594721960416,
+     "titulo": "YPFD · BYMA · ARS",
+     "precio": 6675,
+     "velas": 1501,
+     "ultima": "2026-12-23",
+     "lista": [
+      "Toca la ★ de una moneda para agregarla a tus favoritas."
+     ]
+    },
+    "AL30.BA": {
+     "s": "AL30.BA",
+     "hist": {
+      "n": 1284,
+      "primera": "2021-09-16",
+      "ultima": "2026-12-22",
+      "cierre": 88370
+     },
+     "ultC": 88220,
+     "cnt": {
+      "US": 474,
+      "AR": 75,
+      "BONO": 160,
+      "LETRA": 20,
+      "ON": 252
+     },
+     "mep": 1662.9594721960416,
+     "titulo": "AL30 · BYMA · bono · ARS",
+     "precio": 88220,
+     "velas": 1285,
+     "ultima": "2026-12-23",
+     "lista": [
+      "Toca la ★ de una moneda para agregarla a tus favoritas."
+     ]
+    },
+    "S29E7.BA": {
+     "s": "S29E7.BA",
+     "hist": {
+      "n": 1,
+      "primera": "2026-12-23",
+      "ultima": "2026-12-23",
+      "cierre": 109.31
+     },
+     "ultC": 109.31,
+     "cnt": {
+      "US": 474,
+      "AR": 75,
+      "BONO": 160,
+      "LETRA": 20,
+      "ON": 252
+     },
+     "mep": 1662.9594721960416,
+     "titulo": "S29E7 · BYMA · letra · ARS",
+     "precio": 109.31,
+     "velas": 1,
+     "ultima": "2026-12-23",
+     "lista": [
+      "Toca la ★ de una moneda para agregarla a tus favoritas."
+     ]
+    },
+    "YMCJD.BA": {
+     "s": "YMCJD.BA",
+     "hist": {
+      "n": 1,
+      "primera": "2026-12-23",
+      "ultima": "2026-12-23",
+      "cierre": 101.8
+     },
+     "ultC": 101.8,
+     "cnt": {
+      "US": 474,
+      "AR": 75,
+      "BONO": 160,
+      "LETRA": 20,
+      "ON": 252
+     },
+     "mep": 1662.9594721960416,
+     "titulo": "YMCJD · BYMA · obligación negociable · USD",
+     "precio": 101.8,
+     "velas": 1,
+     "ultima": "2026-12-23",
+     "lista": [
+      "Toca la ★ de una moneda para agregarla a tus favoritas."
+     ]
+    }
+   }
+  },
+  {
+   "rsizonas": {
+    "BTCUSDT 4h": {
+     "z": {
+      "hi": 65,
+      "lo": 34,
+      "r": 67,
+      "rn": 18,
+      "g": 60,
+      "gn": 25
+     },
+     "esc": {
+      "precio": 46677.58,
+      "arriba": [
+       "80%:47,221.30",
+       "65%:47,687.07",
+       "50%:48,127.46",
+       "35%:48,707.10",
+       "20%:49,531.15"
+      ],
+      "abajo": [
+       "80%:45,986.88",
+       "65%:45,472.56",
+       "50%:44,950.61",
+       "35%:44,153.76",
+       "20%:43,302.42"
+      ]
+     }
+    },
+    "ETHUSDT 1h": {
+     "z": {
+      "hi": 65,
+      "lo": 32,
+      "r": 54,
+      "rn": 13,
+      "g": 42,
+      "gn": 19
+     },
+     "esc": {
+      "precio": 1502.69,
+      "arriba": [
+       "80%:1,509.41",
+       "65%:1,515.70",
+       "50%:1,523.67",
+       "35%:1,533.17",
+       "20%:1,547.98"
+      ],
+      "abajo": [
+       "80%:1,492.24",
+       "65%:1,482.69",
+       "50%:1,473.38",
+       "35%:1,464.73",
+       "20%:1,448.71"
+      ]
+     }
+    },
+    "SOLUSDT 1d": {
+     "z": {
+      "hi": 65,
+      "lo": 33,
+      "r": 56,
+      "rn": 25,
+      "g": 54,
+      "gn": 24
+     },
+     "esc": {
+      "precio": 60.41,
+      "arriba": [
+       "80%:62.26",
+       "65%:63.78",
+       "50%:65.59",
+       "35%:67.97",
+       "20%:71.61"
+      ],
+      "abajo": [
+       "80%:58.13",
+       "65%:56.46",
+       "50%:54.58",
+       "35%:52.08",
+       "20%:48.15"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "encabezado": {
+    "BTCUSDT": {
+     "sym": "BTC/USDT",
+     "nombre": "Bitcoin",
+     "precio": "46,910.14",
+     "cambio": "▲ 3.99%",
+     "lista": [
+      "★BTCBitcoin/USDT 46,910.14+3.99%41"
+     ]
+    },
+    "MELI": {
+     "sym": "MELI · NASDAQ · USD",
+     "nombre": "MercadoLibre",
+     "precio": "1,521.86",
+     "cambio": "▲ 0.86%",
+     "lista": [
+      "★AAPLApple NASDAQ 341.68+0.04%49"
+     ]
+    },
+    "GGAL.BA": {
+     "sym": "GGAL · BYMA · ARS",
+     "nombre": "Grupo Financiero Galicia",
+     "precio": "5,680.00",
+     "cambio": "▼ 0.26%",
+     "lista": [
+      "★AAPLApple NASDAQ 341.68+0.04%49"
+     ]
+    }
+   }
+  },
+  {
+   "unificado": {
+    "botones": [
+     "TRADING*",
+     "🧠 GRÁFICO IA",
+     "ACCIONES"
+    ],
+    "tfs": "1m 3m 5m 15m 30m 1h 2h 4h 8h 12h 1d 1w 1M",
+    "en5m": {
+     "mode": "x",
+     "tf": "5m",
+     "rsi": "RSI (7)",
+     "on": "TRADING",
+     "velas": 1000
+    },
+    "en4h": {
+     "mode": "medio",
+     "tf": "4h",
+     "rsi": "RSI (14)",
+     "velas": 2000
+    },
+    "ia4h": {
+     "mode": "ia",
+     "tf": "4h",
+     "activos": "iav,bollinger,ema,adx,cvd,vprofile,kon",
+     "pesos": "{\"bollinger\":50,\"ema\":38,\"adx\":6,\"cvd\":3,\"vprofile\":1,\"kon\":1}",
+     "rsi": "RSI (14)",
+     "on": "🧠 GRÁFICO IA",
+     "tfs": "1m:-sh -mal 3m:-sh -mal 5m:-sh -mal 15m:-sh -mal 30m:-sh -mal 1h:-tr -bien 2h:-tr -bien 4h:on  -tr -bien 8h:-tr -bien 12h:-tr -bien 1d:-tr -bien 1w:-tr -bien 1M:-tr -bien"
+    },
+    "ia15m": {
+     "mode": "ia",
+     "tf": "15m",
+     "activos": "iav,bollinger,ema,rsi,canal,vprofile,adx",
+     "pesos": "{\"bollinger\":71,\"ema\":15,\"rsi\":5,\"canal\":4,\"vprofile\":3,\"adx\":2}",
+     "rsi": "RSI (7)"
+    },
+    "iav": {
+     "f": "tr",
+     "mtf": "4h",
+     "d": 0,
+     "thr": 0.683
+    },
+    "iaOps": 119
+   }
+  },
+  {
+   "tormenta": {
+    "torm": {
+     "lv": 0,
+     "r24": 0.04076759042908473,
+     "r72": 0.003947042842966875,
+     "vol": 0.9345338519734951,
+     "barra": false
+    },
+    "riesgo": 53,
+    "riesgo_tormenta": 0,
+    "panel": 3865
+   }
+  },
+  {
+   "estrategia": {
+    "dias": 31,
+    "hoy": "Hoy miércoles: ⚠️ Volátil · Se mueve mucho para los dos lados: poca palanca y st",
+    "fondeo": true
+   }
+  },
+  {
+   "listas": [
+    "BTCcripto46,910.14▲ 3.99 %RSI 55✕",
+    "AAPLacción341.68▲ 0.04 %RSI 53✕",
+    "NVDAacción136.76▲ 1.35 %RSI 49✕",
+    "HUTacción56.52▼ 0.95 %RSI 521D✕",
+    "OKLOacción20.15▼ 1.18 %RSI 521D✕",
+    "GGAL.BAacción5,680.00▼ 0.26 %RSI 661D✕",
+    "SOLcripto58.78▲ 2.89 %RSI 52✕",
+    "ETHcripto1,507.21▲ 2.96 %RSI 51✕",
+    "KOacción93.77▲ 0.53 %RSI 47✕"
+   ]
+  },
+  {
+   "soportes": {
+    "BTCUSDT 4h": {
+     "velas": 1000,
+     "precio": 46905.52,
+     "tol": 523.2,
+     "niveles": [
+      "S 43746.4 · 2 toques · 2 falsos · 1 quiebres · fuerza 0.21",
+      "R 76009.8 · 7 toques · 10 falsos · 1 quiebres · fuerza 1.00",
+      "R 65397.1 · 11 toques · 9 falsos · 3 quiebres · fuerza 0.96",
+      "R 81019.4 · 9 toques · 17 falsos · 5 quiebres · fuerza 0.88"
+     ]
+    },
+    "ETHUSDT 1d": {
+     "velas": 1000,
+     "precio": 1508.14,
+     "tol": 38,
+     "niveles": [
+      "R 2340.97 · 8 toques · 24 falsos · 8 quiebres · fuerza 1.00",
+      "R 1833.95 · 6 toques · 3 falsos · 2 quiebres · fuerza 0.74",
+      "R 1523.24 · 4 toques · 4 falsos · 1 quiebres · fuerza 0.63"
+     ]
+    },
+    "SOLUSDT 1h": {
+     "velas": 1000,
+     "precio": 58.77,
+     "tol": 0.25,
+     "niveles": [
+      "S 58.195 · 10 toques · 12 falsos · 6 quiebres · fuerza 0.79",
+      "S 56.428 · 5 toques · 10 falsos · 5 quiebres · fuerza 0.36",
+      "S 54.694 · 5 toques · 0 falsos · 2 quiebres · fuerza 0.32",
+      "R 72.173 · 8 toques · 36 falsos · 8 quiebres · fuerza 1.00",
+      "R 60.5333 · 8 toques · 12 falsos · 6 quiebres · fuerza 0.54",
+      "R 70.936 · 5 toques · 30 falsos · 11 quiebres · fuerza 0.25"
+     ]
+    }
+   }
+  },
+  {
+   "tradfi": {
+    "items": [
+     {
+      "k": "upd",
+      "sym": "NVDAUSDT",
+      "p": "NVDA-stk-prueba"
+     }
+    ],
+    "sym": "NVDAUSDT",
+    "mk": "c",
+    "pnl_a_161_01": -6.5987,
+    "liq": 136.7
+   }
+  },
+  {
+   "bingx_ypf": {
+    "items": [
+     {
+      "k": "new",
+      "sym": "YPF"
+     }
+    ],
+    "src": "bingx",
+    "ref": {
+     "mark": 37.04,
+     "src": 37.74,
+     "t": 1798046945421
+    },
+    "px_cerrado": 37.33,
+    "pnl": -0.2727,
+    "px_abierto": 37.33
+   }
+  },
+  {
+   "walia": {
+    "cargado": true,
+    "reales": 148,
+    "practica": 2852,
+    "en_billetera": 15,
+    "tomadas": 15,
+    "fila": "IA0 abiertas · 15 cerradas+2,3 % · +17,37 USD",
+    "frenadas": []
+   }
+  },
+  {
+   "pasivos": {
+    "pasTop": 6,
+    "favAbierto": true,
+    "pfRaw": [
+     {
+      "entidad": "BANCO DE LA NACION ARGENTINA",
+      "logo": "http://www.bcra.gob.ar/archivos/Imagenes/logosbancos/00011.png",
+      "tnaClientes": 0.2025,
+      "tnaNoClientes": 0,
+      "enlace": null,
+      "tasas": [
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.2
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.2275
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.25
+       }
+      ]
+     },
+     {
+      "entidad": "BANCO DE GALICIA Y BUENOS AIRES S.A.",
+      "logo": "http://www.bcra.gob.ar/archivos/Imagenes/logosbancos/00007.png",
+      "tnaClientes": 0.1825,
+      "tnaNoClientes": 0,
+      "enlace": null,
+      "tasas": [
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.16
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.17
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.205
+       }
+      ]
+     },
+     {
+      "entidad": "BANCO BBVA ARGENTINA S.A.",
+      "logo": "http://www.bcra.gob.ar/archivos/Imagenes/logosbancos/00017.png",
+      "tnaClientes": 0.17,
+      "tnaNoClientes": 0,
+      "enlace": "https://www.bbva.com.ar/personas/productos/inversiones/plazos-fijos.html",
+      "tasas": [
+       {
+        "montoMinimo": null,
+        "montoMaximo": 2999999,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.17
+       },
+       {
+        "montoMinimo": 3000000,
+        "montoMaximo": 9999999,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.17
+       },
+       {
+        "montoMinimo": 10000000,
+        "montoMaximo": 29999999,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.18
+       },
+       {
+        "montoMinimo": 30000000,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.19
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": 2999999,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.1975
+       },
+       {
+        "montoMinimo": 3000000,
+        "montoMaximo": 9999999,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.1975
+       },
+       {
+        "montoMinimo": 10000000,
+        "montoMaximo": 29999999,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.2
+       },
+       {
+        "montoMinimo": 30000000,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.2
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": 2999999,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.1925
+       },
+       {
+        "montoMinimo": 3000000,
+        "montoMaximo": 9999999,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.195
+       },
+       {
+        "montoMinimo": 10000000,
+        "montoMaximo": 29999999,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.195
+       },
+       {
+        "montoMinimo": 30000000,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.195
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": 2999999,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.21
+       },
+       {
+        "montoMinimo": 3000000,
+        "montoMaximo": 9999999,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.2125
+       },
+       {
+        "montoMinimo": 10000000,
+        "montoMaximo": 29999999,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.2125
+       },
+       {
+        "montoMinimo": 30000000,
+        "montoMaximo": null,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.2125
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": 2999999,
+        "plazoMinDias": 150,
+        "plazoMaxDias": 150,
+        "tna": 0.24
+       },
+       {
+        "montoMinimo": 3000000,
+        "montoMaximo": 9999999,
+        "plazoMinDias": 150,
+        "plazoMaxDias": 150,
+        "tna": 0.2425
+       },
+       {
+        "montoMinimo": 10000000,
+        "montoMaximo": 29999999,
+        "plazoMinDias": 150,
+        "plazoMaxDias": 150,
+        "tna": 0.2425
+       },
+       {
+        "montoMinimo": 30000000,
+        "montoMaximo": null,
+        "plazoMinDias": 150,
+        "plazoMaxDias": 150,
+        "tna": 0.2425
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": 2999999,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.26
+       },
+       {
+        "montoMinimo": 3000000,
+        "montoMaximo": 9999999,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.26
+       },
+       {
+        "montoMinimo": 10000000,
+        "montoMaximo": 29999999,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.2625
+       },
+       {
+        "montoMinimo": 30000000,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.2625
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": 2999999,
+        "plazoMinDias": 270,
+        "plazoMaxDias": 270,
+        "tna": 0.2775
+       },
+       {
+        "montoMinimo": 3000000,
+        "montoMaximo": 9999999,
+        "plazoMinDias": 270,
+        "plazoMaxDias": 270,
+        "tna": 0.2775
+       },
+       {
+        "montoMinimo": 10000000,
+        "montoMaximo": 29999999,
+        "plazoMinDias": 270,
+        "plazoMaxDias": 270,
+        "tna": 0.28
+       },
+       {
+        "montoMinimo": 30000000,
+        "montoMaximo": null,
+        "plazoMinDias": 270,
+        "plazoMaxDias": 270,
+        "tna": 0.28
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": 2999999,
+        "plazoMinDias": 360,
+        "plazoMaxDias": 360,
+        "tna": 0.2975
+       },
+       {
+        "montoMinimo": 3000000,
+        "montoMaximo": 9999999,
+        "plazoMinDias": 360,
+        "plazoMaxDias": 360,
+        "tna": 0.2975
+       },
+       {
+        "montoMinimo": 10000000,
+        "montoMaximo": 29999999,
+        "plazoMinDias": 360,
+        "plazoMaxDias": 360,
+        "tna": 0.3
+       },
+       {
+        "montoMinimo": 30000000,
+        "montoMaximo": null,
+        "plazoMinDias": 360,
+        "plazoMaxDias": 360,
+        "tna": 0.3
+       }
+      ],
+      "condiciones": "Plazo fijo clásico en pesos. Sucursales / Canales electrónicos.",
+      "condicionesCorto": "Sucursales / Canales electrónicos"
+     },
+     {
+      "entidad": "BANCO SANTANDER ARGENTINA S.A.",
+      "logo": "http://www.bcra.gob.ar/archivos/Imagenes/logosbancos/00072.png",
+      "tnaClientes": 0.185,
+      "tnaNoClientes": 0,
+      "enlace": null,
+      "tasas": [
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.17
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.1825
+       },
+       {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.175
+       }
+      ]
+     }
+    ],
+    "pfLinks": [
+     "Banco Meridian → https://www.bancomeridian.com.ar/OnlineTermDeposit/Simulation",
+     "Banco De Comercio → https://bancodecomercio.com.ar/plazo-fijo-web",
+     "Banco Bica → https://plazofijo.bancobica.com.ar/",
+     "Cocos → https://cocos.capital/",
+     "Banco Macro → https://www.macro.com.ar/personas/inversiones/plazo-fijo",
+     "Banco Hipotecario → https://buhobank.com/onboarding/",
+     "Ualá → https://www.uala.com.ar/inversiones/plazo-fijo",
+     "Banco Provincia De Buenos Aires → https://www.bancoprovincia.com.ar/inverti",
+     "Brubank → https://help.brubank.com/es/articles/13128565-cuales-son-las-tasas-de-interes",
+     "Banco Nacion Argentina → (sin enlace directo)",
+     "Banco Credicoop Cooperativo Limitado → https://www.bancocredicoop.coop/personas/solicitud-de-plazo-fijo",
+     "Banco Santander Argentina → (sin enlace directo)",
+     "ICBC → (sin enlace directo)",
+     "Banco De Galicia → (sin enlace directo)",
+     "Banco BBVA Argentina → https://www.bbva.com.ar/personas/productos/inversiones/plazos-fijos.html",
+     "Banco Patagonia → (sin enlace directo)"
+    ],
+    "mio": {
+     "t": "📒 Lo que puse yo · $8.000.000 → $136.159 por mes DóndePuseMe da por mesNaranja XCuenta remunerada · pasaste el tope de $1.000.000$2.000.000$16.5700,83 % al mes✕Banco MeridianPlazo fijo a 30 días$6.000.000$119.5891,99 % al mes✕Total$8.000.000$136.159$1.633.904 al año Letra del Tesoro S16L7 — LECAPBono del Tesoro TY30P — BONTE (bono a tasa fija)Bono del Tesoro T30J7 — BONCAPBono del Tesoro T30A7 — BONCAPBono del Tesoro T31Y7 — BONCAPLetra del Tesoro S26F7 — LECAPLetra del Tesoro S16F7 — LECAPBono",
+     "n5": 5,
+     "n22": 54,
+     "tot": 54,
+     "falla": "📒 Lo que puse yo (anotá cuánto pusiste en cada lugar) Reba — Cuenta remunerada (desde $30.000)Lemon — Cuenta remunerada en pesosPlazo fijo UVA (Nación, Provinc"
+    },
+    "drw": true,
+    "fueA": "cic",
+    "sub": "· la mejor hoy: Letra del Tesoro S16L7 ($23.200 por mes)",
+    "n": 54,
+    "filas": [
+     "1. Letra del Tesoro S16L7 → 🔒 Para este rendimiento hay que congelar la plata mínimo 7 meses (hasta el 16/7/2027) ✓ Sin tope | $23.200le gana a la inflación ($8.200)",
+     "2. Bono del Tesoro TY30P → 🔒 Para este rendimiento hay que congelar la plata mínimo 41 meses (hasta el 30/5/2030) ✓ Sin tope | $23.100le gana a la inflación ($8.100)",
+     "3. Bono del Tesoro T30J7 → 🔒 Para este rendimiento hay que congelar la plata mínimo 6 meses (hasta el 30/6/2027) ✓ Sin tope | $22.500le gana a la inflación ($7.500)",
+     "4. Bono del Tesoro T30A7 → 🔒 Para este rendimiento hay que congelar la plata mínimo 4 meses (hasta el 30/4/2027) ✓ Sin tope | $22.100le gana a la inflación ($7.100)",
+     "5. Bono del Tesoro T31Y7 → 🔒 Para este rendimiento hay que congelar la plata mínimo 5 meses (hasta el 31/5/2027) ✓ Sin tope | $21.900le gana a la inflación ($6.900)",
+     "6. Letra del Tesoro S26F7 → 🔒 Para este rendimiento hay que congelar la plata mínimo 2 meses (hasta el 26/2/2027) ✓ Sin tope | $21.000le gana a la inflación ($6.000)",
+     "7. Letra del Tesoro S16F7 → 🔒 Para este rendimiento hay que congelar la plata mínimo 54 días (hasta el 16/2/2027) ✓ Sin tope | $20.900le gana a la inflación ($5.900)",
+     "8. Bono del Tesoro T15E7 →  ✓ Sin tope | $20.700le gana a la inflación ($5.700)",
+     "9. Letra del Tesoro S29E7 →  ✓ Sin tope | $20.500le gana a la inflación ($5.500)",
+     "10. Banco Meridian →  ✓ Sin tope | $19.932le gana a la inflación ($4.932)",
+     "11. Ualá Plus (nivel 2) →  ⛔ Tope $1.000.000: lo que pasa de ahí no rinde nada | $19.915le gana a la inflación ($4.915)",
+     "12. Banco De Comercio →  ✓ Sin tope | $19.849le gana a la inflación ($4.849)",
+     "13. Banco Bica →  ✓ Sin tope | $19.726le gana a la inflación ($4.726)",
+     "14. Cocos →  ✓ Sin tope | $19.726le gana a la inflación ($4.726)",
+     "15. Fiwind →  ⛔ Tope $750.000: lo que pasa de ahí rinde solo 17,8 % — con tu monto ya lo pasás | $19.249le gana a la inflación ($4.249)",
+     "16. Banco Macro →  ✓ Sin tope | $18.904le gana a la inflación ($3.904)",
+     "17. Brubank Cuenta Max Seleccionada →  ⛔ Tope $2.000.000: lo que pasa de ahí no rinde nada | $18.241le gana a la inflación ($3.241)",
+     "18. Ualá →  ✓ Sin tope | $18.161le gana a la inflación ($3.161)",
+     "19. Banco Hipotecario →  ✓ Sin tope | $18.082le gana a la inflación ($3.082)",
+     "20. Ualá →  ✓ Sin tope | $18.082le gana a la inflación ($3.082)",
+     "21. Banco Bica · Cuenta Positiva →  ⛔ Tope por tramos: 22 % hasta $750.000 · 19 % desde $750.000 · 16 % desde $2.250.000 — con tu monto ya lo pasás | $17.615le gana a la inflación ($2.615)",
+     "22. Reba →  ⛔ Tope $1.000.000: lo que pasa de ahí no rinde nada | $17.405le gana a la inflación ($2.405)",
+     "23. Banco Nación →  ✓ Sin tope | $17.390le gana a la inflación ($2.390)",
+     "24. Banco Provincia De Buenos Aires →  ✓ Sin tope | $17.260le gana a la inflación ($2.260)",
+     "25. Brubank →  ✓ Sin tope | $17.260le gana a la inflación ($2.260)",
+     "26. Lemon →  ✓ Sin tope | $17.238le gana a la inflación ($2.238)",
+     "27. Cocos →  ✓ Sin tope | $16.778le gana a la inflación ($1.778)",
+     "28. Banco Nacion Argentina →  ✓ Sin tope | $16.644le gana a la inflación ($1.644)",
+     "29. Banco Carrefour →  ✓ Sin tope | $16.570le gana a la inflación ($1.570)",
+     "30. Naranja X →  ⛔ Tope $1.000.000: lo que pasa de ahí no rinde nada | $16.570le gana a la inflación ($1.570)"
+    ],
+    "con5M": [
+     "1. Letra del Tesoro S16L7 |  | $116.000",
+     "2. Bono del Tesoro TY30P |  | $115.500",
+     "3. Bono del Tesoro T30J7 |  | $112.500",
+     "4. Bono del Tesoro T30A7 |  | $110.500",
+     "5. Bono del Tesoro T31Y7 |  | $109.500",
+     "6. Letra del Tesoro S26F7 |  | $105.000",
+     "7. Letra del Tesoro S16F7 |  | $104.500",
+     "8. Bono del Tesoro T15E7 |  | $103.500",
+     "9. Letra del Tesoro S29E7 |  | $102.500",
+     "10. Banco Meridian |  | $99.658",
+     "11. Banco De Comercio |  | $99.247",
+     "12. Banco Bica |  | $98.630",
+     "13. Cocos |  | $98.630",
+     "14. Banco Macro |  | $94.521",
+     "15. Ualá |  | $90.806",
+     "16. Banco Hipotecario |  | $90.411",
+     "17. Ualá |  | $90.411",
+     "18. Banco Nación |  | $86.952",
+     "19. Banco Provincia De Buenos Aires |  | $86.301",
+     "20. Brubank |  | $86.301",
+     "21. Lemon |  | $86.190",
+     "22. Cocos |  | $83.888",
+     "23. Banco Nacion Argentina |  | $83.219",
+     "24. Banco Carrefour |  | $82.848",
+     "25. Banco Provincia / Cuenta DNI |  | $82.740",
+     "26. Banco Credicoop Cooperativo Limitado |  | $82.192",
+     "27. ICBC |  | $81.635",
+     "28. Mercado Pago |  | $81.105",
+     "29. Balanz |  | $80.905",
+     "30. Plazo fijo UVA (Nación, Provincia, Galicia, Santander…) |  | $79.167",
+     "31. Personal Pay |  | $79.092",
+     "32. Belo |  | $78.674",
+     "33. Montemar Pay |  | $78.674",
+     "34. Claro Pay |  | $78.674",
+     "35. Fiwind |  | $78.185",
+     "36. Banco Santander Argentina |  | $76.027",
+     "37. ICBC |  | $75.822",
+     "38. Banco Santander |  | $75.511",
+     "39. Banco De Galicia |  | $75.000",
+     "40. Banco Galicia |  | $74.026",
+     "41. Banco Bica · Cuenta Positiva |  | $73.678",
+     "42. Banco Macro |  | $73.562",
+     "43. Banco BBVA Argentina |  | $69.863",
+     "44. Banco Patagonia |  | $65.753",
+     "45. Supervielle Hit IOL |  | $57.855",
+     "46. Brubank Cuenta Max Seleccionada |  | $36.482",
+     "47. Ualá Plus (nivel 2) |  | $19.915",
+     "48. Reba |  | $17.405",
+     "49. Naranja X |  | $16.570",
+     "50. Ualá Plus (nivel 1) |  | $16.570",
+     "51. Brubank Cuenta Max |  | $15.735",
+     "52. Ualá |  | $15.735",
+     "53. Supervielle (plan sueldo) |  | $11.571",
+     "54. Banco Nación (cuenta sueldo) |  | $822"
+    ],
+    "nota": "Ganancia en un mes por cada $1.000.000, antes de impuestos. Inflación del último mes publicado: 1,5 % ($15.000 por cada $1.000.000): lo que rinde menos que eso, en realidad pierde poder de compra. \n    🟢 plazo fijo: tasa fija garantizada y con seguro de depósitos · 🟡 fondos, cuentas remuneradas y Letras: muy bajo riesgo pero la tasa cambia · 🔴 dólares/cripto: depende de la plataforma.\n    Impuestos: plazo fijo y cuentas remuneradas en pesos están exentos de Ganancias para personas; fondos y Letras en pesos, en general también. Lo de dólares/cripto (y cualquier plataforma del exterior) paga Ganancias —acá se descuenta un 15 % estimado— y suma para Bienes Personales: consultá a un contador para tu caso.\n    No existe ganancia 100 % segura: esto es información, no una recomendación. Fuentes: BCRA y CNV vía ArgentinaDatos, cuentas remuneradas según 3/11/2026 (iProUP)."
+   }
+  },
+  {
+   "rescate": {
+    "BTCUSDT": {
+     "veredicto": "salir",
+     "sumar": null,
+     "liq": 45000.897302,
+     "nuevaLiq": 45000.897302,
+     "soporte": null,
+     "texto": "🛑 Conviene SALIRNo hay un soporte fuerte cerca (a menos de 3 ATR de 4 h) que pueda frenar la caída. Sin un piso a la vista, sumar plata es tirarla.Pérdida si cerrás ahora: −56,60 USD.📊 Prueba con 1 año de datos (1.784 operaciones que llegaron a −70 %): cerrar perdió en promedio 64 USD de cada 100 · rescatar sumando margen salió sin pérdida el 40 % de las veces, pero en promedio perdió 72 USD (contando lo agregado) y el 48 % igual terminó liquidada · aguantar sin hacer nada: 72 % liquidadas. El rescate es una apuesta al rebote, no una salida segura.",
+     "estado": "aviso",
+     "ia": "salir",
+     "iaTexto": "🧠 Copiloto (reglas · en prueba)No está probado con historia: mirá cómo le va a la copia simulada antes de hacerle caso con plata.🚪 Retirarse ahora: No hay un soporte fuerte cerca (a menos de 3 ATR de 4 h) que pueda frenar la caída. Sin un piso a la vista, sumar plata es tirarla. Cada vela que esperás suele costar más.Copia simulada de la IA: −57,58 USD · cerrada · tu operación: −56,60 USD23/12, 17:29 · 🚪 se retiró en 46,910.14",
+     "sim": {
+      "pasos": [
+       "46,441.04:closed liq 45,000.90"
+      ],
+      "acciones": [
+       "🚪 se retiró en 46,910.14"
+      ],
+      "pnl": -57.575471698113155,
+      "usado": 0
+     }
+    },
+    "ETHUSDT": {
+     "veredicto": "rescate",
+     "sumar": 58,
+     "liq": 1551.3712529999998,
+     "nuevaLiq": 1633.5443422,
+     "soporte": 1590.665,
+     "texto": "⚖️ Rescate posible, con riesgoResistencia fuerte en 1,590.67 (+5.54%, 4 toques, 4 falsos quiebres).Sumá 58 USD de margen a esta posición (en Binance: Margin ⊕), ahora o antes de que el precio llegue a 1,563.16.La liquidación pasa de 1,551.37 a 1,633.54, más allá del techo con colchón para mechas.Esperá el rebote en la zona 1,599.13 – 1,590.67. Si vuelve a tu entrada (1,416.78), salí sin pérdida.Si una vela de 4 h cierra arriba de 1,599.13, salí: el techo se rompió y lo que queda es achicar la pérdida. Arriesgás en total 158 USD (los 100 de ahora + 58). Si cerrás ahora perdés −63,83 USD.Ya sumé los 58 USD📊 Prueba con 1 año de datos (1.784 operaciones que llegaron a −70 %): cerrar perdió en p",
+     "estado": "aviso",
+     "ia": "salir",
+     "iaTexto": "🧠 Copiloto (reglas · en prueba)No está probado con historia: mirá cómo le va a la copia simulada antes de hacerle caso con plata.🚪 Retirarse ahora: la tendencia va en contra en varias temporalidades y no conviene poner más plata. Cada vela que esperás suele costar más.Copia simulada de la IA: −64,86 USD · cerrada · tu operación: −63,83 USD23/12, 17:29 · 🚪 se retiró en 1,507.21",
+     "sim": {
+      "pasos": [
+       "1,522.28:closed liq 1,551.37"
+      ],
+      "acciones": [
+       "🚪 se retiró en 1,507.21"
+      ],
+      "pnl": -64.86170212765964,
+      "usado": 0
+     }
+    },
+    "SOLUSDT": {
+     "veredicto": "salir",
+     "sumar": null,
+     "liq": 57.818947,
+     "nuevaLiq": 57.818947,
+     "soporte": null,
+     "texto": "🛑 Conviene SALIRNo hay un soporte fuerte cerca (a menos de 3 ATR de 4 h) que pueda frenar la caída. Sin un piso a la vista, sumar plata es tirarla.Pérdida si cerrás ahora: −58,25 USD.📊 Prueba con 1 año de datos (1.784 operaciones que llegaron a −70 %): cerrar perdió en promedio 64 USD de cada 100 · rescatar sumando margen salió sin pérdida el 40 % de las veces, pero en promedio perdió 72 USD (contando lo agregado) y el 48 % igual terminó liquidada · aguantar sin hacer nada: 72 % liquidadas. El rescate es una apuesta al rebote, no una salida segura.",
+     "estado": "aviso",
+     "ia": "salir",
+     "iaTexto": "🧠 Copiloto (reglas · en prueba)No está probado con historia: mirá cómo le va a la copia simulada antes de hacerle caso con plata.🚪 Retirarse ahora: No hay un soporte fuerte cerca (a menos de 3 ATR de 4 h) que pueda frenar la caída. Sin un piso a la vista, sumar plata es tirarla. Cada vela que esperás suele costar más.Copia simulada de la IA: −60,22 USD · cerrada · tu operación: −58,25 USD23/12, 17:29 · 🚪 se retiró en 58.78",
+     "sim": {
+      "pasos": [
+       "58.19:closed liq 57.82"
+      ],
+      "acciones": [
+       "🚪 se retiró en 58.78"
+      ],
+      "pnl": -60.22330097087392,
+      "usado": 0
+     }
+    },
+    "XRPUSDT": {
+     "veredicto": "ok",
+     "sumar": null,
+     "liq": 0.59578855,
+     "nuevaLiq": 0.59578855,
+     "soporte": null,
+     "texto": "✅ La operación no va perdiendo: no hace falta rescate.",
+     "estado": "asegurar",
+     "ia": "tomar",
+     "iaTexto": "🧠 Copiloto (reglas · en prueba)No está probado con historia: mirá cómo le va a la copia simulada antes de hacerle caso con plata.💰 Tomá ganancia: la tendencia está girando. Cerrá (o al menos la mitad) ahora.Copia simulada de la IA: +14,96 USD · cerrada · tu operación: +15,46 USD23/12, 17:29 · 💰 tomó ganancia en 0.7630",
+     "sim": {
+      "pasos": [
+       "0.7554:closed liq 0.5958"
+      ],
+      "acciones": [
+       "💰 tomó ganancia en 0.7630"
+      ],
+      "pnl": 14.956185567010284,
+      "usado": 0
+     }
+    },
+    "DOGEUSDT": {
+     "veredicto": "salir",
+     "sumar": null,
+     "liq": 0.050642895,
+     "nuevaLiq": 0.050642895,
+     "soporte": null,
+     "texto": "🛑 Conviene SALIRNo hay un soporte fuerte cerca (a menos de 3 ATR de 4 h) que pueda frenar la caída. Sin un piso a la vista, sumar plata es tirarla.Pérdida si cerrás ahora: −130,43 USD.📊 Prueba con 1 año de datos (1.784 operaciones que llegaron a −70 %): cerrar perdió en promedio 64 USD de cada 100 · rescatar sumando margen salió sin pérdida el 40 % de las veces, pero en promedio perdió 72 USD (contando lo agregado) y el 48 % igual terminó liquidada · aguantar sin hacer nada: 72 % liquidadas. El rescate es una apuesta al rebote, no una salida segura.",
+     "estado": "liq",
+     "ia": null,
+     "iaTexto": "🧠 Copiloto (reglas · en prueba)No está probado con historia: mirá cómo le va a la copia simulada antes de hacerle caso con plata.Copia simulada de la IA: −100,00 USD · cerrada · tu operación: −130,43 USD23/12, 17:29 · 💥 liquidada",
+     "sim": null
+    }
+   }
+  },
+  {
+   "semaforo": {
+    "visible": true,
+    "texto": "🚦 SemáforoSoportesRSIStoch RSIMACDADXKonkordeCVDEMASupertrendBollingerVWAPIchimoku▲ 5 de 12 a favor de LONG",
+    "colores_rsi": [
+     "#8a909c",
+     "#26c75a"
+    ],
+    "boton": true
+   }
+  },
+  {
+   "semaforo_off": {
+    "visible": false,
+    "colores_rsi": [
+     "normal"
+    ]
+   }
+  },
+  {
+   "botest": {
+    "medio": "🤖 Estado del bot TRADING · revisado hace 5 min · última señal hace 9 días🚫 DVOL 62 (+4 % en 24 h): bloquea las entradas (máximo 55 y que no caiga más de 10 % en 24 h)✓ BTC ▼ bajista · ADX 46: solo entra en SHORTEsta hora: ninguna moneda armó el patrón de entrada (600) · la entrada iba en contra de BTC (3)",
+    "x": "🤖 Estado del bot SHOOTER · revisado hace 5 min⏸ En pausa. BTC está debajo de su EMA 200 de 4 h."
+   }
+  },
+  {
+   "atras": [
+    [
+     "abre sig",
+     {
+      "v": "sig",
+      "ia": false,
+      "trn": false,
+      "toast": false,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "abre pil",
+     {
+      "v": "pil",
+      "ia": false,
+      "trn": false,
+      "toast": false,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "abre cic",
+     {
+      "v": "cic",
+      "ia": false,
+      "trn": false,
+      "toast": false,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "abre IA",
+     {
+      "v": "cic",
+      "ia": true,
+      "trn": false,
+      "toast": false,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "atrás 1",
+     {
+      "v": "cic",
+      "ia": false,
+      "trn": false,
+      "toast": false,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "atrás 2",
+     {
+      "v": "pil",
+      "ia": false,
+      "trn": false,
+      "toast": false,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "atrás 3",
+     {
+      "v": "sig",
+      "ia": false,
+      "trn": false,
+      "toast": false,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "atrás 4",
+     {
+      "v": "main",
+      "ia": false,
+      "trn": false,
+      "toast": false,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "atrás 5",
+     {
+      "v": "main",
+      "ia": false,
+      "trn": false,
+      "toast": true,
+      "url": "0/?bot=estudio&t=1798046484970"
+     }
+    ],
+    [
+     "atrás 6",
+     {
+      "ia": false,
+      "trn": false,
+      "toast": false,
+      "url": "about:blank"
+     }
+    ]
+   ]
+  }
+ ],
+ "errs": [
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/exchangeInfo' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/ethusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/ethusdt@kline_1h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_1d' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=XRPUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000XRPUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000XRPUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/xrpusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=XRPUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000XRPUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000XRPUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/xrpusdt@kline_15m' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_15m' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_5m' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_1d' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://api.binance.com/api/v3/klines?symbol=AAPL&interval=1h&limit=300' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 403 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_1d' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/ethusdt@kline_1d' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_1d' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://api.binance.com/api/v3/klines?symbol=AAPL&interval=1h&limit=300' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/dogeusdt@kline_1d' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000AVAXUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/btcusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 429 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000BTCUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://api.binance.com/api/v3/klines?symbol=NVDAUSDT&interval=4h&limit=120&endTime=1798046945407' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 ()",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_1h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=ETHUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=XRPUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=DOGEUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/!miniTicker@arr' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex?symbol=1000000SOLUSDT' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://api.binance.com/api/v3/klines?symbol=AAPL&interval=1h&limit=300' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: WebSocket connection to 'wss://stream.binance.com:9443/ws/solusdt@kline_4h' failed: Error during WebSocket handshake: Unexpected response code: 451",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/premiumIndex' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Access to fetch at 'https://fapi.binance.com/fapi/v1/ticker/24hr' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "console: Failed to load resource: net::ERR_FAILED"
+ ]
+}
