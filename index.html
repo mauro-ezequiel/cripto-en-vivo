@@ -1152,7 +1152,8 @@ let ruler = null; // {phase, a:{l,p}, b:{l,p}}
 const dec = p => p >= 10 ? 2 : p >= 1 ? 3 : p >= 0.1 ? 4 : p >= 0.01 ? 5 : p >= 0.001 ? 6 : 8;
 var SYMDEC=(()=>{try{const j=JSON.parse(localStorage.getItem('cv_symdec')||'null');return j&&j.m?j:{t:0,m:{}};}catch(e){return {t:0,m:{}};}})();
 const decOf=(s,p)=>{if(s&&typeof STK!=='undefined'&&STK[s])return p<1?4:2;const d=s&&SYMDEC.m[s];return d!=null?d:dec(p);};
-const fmtN=(p,d)=>(+p).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+/* diciembre 2026: el formateador se arma una vez por cantidad de decimales (toLocaleString con opciones lo armaba en cada llamada y era de lo que más tiempo gastaba) */
+const FMTN={};const fmtN=(p,d)=>(FMTN[d]||(FMTN[d]=new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(+p);
 const fp = (p,s) => fmtN(p,decOf(s,+p));
 const fpS = (s,p) => fp(p,s);
 async function symDecLoad(){if(Date.now()-SYMDEC.t<7*864e5&&Object.keys(SYMDEC.m).length>100)return;
@@ -5030,7 +5031,9 @@ var lastGauge=null;
 function trendNow(){const T=C.trend;if(!T)return null;const v=T.s[T.s.length-1];if(v==null)return null;return lastGauge==null?v:(v+(lastGauge-50)/50)/2;}
 /* color continuo: rojo intenso → rojo claro → blanco → verde claro → verde intenso */
 const TR_ST=[[-1,[255,23,68]],[-.5,[255,23,68]],[-.15,[255,158,158]],[0,[236,239,241]],[.15,[165,243,196]],[.5,[0,230,118]],[1,[0,230,118]]];
-function trendColC(s){s=clamp(s);for(let i=1;i<TR_ST.length;i++){const [x1,c1]=TR_ST[i],[x0,c0]=TR_ST[i-1];if(s<=x1){const t=(s-x0)/((x1-x0)||1);return `rgb(${c0.map((v,j)=>Math.round(v+(c1[j]-v)*t)).join(',')})`;}}return 'rgb(0,230,118)';}
+/* diciembre 2026: los colores se guardan (redondeados a centésimos, la diferencia no se ve) en vez de recalcularlos 3 veces por tramo en cada dibujo */
+const TRCC=new Map();function trendColC(s){const k=Math.round(clamp(s)*100);let c=TRCC.get(k);if(!c){c=trendColC0(k/100);TRCC.set(k,c);}return c;}
+function trendColC0(s){s=clamp(s);for(let i=1;i<TR_ST.length;i++){const [x1,c1]=TR_ST[i],[x0,c0]=TR_ST[i-1];if(s<=x1){const t=(s-x0)/((x1-x0)||1);return `rgb(${c0.map((v,j)=>Math.round(v+(c1[j]-v)*t)).join(',')})`;}}return 'rgb(0,230,118)';}
 /* lectura hacia adelante: dirección, fuerza (1, 2 o 3 flechas) y acuerdo de todos los factores */
 var TFWD=null;
 function trendFwd(fs){const s=trendNow();if(s==null){TFWD=null;return;}
