@@ -1,0 +1,6 @@
+/* Datos para el calendario de meses de la página: rendimiento de cada mes de cada año. BTC (Yahoo, desde oct 2014) y S&P 500 (Yahoo, desde 1985). Salida: investigacion-meses-cal.json */
+const fs = require('fs'), sleep = ms => new Promise(r => setTimeout(r, ms)), now = Math.floor(Date.now() / 1000);
+async function yahoo(s, p1) { let j = null; for (let k = 0; k < 4 && !j; k++) { try { const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=1mo&period1=${p1}&period2=${now}`, { headers: { 'User-Agent': 'Mozilla/5.0' } }); if (r.ok) j = await r.json(); else await sleep(2000); } catch (e) { await sleep(2000); } }
+  const q = j.chart.result[0], t = q.timestamp, c = q.indicators.adjclose ? q.indicators.adjclose[0].adjclose : q.indicators.quote[0].close, m = {};
+  for (let i = 1; i < t.length; i++) { if (c[i] == null || c[i - 1] == null) continue; const d = new Date(t[i] * 1000 + 3 * 864e5), k = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); if (k <= '2026-11') m[k] = +((c[i] / c[i - 1] - 1) * 100).toFixed(1); } return m; }
+(async () => { const out = { btc: await yahoo('BTC-USD', 1388534400), sp: await yahoo('^GSPC', -631152000) }; fs.writeFileSync('investigacion-meses-cal.json', JSON.stringify(out)); console.log(Object.keys(out.btc).length, Object.keys(out.sp).length); })();
