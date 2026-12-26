@@ -295,7 +295,7 @@ body.fs-on .fsbar{display:flex}
 .adv{margin:7px 0;padding:7px 10px;border-radius:7px;font-size:12px;line-height:1.45;border-left:4px solid;color:var(--txt)}.adv b{font-weight:800;letter-spacing:.2px}
 .adv.ok{background:rgba(0,200,83,.14);border-color:#00c853}.adv.hold{background:rgba(41,98,255,.14);border-color:#1a6bff}.adv.warn{background:rgba(255,152,0,.15);border-color:#ff9800}.adv.bad{background:rgba(239,83,80,.16);border-color:#ef454a}.adv.end{background:#1f1f23;border-color:#6b7280}
 .pil-a .pil-go{background:#1a6bff;color:#fff;border:0;font-weight:800;flex:1 1 100%;padding:9px 12px;border-radius:8px;font-size:13px}.pil-a .pil-go:hover{background:#1e53e5}.sg-go{display:block;width:100%;margin:6px 0 4px;padding:7px;border:1px solid var(--line);border-radius:7px;background:#1c1c20;color:var(--txt);font-weight:700;font-size:12px;cursor:pointer}.sg-go:hover{border-color:#1a6bff}
-#sovChip{position:absolute;left:8px;bottom:34px;z-index:6;display:flex;align-items:center;gap:6px;background:rgba(20,23,29,.92);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:11.5px;color:var(--txt);pointer-events:auto}#sovChip[hidden]{display:none}#sovChip button{border:0;background:#2a3142;color:var(--txt);border-radius:999px;width:22px;height:22px;cursor:pointer}
+#sovChip{position:absolute;left:8px;top:42%;touch-action:none;user-select:none;-webkit-user-select:none;z-index:6;display:flex;align-items:center;gap:6px;background:rgba(20,23,29,.92);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:11.5px;color:var(--txt);pointer-events:auto}#sovChip[hidden]{display:none}#sovChip.min{padding:0;width:38px;height:38px;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.6);border:2px solid #ef454a}#sovChip.min.l{border-color:#20b26c}#sovChip.min .sov-t,#sovChip.min button{display:none}#sovChip .sov-i{display:none}#sovChip.min .sov-i{display:inline;font-weight:800}#sovChip .sov-i.l{color:#20b26c}#sovChip .sov-i.s{color:#ef454a}#sovChip button{border:0;background:#2a3142;color:var(--txt);border-radius:999px;width:22px;height:22px;cursor:pointer}
 .sg-lost{font-size:11.5px;color:var(--txt);background:#1f1f23;border-radius:6px;padding:5px 8px}
 /* historial y simulación */
 .hist{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
@@ -6832,7 +6832,20 @@ function opAdvice(o,sg){try{
 var SFOC=null;try{SFOC=JSON.parse(localStorage.getItem('cv_sfoc')||'null')}catch(e){}
 var SOV={lines:[],key:''};
 (function(){const w=$('chartWrap');if(!w||$('sovChip'))return;const c=document.createElement('div');c.id='sovChip';c.hidden=true;w.appendChild(c);
-  c.addEventListener('click',e=>{if(!e.target.closest('button'))return;e.stopPropagation();SFOC=null;try{localStorage.removeItem('cv_sfoc')}catch(_){}sovClear();});})();
+  c.addEventListener('click',e=>{e.stopPropagation();if(c.dataset.drag==='1'){c.dataset.drag='';return;}
+    if(!e.target.closest('button')){c.classList.toggle('min');clearTimeout(c._t);sovFit(c);if(!c.classList.contains('min'))c._t=setTimeout(()=>c.classList.add('min'),5000);return;}
+    SFOC=null;try{localStorage.removeItem('cv_sfoc')}catch(_){}sovClear();});
+  /* diciembre 2026: el aviso de la operación ahora es un botón chico que flota sobre el gráfico (📍▲ / 📍▼). Tocándolo muestra el detalle y la ✕;
+     se achica solo a los 5 s. Se puede arrastrar a cualquier lugar del gráfico y queda guardado ahí. */
+  try{const q=JSON.parse(localStorage.getItem('cv_sovpos')||'null');if(q&&q.x>=0&&q.y>=0){c.style.left=(q.x*100)+'%';c.style.top=(q.y*100)+'%';}}catch(_){}
+  let d=null;c.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=c.getBoundingClientRect();d={x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,m:false};try{c.setPointerCapture(e.pointerId)}catch(_){}});
+  c.addEventListener('pointermove',e=>{if(!d)return;if(!d.m&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;d.m=true;const W=w.getBoundingClientRect(),cw=c.offsetWidth,ch=c.offsetHeight;
+    const x=Math.min(Math.max(0,e.clientX-W.left-d.ox),W.width-cw),y=Math.min(Math.max(0,e.clientY-W.top-d.oy),W.height-ch);c.style.left=(x/W.width*100)+'%';c.style.top=(y/W.height*100)+'%';e.preventDefault();e.stopPropagation();});
+  const fin=e=>{if(!d)return;if(d.m){c.dataset.drag='1';const W=w.getBoundingClientRect(),r=c.getBoundingClientRect();try{localStorage.setItem('cv_sovpos',JSON.stringify({x:(r.left-W.left)/W.width,y:(r.top-W.top)/W.height}))}catch(_){}setTimeout(()=>{c.dataset.drag='';},350);}d=null;};
+  c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin);})();
+function sovFit(c){const w=c.parentElement;if(!w||c.classList.contains('min'))return;const W=w.getBoundingClientRect(),r=c.getBoundingClientRect();if(r.right>W.right-4)c.style.left=Math.max(0,(W.width-r.width-4)/W.width*100)+'%';}
+function sovSet(c,L,txt){c.classList.toggle('l',!!L);c.innerHTML=`<span class="sov-i ${L?'l':'s'}">📍${L?'▲':'▼'}</span><span class="sov-t">${txt}</span> <button type="button" title="Quitar del gráfico">✕</button>`;const nuevo=c.hidden||c.dataset.k!==txt;c.dataset.k=txt;c.hidden=false;
+  if(nuevo){c.classList.remove('min');sovFit(c);clearTimeout(c._t);c._t=setTimeout(()=>c.classList.add('min'),4000);}}
 function sovClear(){SOV.lines.forEach(l=>{try{series.removePriceLine(l)}catch(e){}});SOV.lines=[];try{series.setMarkers([])}catch(e){}SOV.key='';const c=$('sovChip');if(c)c.hidden=true;}
 function sovIdx(ts){let k=-1;for(let i=0;i<candles.length;i++){const c=candles[i],ct=c.t!=null?c.t:(c.time-TZ)*1000;if(ct<=ts)k=i;else break;}return k;}
 /* PILOTEAR (octubre 2026): mi operación en el gráfico: entrada (y promedio con salvavidas), los objetivos de salida que recomienda el análisis,
@@ -6851,7 +6864,7 @@ function sovPil(force){const p=PIL.find(x=>x.id===SFOC.pil);
   if(ti!=null)mk.push({time:ti,position:L?'belowBar':'aboveBar',color:L?'#00e676':'#ff1744',shape:L?'arrowUp':'arrowDown',text:`MI ENTRADA ${L?'LONG':'SHORT'} ${fp(p.entry)}`});
   if(p.ll&&p.ll.t){const k=sovIdx(p.ll.t);if(k>=0)mk.push({time:candles[k].time,position:L?'belowBar':'aboveBar',color:'#ffd600',shape:'circle',text:'🛟 Salvavidas'});}
   mk.sort((x,y)=>x.time-y.time);try{series.setMarkers(mk);}catch(err){}
-  const c=$('sovChip');if(c){c.innerHTML=`📍 Mi operación · ${L?'▲ LONG':'▼ SHORT'} ${p.sym.replace('USDT','')} × ${p.lev}${tg.length?'':' · <span class="mut">calculando objetivos…</span>'} <button type="button" title="Quitar del gráfico">✕</button>`;c.hidden=false;}
+  const c=$('sovChip');if(c){sovSet(c,L,`📍 Mi operación · ${L?'▲ LONG':'▼ SHORT'} ${p.sym.replace('USDT','')} × ${p.lev}${tg.length?'':' · <span class="mut">calculando objetivos…</span>'}`);}
   if(first){const ts=chart.timeScale(),r=ts.getVisibleLogicalRange();if(i0>=0&&r&&(i0<r.from+3||i0>r.to))ts.setVisibleLogicalRange({from:Math.max(0,i0-25),to:candles.length+8});}}
 function sovDraw(force){if(SFOC&&SFOC.pil)return sovPil(force);
   const o=SFOC&&OPS.find(x=>x.id===SFOC.id);
@@ -6870,7 +6883,7 @@ function sovDraw(force){if(SFOC&&SFOC.pil)return sovPil(force);
   if(o.ll&&o.ll.t){const x=at(o.ll.t);if(x!=null)mk.push({time:x,position:L?'belowBar':'aboveBar',color:'#ffd600',shape:'circle',text:'🛟 Salvavidas'});}
   if(!open&&o.closeAt){const x=at(o.closeAt);if(x!=null)mk.push({time:x,position:L?'aboveBar':'belowBar',color:o.pnl>=0?'#00e676':'#ff1744',shape:'square',text:`SALIDA ${fusd2(o.pnl)}`});}
   mk.sort((a,b)=>a.time-b.time);try{series.setMarkers(mk);}catch(err){}
-  const c=$('sovChip');if(c){c.innerHTML=`📍 ${L?'▲ LONG':'▼ SHORT'} ${o.sym.replace('USDT','')} · ${SIGCFG[o.m]?.name||''} · ${fdate(o.t)} <button type="button" title="Quitar del gráfico">✕</button>`;c.hidden=false;}
+  const c=$('sovChip');if(c){sovSet(c,L,`📍 ${L?'▲ LONG':'▼ SHORT'} ${o.sym.replace('USDT','')} · ${SIGCFG[o.m]?.name||''} · ${fdate(o.t)}`);}
   if(first){const i=sovIdx(o.t),ts=chart.timeScale(),r=ts.getVisibleLogicalRange();
     if(i>=0&&r&&(i<r.from+3||i>r.to))ts.setVisibleLogicalRange({from:Math.max(0,i-25),to:candles.length+8});
     else if(i<0&&ti==null&&c)c.innerHTML+=' <span class="mut">(la entrada es anterior a las velas cargadas)</span>';}
