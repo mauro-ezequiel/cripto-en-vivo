@@ -1767,6 +1767,16 @@ var PDRAG=null;
   el.addEventListener('mousedown',down,true);el.addEventListener('touchstart',down,{capture:true,passive:false});
   window.addEventListener('mousemove',move,true);window.addEventListener('touchmove',move,{capture:true,passive:false});
   window.addEventListener('mouseup',up,true);window.addEventListener('touchend',up,true);window.addEventListener('touchcancel',up,true);})();
+/* franja por mes abajo del gráfico (diciembre 2026): verde si ese mes suele subir, roja si suele bajar, gris si no tiene tendencia clara
+   (los mismos datos de 🗓️ Meses en Pilotear: cripto = BTC desde 2014, acciones = S&P 500 desde 1985). Solo de 4h a semanal. */
+function drawMesFondo(ctx,X,from,to,paneW,mainH){if(typeof mesStats!=='function'||!['4h','8h','12h','1d','1w'].includes(tf))return;
+  const S=mesStats(mode==='a'?'a':'c'),N=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'],G=[];
+  for(let i=Math.max(0,from);i<to&&i<candles.length;i++){const d=new Date(candles[i].time*1000),k=d.getUTCFullYear()*12+d.getUTCMonth();const g=G[G.length-1];if(g&&g.k===k)g.b=i;else G.push({k,m:d.getUTCMonth(),a:i,b:i});}
+  const bw=Math.abs((X(1)??0)-(X(0)??0))||4,yb=mainH-30;
+  ctx.font='700 10px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const g of G){const xa=X(g.a),xb=X(g.b);if(xa==null||xb==null)continue;const x0=xa-bw/2,x1=xb+bw/2,cl=S[g.m].cl,col=cl==='v'?'32,178,108':cl==='r'?'239,69,74':'200,200,200';
+    ctx.fillStyle=`rgba(${col},${cl==='b'?.28:.7})`;ctx.fillRect(x0+1,yb,Math.max(1,x1-x0-2),6);
+    if(x1-x0>30){ctx.fillStyle=`rgba(${col},${cl==='b'?.5:.9})`;ctx.fillText(N[g.m],(Math.max(x0,0)+Math.min(x1,paneW))/2,yb-9);}}}
 function drawInd(ctx,w,h){
   if(!active.size||!candles.length) return;
   const ts=chart.timeScale(),paneH=h-ts.height(),paneW=w-series.priceScale().width();
@@ -1786,6 +1796,7 @@ function drawInd(ctx,w,h){
 
   if(mode!=='a'&&active.has('liq')&&liqDirty&&performance.now()-liqLast>1500)computeLiq();
   ctx.save();ctx.beginPath();ctx.rect(0,0,paneW,mainH);ctx.clip();
+  try{drawMesFondo(ctx,X,from,to,paneW,mainH);}catch(e){}
   if(active.has('liq'))(mode==='a'?drawStkLiq:drawLiq)(ctx,{paneW,mainH,X,Y,from,to:Math.min(candles.length-1,Math.ceil(r.to)+2),dpr:devicePixelRatio||1});
 
   if(SM&&active.has('ichimoku')&&C.ichi){const I=C.ichi;band(I.a,I.b,'rgba(138,144,156,.10)','rgba(138,144,156,.10)');polyS(I.t,SM.ichimoku,1.4);polyS(I.k,SM.ichimoku,1.4,[4,3]);}
