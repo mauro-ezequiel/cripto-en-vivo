@@ -1103,7 +1103,7 @@ const MODES = {
     desc: 'De 1 minuto a 1 mes: scalping, intradía y operaciones de días',
     info: ['Temporalidad inicial: 4H · de 1m a 30m usa los ajustes de SHOOTER (RSI 7, EMA 9/21, VWAP, Bollinger)', 'Mapa de liquidaciones (Binance, Bybit, OKX)', 'Supertrend, EMA 21/50/200, RSI 14, ADX, CVD, Perfil de volumen, Fibonacci', 'Termómetro de tendencia 1–100 con manos grandes, funding y flujo'],
     tf: '4h', bars: 200,
-    inds: ['iav','liq','sop','esc','cap','trend','canal','supertrend','ema','vprofile','fib','smc','div','rsi','adx','cvd','kon','fig']
+    inds: ['iav','liq','sop','esc','cap','trend','canal','supertrend','psar','ema','vprofile','fib','smc','div','rsi','adx','cvd','kon','fig']
   },
   x: {
     name: 'SHOOTER', tag: '',
@@ -1117,16 +1117,16 @@ const MODES = {
     desc: 'Como TRADING, pero con tus propios ajustes de indicadores',
     info: ['Parte de los valores de TRADING (4H)', 'Cambia colores, medidas y grosor de línea de cada indicador', 'El termómetro y las señales se recalculan con tus ajustes', 'Señales sin calibrar: NO RECOMENDABLE'],
     tf: '4h', bars: 200,
-    inds: ['liq','sop','esc','cap','trend','canal','supertrend','ema','bollinger','ichimoku','vwap','vprofile','fib','smc','div','rsi','adx','stochrsi','cvd','kon'],
-    def: ['liq','cap','trend','canal','supertrend','ema','vprofile','fib','rsi','adx','cvd','kon']
+    inds: ['liq','sop','esc','cap','trend','canal','supertrend','psar','ema','bollinger','ichimoku','vwap','vprofile','fib','smc','div','rsi','adx','stochrsi','cvd','kon'],
+    def: ['liq','cap','trend','canal','supertrend','psar','ema','vprofile','fib','rsi','adx','cvd','kon']
   },
   a: {
     name: 'ACCIONES', tag: 'NYSE + NASDAQ + BYMA',
     desc: 'Acciones de EE. UU. con CEDEAR (NYSE y NASDAQ), en dólares. Las señales salen solo de NYSE, donde la regla se probó',
     info: ['Velas de 1 h, 2 h y 4 h (60 días) y diarias, semanales y mensuales', 'Zonas de liquidez: stops acumulados y muros de opciones', 'Termómetro con amplitud del mercado, volumen, opciones y noticias', 'Señales (velas diarias): rebote tras caída de 6 meses y ruptura de máximos de 20 días con volumen, solo con el S&P 500 sobre su media de 200 días', 'Simulación: 500 USD con apalancamiento según la acción (tocar el stop cuesta ~40 % del margen, tope × 20), stop 2,5 × ATR diario, objetivos 3 / 6 / 9 × stop'],
     tf: '1d', bars: 160,
-    inds: ['liq','sop','trend','canal','supertrend','ema','bollinger','vprofile','fib','smc','div','rsi','adx','cvd','kon','fig'],
-    def: ['liq','trend','canal','supertrend','ema','vprofile','rsi','adx','cvd','kon']
+    inds: ['liq','sop','trend','canal','supertrend','psar','ema','bollinger','vprofile','fib','smc','div','rsi','adx','cvd','kon','fig'],
+    def: ['liq','trend','canal','supertrend','psar','ema','vprofile','rsi','adx','cvd','kon']
   }
 };
 /* octubre 2026 · TRADING X: señales aparte de TRADING (las manda el bot 24 h). Mismas entradas que TRADING, objetivos más cerca (0,4 × stop)
@@ -1139,7 +1139,7 @@ MODES.tx=Object.assign({},MODES.medio,{name:'TRADING X',tag:'Más aciertos',desc
    esas dos franjas de temporalidades se pintan de verde o rojo según cómo le vienen yendo sus operaciones. */
 MODES.ia=Object.assign({},MODES.medio,{name:'GRÁFICO IA',tag:'Como lo ve la IA',desc:'El mismo gráfico pensado por la IA: sus indicadores, sus medidas y su lectura',
   info:['De 1m a 30m piensa como SHOOTER; de 1h a 1M como TRADING','Prende los indicadores que más pesan en su modelo y muestra el peso','Franjas de temporalidad en verde o rojo según le van sus operaciones','Visión de la IA: sus operaciones y si entraría ahora'],
-  inds:['iav','ema','rsi','supertrend','bollinger','adx','cvd','vprofile','fig','macd','canal','kon','liq','esc','sop','trend']});
+  inds:['iav','ema','rsi','supertrend','psar','bollinger','adx','cvd','vprofile','fig','macd','canal','kon','liq','esc','sop','trend']});
 let mode = 'medio';
 let tickers = {}, symbol = 'BTCUSDT', tf = MODES[mode].tf, tool = 'cursor';
 let klineWs, candles = [], loadingMore = false, noMore = false, WSRE = 0;
@@ -1213,7 +1213,7 @@ const PRM={medio:{rsi:14,st:[10,3],ema:[21,50,200],bb:2},a:{rsi:14,st:[10,3],ema
   get tx(){return PRM.medio;},
   get ia(){return typeof iavFam==='function'&&iavFam()==='sh'?{rsi:7,st:[10,3],ema:[9,21],bb:2,bbp:20,macd:[12,26,9],adx:14}:{rsi:14,st:[10,3],ema:[21,50,200],bb:2,bbp:20,macd:[12,26,9],adx:14};},
   get p(){const u=CU;return {rsi:u.rsi.len[0],st:[u.supertrend.len[0],u.supertrend.mult],ema:u.ema.len,bb:u.bollinger.mult,bbp:u.bollinger.len[0],macd:u.macd.len,adx:u.adx.len[0],ichi:u.ichimoku.len,srsi:u.stochrsi.len};}};
-function setNames(){const pr=PRM[mode];IND.rsi.name=`RSI (${pr.rsi})`;IND.supertrend.name=`Supertrend (${pr.st.join(',')})`;IND.ema.name=`EMA ${pr.ema.join(' / ')}`;IND.bollinger.name=`Bollinger (${pr.bbp||20},${pr.bb})`;
+function setNames(){const pr=PRM[mode];IND.rsi.name=`RSI (${pr.rsi})`;IND.supertrend.name=`Supertrend (${pr.st.join(',')})`;{const q=psarCfg();IND.psar.name=`Parabólico SAR (${String(q[0]).replace('.',',')} · ${String(q[1]).replace('.',',')})`;}IND.ema.name=`EMA ${pr.ema.join(' / ')}`;IND.bollinger.name=`Bollinger (${pr.bbp||20},${pr.bb})`;
   IND.macd.name=`MACD (${(pr.macd||[12,26,9]).join(',')})`;IND.adx.name=`ADX / DMI (${pr.adx||14})`;IND.stochrsi.name=`Stoch RSI (${(pr.srsi||[14,14,3,3]).join(',')})`;IND.ichimoku.name=pr.ichi?`Ichimoku (${pr.ichi.join(',')})`:'Ichimoku';
   IND.cvd.name=mode==='a'?'Acumulación / Distribución':'CVD del día (flujo de órdenes)';IND.liq.name=mode==='a'?'Zonas de liquidez (stops y opciones)':'Zonas de liquidación';
   if(typeof applyCuStyles==='function')applyCuStyles();}
@@ -1226,6 +1226,7 @@ const IND = {
   cvd:       {name:'CVD del día (flujo de órdenes)',color:'#ffd166', pane:true},
   ichimoku:  {name:'Ichimoku',            color:'#20b26c', pane:false},
   supertrend:{name:'Supertrend (10,3)',   color:'#f7c548', pane:false},
+  psar:      {name:'Parabólico SAR',      color:'#f7c548', pane:false},
   bollinger: {name:'Bollinger (20,2)',    color:'#42a5f5', pane:false},
   vprofile:  {name:'Perfil de volumen',   color:'#ff9800', pane:false},
   sop:       {name:'Soportes y resistencias fuertes', color:'#00bcd4', pane:false},
@@ -1303,6 +1304,20 @@ function calcADX(p=14){const n=candles.length,pdm=[0],mdm=[0];
   const adx=Array(n).fill(null);let s=0,c=0,prev=null;
   for(let i=0;i<n;i++){if(dx[i]==null)continue;if(prev===null){s+=dx[i];c++;if(c===p){prev=s/p;adx[i]=prev;}}else{prev=(prev*(p-1)+dx[i])/p;adx[i]=prev;}}
   return {adx,pdi,mdi};}
+/* PARABÓLICO SAR (diciembre 2026). Configuración por temporalidad elegida con 10 monedas grandes de Binance: se eligió con el 70 % más viejo
+   de los datos y se comprobó en el 30 % más nuevo (sistema que se da vuelta al cruzar el SAR, 0,1 % de costo por vuelta).
+   [inicio y paso del factor, tope]. De 1m a 30m ninguna configuración ganó: la lenta es la que menos pierde (menos vueltas falsas).
+   1h y 1S: la clásica 0,02 / 0,2 fue la mejor en la prueba. 2h, 4h y 1D: la lenta 0,005 con tope bajo (en 1D ganó en 8 de 10 monedas).
+   12h: 0,02 con tope 0,05. 8h y 1M no se probaron: usan la de 4h y la de 1S. */
+const PSAR_TF={'1m':[.005,.05],'3m':[.005,.05],'5m':[.005,.05],'15m':[.005,.05],'30m':[.005,.05],'1h':[.02,.2],'2h':[.005,.1],'4h':[.005,.05],'8h':[.005,.05],'12h':[.02,.05],'1d':[.005,.05],'1w':[.02,.2],'1M':[.02,.2]};
+const psarCfg=()=>PSAR_TF[tf]||[.02,.2];
+function calcPSAR(st,mx){const n=candles.length,ps=Array(n).fill(null),dir=Array(n).fill(null);if(n<3)return {ps,dir};const B=candles;
+  let u=B[1].close>=B[0].close,ep=u?Math.max(B[0].high,B[1].high):Math.min(B[0].low,B[1].low),s=u?Math.min(B[0].low,B[1].low):Math.max(B[0].high,B[1].high),af=st;
+  for(let i=2;i<n;i++){let ns=s+af*(ep-s);const b=B[i];
+    if(u){ns=Math.min(ns,B[i-1].low,B[i-2].low);if(b.low<ns){u=false;ns=ep;ep=b.low;af=st;}else if(b.high>ep){ep=b.high;af=Math.min(mx,af+st);}}
+    else{ns=Math.max(ns,B[i-1].high,B[i-2].high);if(b.high>ns){u=true;ns=ep;ep=b.high;af=st;}else if(b.low<ep){ep=b.low;af=Math.min(mx,af+st);}}
+    s=ns;ps[i]=s;dir[i]=u?1:-1;}
+  return {ps,dir};}
 function calcST(p=10,m=3){const n=candles.length,atr=wilder(trArr(),p),st=Array(n).fill(null),dir=Array(n).fill(null);
   let fu=null,fl=null,d=1;
   for(let i=0;i<n;i++){if(atr[i]==null)continue;const b=candles[i],hl=(b.high+b.low)/2,ub=hl+m*atr[i],lb=hl-m*atr[i];
@@ -1352,7 +1367,7 @@ function drawSop(ctx,X,Y,paneW){const S=C.sop;if(!S||!S.lv)return;const xr=paneW
    Supertrend según su dirección · Bollinger y VWAP: tocando la banda de abajo (barato) o la de arriba (caro) · Ichimoku: precio sobre o bajo la nube. */
 var SEMF=false;try{SEMF=localStorage.getItem('cv_sem')==='1';}catch(e){}
 const SEM_C={1:'#26c75a','-1':'#ef3b3b',0:'#8a909c'},semC=v=>SEM_C[v||0],semA=(v,a)=>v===1?`rgba(38,199,90,${a})`:v===-1?`rgba(239,59,59,${a})`:`rgba(138,144,156,${a})`;
-const SEM_N={sop:'Soportes',rsi:'RSI',stochrsi:'Stoch RSI',macd:'MACD',adx:'ADX',kon:'Konkorde',cvd:'CVD',ema:'EMA',supertrend:'Supertrend',bollinger:'Bollinger',vwap:'VWAP',ichimoku:'Ichimoku'};
+const SEM_N={sop:'Soportes',rsi:'RSI',stochrsi:'Stoch RSI',macd:'MACD',adx:'ADX',kon:'Konkorde',cvd:'CVD',ema:'EMA',supertrend:'Supertrend',psar:'Parabólico SAR',bollinger:'Bollinger',vwap:'VWAP',ichimoku:'Ichimoku'};
 var SEMS={};
 function semCalc(){const n=candles.length,cl=closes(),S={},pr=PRM[mode];if(n<30){SEMS={};return;}
   const g=k=>(C[k]!==undefined&&C[k]!==null);
@@ -1394,6 +1409,7 @@ function calcInd(full){
   if(active.has('kon')) C.kon=calcKon();
   if(active.has('adx')) C.adx=calcADX(PRM[mode].adx||14);
   if(active.has('supertrend')) C.st=calcST(...PRM[mode].st);
+  if(active.has('psar')){const q=psarCfg();C.psar=calcPSAR(...q);IND.psar.name=`Parabólico SAR (${String(q[0]).replace('.',',')} · ${String(q[1]).replace('.',',')})`;}
   if(active.has('ichimoku')) C.ichi=calcIchi(...(PRM[mode].ichi||[]));
   if(active.has('bollinger')){const [m,s]=smaStd(closes(),PRM[mode].bbp||20);const kb=PRM[mode].bb;C.bb={m,u:m.map((x,i)=>x==null?null:x+kb*s[i]),l:m.map((x,i)=>x==null?null:x-kb*s[i])};}
   if(active.has('ema')){const cl=closes();const pe=PRM[mode].ema;C.ema={f:emaArr(cl,pe[0]),s:emaArr(cl,pe[1]),t:pe[2]?emaArr(cl,pe[2]):null};}
@@ -1462,6 +1478,7 @@ function signals(){
     if(a!=null&&b!=null){const top=Math.max(a,b),bot=Math.min(a,b),base=c>top?1:c<bot?-1:0,tk=t!=null&&k!=null?(t>k?.3:-.3):0;
       add('ichimoku',base*.75+tk,c>top?'precio sobre la nube':c<bot?'precio bajo la nube':'precio dentro de la nube');}}
   if(active.has('supertrend')&&C.st){const d=C.st.dir[i];add('supertrend',d,d===1?'alcista':'bajista');}
+  if(active.has('psar')&&C.psar){const d=C.psar.dir[i];if(d!=null)add('psar',d,d===1?'puntos abajo: alcista':'puntos arriba: bajista');}
   if(active.has('bollinger')&&C.bb){const m=C.bb.m[i],u=C.bb.u[i];if(m!=null)add('bollinger',(c-m)/((u-m)||1),c>u?'sobre banda sup.':c<C.bb.l[i]?'bajo banda inf.':c>m?'sobre la media':'bajo la media');}
   if(active.has('vprofile')&&lastPOC!=null)add('vprofile',clamp((c/lastPOC-1)*25),(c>lastPOC?'sobre':'bajo')+' POC '+fp(lastPOC));
   if(active.has('smc')&&C.smc){const inz=[...C.smc.F,...C.smc.O].filter(z=>c>=z.bot*.998&&c<=z.top*1.002);if(inz.length){const d=inz.reduce((a,z)=>a+z.d,0);add('smc',clamp(d*.6),d>0?'precio en una zona de compra (FVG / order block)':d<0?'precio en una zona de venta (FVG / order block)':'zonas de compra y venta juntas');}}
@@ -1780,6 +1797,10 @@ function drawInd(ctx,w,h){
   else if(active.has('ema')&&C.ema){poly(C.ema.f,...sty('ema',0,'#4dd0e1',1.6));poly(C.ema.s,...sty('ema',1,'#ab47bc',1.6));if(C.ema.t)poly(C.ema.t,...sty('ema',2,'#ffb74d',2));}
   if(active.has('canal')&&C.canal)drawCanal(ctx,X,Y,from,to);
   if(active.has('trend')&&C.trend)drawTrend(ctx,X,Y,from,to);
+  if(active.has('psar')&&C.psar){const {ps,dir}=C.psar;const cu=SM?SEM_C[1]:'#20b26c',cd=SM?SEM_C[-1]:'#ef454a';
+    const xa=X(Math.max(from,2)),xb=X(Math.max(from,2)+1),rr=xa!=null&&xb!=null?Math.max(1,Math.min(2.2,Math.abs(xb-xa)*.38)):2.2; // con mucho zoom afuera los puntos se achican para no pegarse
+    for(let i=Math.max(from,2);i<to&&i<ps.length;i++){if(ps[i]==null)continue;const x=X(i),y=Y(ps[i]);if(x==null||y==null)continue;
+      const fl=dir[i]!==dir[i-1];ctx.fillStyle=dir[i]===1?cu:cd;ctx.beginPath();ctx.arc(x,y,fl?Math.max(3,rr*1.6):rr,0,7);ctx.fill();}}
   if(active.has('supertrend')&&C.st){const {st,dir}=C.st;let [su,sW]=sty('supertrend',0,'#20b26c',2),[sd]=sty('supertrend',1,'#ef454a',2);if(SM){su=SEM_C[1];sd=SEM_C[-1];}ctx.lineWidth=sW;
     for(let i=Math.max(from,1);i<to&&i<st.length;i++){if(st[i]==null||st[i-1]==null||dir[i]!==dir[i-1])continue;
       const x1=X(i-1),x2=X(i);if(x1==null||x2==null)continue;ctx.strokeStyle=dir[i]===1?su:sd;
@@ -7047,6 +7068,7 @@ const TL={ // lecciones: t título, g grupo, b qué es, h cómo usarlo para entr
  chart:{g:'Gráfico',t:'📈 Gráfico, temporalidades y herramientas',b:'Arriba elegís el modo y la temporalidad. Con <b>Regla</b> medís distancias y %, con <b>Línea</b> marcás precios (soportes, resistencias, tu entrada), <b>Borrar</b> quita la línea que tocás después y <b>LOG</b> pone la escala logarítmica.',h:['Marcá con Línea los máximos y mínimos recientes: son tus soportes y resistencias.','Entrá cerca de un soporte en long (o de una resistencia en short) y poné el stop un poco más allá.','Con la Regla medí si el objetivo está al menos tan lejos como el stop.'],x:['q_tf']},
  canal:{g:'Indicadores',t:'📐 Canal de tendencia',ind:'canal',b:'Dibuja solo un canal con techo y piso sobre el tramo actual: alcista (verde), bajista (rojo) o lateral (gris). ▲ verde = rebote en el piso, ▼ rojo = rebote en el techo, ○ amarillo = falsa ruptura (salió y volvió a entrar), ✕ = ruptura (dos cierres afuera): ahí empieza un canal nuevo.',h:['En un canal alcista, los rebotes en el piso son las zonas más sanas para comprar; en uno bajista, los del techo para vender.','Una ruptura con volumen suele cambiar la tendencia; si vuelve a entrar en 3 velas fue falsa.','Todavía no está probado con el historial: usalo para leer el gráfico, no como señal.']},
  trend:{g:'Indicadores',t:'📏 Línea de tendencia',ind:'trend',b:'Une los mínimos (tendencia alcista) o los máximos (bajista) usando todos los datos. Mientras el precio la respete, la tendencia sigue sana.',h:['En tendencia alcista, los toques a la línea son zonas para comprar.','Si el precio la rompe con fuerza y volumen, la tendencia puede estar terminando: no compres más.'],x:['q_trend']},
+ psar:{g:'Indicadores',t:'⚫ Parabólico SAR',ind:'psar',b:'Puntos <b>debajo</b> del precio cuando la tendencia es alcista y <b>encima</b> cuando es bajista. Cuando el precio los toca, se dan vuelta (punto más grande). La configuración cambia sola según la temporalidad: es la que mejor resultado dio en 10 monedas grandes de Binance.',h:['En 1D, 4h y 2h usa una configuración lenta (0,005 con tope 0,05 o 0,1): menos vueltas falsas. En 1D ganó en 8 de 10 monedas en la prueba.','De 1m a 30m ninguna configuración ganó sola después de comisiones: usalo solo como stop que se va moviendo, no para entrar.','En 1h y semanal funciona mejor la clásica (0,02 / 0,2).','Como cualquier indicador de tendencia, en rango da vueltas falsas: combinalo con ADX.']},
  supertrend:{g:'Indicadores',t:'🟩 Supertrend',ind:'supertrend',b:'Línea que va <b>debajo</b> del precio cuando la tendencia es alcista y <b>encima</b> cuando es bajista. Cambia de lado cuando la tendencia se da vuelta.',h:['Usalo como filtro: solo long con Supertrend alcista, solo short con bajista.','La línea sirve como stop dinámico.','En mercados de rango da muchas señales falsas: combinalo con ADX.'],x:['e4','q_st']},
  ema:{g:'Indicadores',t:'〰️ Medias móviles (EMA)',ind:'ema',b:'Promedian el precio dando más peso a lo reciente. Las rápidas (9, 21) sobre las lentas (50, 200) = alcista. El precio sobre la EMA 200 = mercado alcista de fondo.',h:['En tendencia alcista, los retrocesos a la EMA 21 o 50 son zonas de entrada.','Cruce de la rápida sobre la lenta = posible inicio de tendencia (llega tarde, pero confirma).','Es la base de la regla de TRADING: EMA 21 > 50 y precio > EMA 200.'],x:['e5','q_ema']},
  bollinger:{g:'Indicadores',t:'🎚 Bandas de Bollinger',ind:'bollinger',b:'Media de 20 velas ± 2 desvíos. Contienen la mayor parte del movimiento. Bandas muy juntas = poca volatilidad (suele venir un movimiento fuerte).',h:['En tendencia alcista, un toque a la banda inferior es una oportunidad de compra (y al revés en bajista).','Ojo: en tendencias fuertes el precio "camina" por la banda; no shortees solo porque tocó la superior.','Es la base de SHOOTER: cierre fuera de la banda con RSI extremo y tendencia a favor.'],x:['e7','q_bb']},
