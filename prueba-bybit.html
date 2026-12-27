@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prueba Bybit</title>
+<style>body{background:#0b0e11;color:#eaecef;font:16px system-ui;padding:16px}b{color:#f0b90b}.ok{color:#20b26c}.no{color:#ef454a}li{margin:6px 0}</style></head><body>
+<h2>Prueba: ¿la página puede leer Bybit desde tu celular?</h2><ul id="r"><li>Probando…</li></ul>
+<script>
+/* Página de diagnóstico (diciembre 2026): Bybit bloquea los servidores de prueba (EE. UU.), así que esto se abre desde el celular para ver
+   si la API pública de Bybit deja que una página web lea sus datos. No manda nada a ningún lado. */
+const R=document.getElementById('r'),L=[];const add=(ok,t)=>{L.push(`<li class="${ok?'ok':'no'}">${ok?'✅':'❌'} ${t}</li>`);R.innerHTML=L.join('');};
+(async()=>{
+  try{const j=await (await fetch('https://api.bybit.com/v5/market/instruments-info?category=linear&symbolType=stock&limit=1000')).json();const n=j.result.list.length;add(true,`Lista de acciones: <b>${n}</b> (ej: ${j.result.list.slice(0,6).map(x=>x.symbol).join(', ')})`);}catch(e){add(false,'Lista de acciones: '+e.message);}
+  try{const j=await (await fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=NVDAUSDT&interval=240&limit=5')).json();add(true,'Velas de NVDA: '+j.result.list.length+' (último cierre '+j.result.list[0][4]+')');}catch(e){add(false,'Velas: '+e.message);}
+  try{const w=new WebSocket('wss://stream.bybit.com/v5/public/linear');const t=setTimeout(()=>{add(false,'Precio en vivo: sin respuesta en 10 s');try{w.close()}catch(_){}},10000);
+    w.onopen=()=>w.send(JSON.stringify({op:'subscribe',args:['tickers.NVDAUSDT']}));w.onmessage=e=>{const d=JSON.parse(e.data);if(d.topic){clearTimeout(t);add(true,'Precio en vivo: funciona');w.close();}};w.onerror=()=>{clearTimeout(t);add(false,'Precio en vivo: error de conexión');};}catch(e){add(false,'Precio en vivo: '+e.message);}
+})();
+</script></body></html>
