@@ -881,7 +881,7 @@ input,select,textarea{border-radius:12px}
     </div>
     <div class="torm" id="tormBar" hidden></div>
     <div class="vbar-w"><div class="vbar" id="vbar"><span class="mut">Buscando monedas muy caras o baratas…</span></div><button type="button" class="i-btn" data-i="vbarInfo" title="Qué es esta barra">i</button></div><div class="i-box" id="vbarInfo" data-i="vbarInfo" style="margin:0 12px 8px" hidden></div>
-    <div class="ltabs" id="ltabs"><button class="on" data-f="all">Todas</button><button data-f="fav">★ Favoritas</button></div>
+    <div class="ltabs" id="ltabs"><button class="on" data-f="all">Todas</button><button data-f="fav">★ Favoritas</button><button data-f="by" title="Perpetuos de acciones y ETF de Bybit (24 h, en USDT)">📈 Bybit</button></div>
     <div class="head" id="lhead"><span>Par</span><span>Precio</span><span>24h</span></div>
     <div id="list"></div>
   </aside>
@@ -1096,6 +1096,49 @@ const API = 'https://api.binance.com/api/v3';
 const WS = 'wss://stream.binance.com:9443';
 /* monedas que solo existen en futuros perpetuos de Binance (no en spot): sus velas y precios vienen de la API de futuros */
 const KLU=s=>{const t=typeof tickers!=='undefined'&&tickers[s];return t&&t.fut?'https://fapi.binance.com/fapi/v1/klines':API+'/klines';};
+/* ---------- ACCIONES DE BYBIT (diciembre 2026) ----------
+   Los perpetuos de acciones y ETF de Bybit (USDT, 24 h) entran como un par más, con la terminación ".BY" (ej. NVDAUSDT.BY).
+   Para no tocar todo lo que ya pide velas a Binance: cualquier pedido de velas de un par .BY se traduce a la API de Bybit
+   (/v5/market/kline) y vuelve con el mismo formato que Binance; la conexión en vivo se traduce igual (stream.bybit.com).
+   El resto de datos de Binance (libro de órdenes, financiamiento, liquidaciones) no existen para estos pares y se omiten. */
+const BYAPI='https://api.bybit.com',isBy=s=>typeof s==='string'&&s.endsWith('.BY'),byRaw=s=>s.replace(/\.BY$/,'');
+const BY_IV={'1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','2h':'120','4h':'240','6h':'360','12h':'720','1d':'D','1w':'W','1M':'M'},BY_AG={'8h':['240',2],'3d':['D',3]};
+const BY_MS={'1':6e4,'3':18e4,'5':3e5,'15':9e5,'30':18e5,'60':36e5,'120':72e5,'240':144e5,'360':216e5,'720':432e5,'D':864e5,'W':6048e5,'M':2592e6};
+async function byKlines(sym,iv,limit,start,end){const [bi,k]=BY_IV[iv]?[BY_IV[iv],1]:(BY_AG[iv]||['240',1]);let n=Math.min(1000,(+limit||500)*k);
+  let u=`${BYAPI}/v5/market/kline?category=linear&symbol=${byRaw(sym)}&interval=${bi}&limit=${n}`;if(end)u+=`&end=${end}`;if(start)u+=`&start=${start}`;
+  const r=await _fetch0(u),j=await r.json();if(!j||j.retCode!==0||!j.result)throw new Error('Bybit '+(j&&j.retMsg||r.status));
+  const ms=BY_MS[bi];let L=j.result.list.map(x=>{const t=+x[0],v=+x[5],q=+x[6];return [t,x[1],x[2],x[3],x[4],String(v),t+ms-1,String(q),0,String(v/2),String(q/2),'0'];}).sort((a,b)=>a[0]-b[0]);
+  if(k>1){const W=iv==='8h'?288e5:3*864e5,G=[];for(const b of L){const t=Math.floor(b[0]/W)*W,g=G[G.length-1];if(g&&g[0]===t){g[2]=String(Math.max(+g[2],+b[2]));g[3]=String(Math.min(+g[3],+b[3]));g[4]=b[4];g[5]=String(+g[5]+ +b[5]);g[7]=String(+g[7]+ +b[7]);g[9]=String(+g[9]+ +b[9]);g[6]=t+W-1;}else G.push([t,b[1],b[2],b[3],b[4],b[5],t+W-1,b[7],0,b[9],b[10],'0']);}L=G;}
+  return L;}
+const _fetch0=window.fetch.bind(window);
+window.fetch=function(u,o){try{const url=typeof u==='string'?u:(u&&u.url)||'';if(url.includes('.BY')){const U=new URL(url),sy=U.searchParams.get('symbol')||'';
+    if(isBy(sy)){if(/\/klines$/.test(U.pathname)){return byKlines(sy,U.searchParams.get('interval')||'4h',U.searchParams.get('limit'),U.searchParams.get('startTime'),U.searchParams.get('endTime')).then(L=>new Response(JSON.stringify(L),{status:200,headers:{'content-type':'application/json'}}));}
+      return Promise.resolve(new Response('{"msg":"no disponible para acciones de Bybit"}',{status:404}));}}}catch(e){}
+  return _fetch0(u,o);};
+/* conexión en vivo: una "falsa" WebSocket de Binance que por dentro escucha a Bybit y entrega los mensajes como los de Binance */
+const _WS0=window.WebSocket;
+function ByKlineWS(url){const m=/\/([a-z0-9]+usdt)\.by@kline_([0-9a-zA-Z]+)/.exec(url),self=this;this.readyState=0;this.url=url;
+  if(!m||!BY_IV[m[2]]){setTimeout(()=>{self.readyState=1;self.onopen&&self.onopen({});},0);this.send=()=>{};this.close=()=>{self.readyState=3;};return;} /* 8h y 3d: solo historial, sin vivo */
+  const sym=m[1].toUpperCase(),iv=BY_IV[m[2]],w=new _WS0('wss://stream.bybit.com/v5/public/linear');let pg=null;
+  w.onopen=()=>{self.readyState=1;w.send(JSON.stringify({op:'subscribe',args:[`kline.${iv}.${sym}`]}));pg=setInterval(()=>{try{w.send('{"op":"ping"}')}catch(e){}},20000);self.onopen&&self.onopen({});};
+  w.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(_){return;}if(!d.topic||!Array.isArray(d.data))return;
+    for(const k of d.data){const ev={data:JSON.stringify({e:'kline',s:sym+'.BY',k:{t:+k.start,T:+k.end,s:sym+'.BY',i:m[2],o:k.open,h:k.high,l:k.low,c:k.close,v:k.volume,V:String(+k.volume/2),q:k.turnover,x:!!k.confirm}})};self.onmessage&&self.onmessage(ev);}};
+  w.onclose=ev=>{clearInterval(pg);self.readyState=3;self.onclose&&self.onclose(ev);};w.onerror=ev=>{self.onerror&&self.onerror(ev);};
+  this.send=()=>{};this.close=()=>{clearInterval(pg);self.readyState=3;try{w.onclose=null;w.close();}catch(e){}};this.addEventListener=(t,f)=>{this['on'+t]=f;};this.removeEventListener=()=>{};}
+window.WebSocket=function(url,pr){if(typeof url==='string'&&/usdt\.by[@\/]/i.test(url)){if(/@kline_/.test(url))return new ByKlineWS(url);
+    const f={readyState:0,url,send(){},close(){f.readyState=3;},addEventListener(){},removeEventListener(){}};return f;} /* otros streams de Binance (libro, trades) no existen para estos pares */
+  return pr!==undefined?new _WS0(url,pr):new _WS0(url);};
+Object.assign(window.WebSocket,{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3});window.WebSocket.prototype=_WS0.prototype;
+/* lista y precios: instrumentos (acciones y ETF) una vez por sesión, precios cada 60 s con la página a la vista */
+var BYSET=null,BYT=0;
+async function loadBybit(){if(document.hidden&&BYSET)return;try{
+  if(!BYSET){const r=await Promise.all(['stock','ETF'].map(t=>_fetch0(`${BYAPI}/v5/market/instruments-info?category=linear&symbolType=${t}&limit=1000`).then(x=>x.json()).catch(()=>null)));
+    BYSET=new Map();r.forEach((j,k)=>{(j&&j.result&&j.result.list||[]).forEach(i=>{if(i.status==='Trading'&&/USDT$/.test(i.symbol))BYSET.set(i.symbol,{t:k?'ETF':'acción',b:i.baseCoin});});});if(!BYSET.size){BYSET=null;return;}}
+  const j=await (await _fetch0(`${BYAPI}/v5/market/tickers?category=linear`)).json();let add=false;
+  for(const x of (j&&j.result&&j.result.list)||[]){const i=BYSET.get(x.symbol);if(!i)continue;const k=x.symbol+'.BY';if(!tickers[k])add=true;
+    tickers[k]={s:k,n:(i.b||x.symbol.replace(/USDT$/,'')),c:+x.lastPrice,p:+x.price24hPcnt*100,h:+x.highPrice24h,l:+x.lowPrice24h,q:+x.turnover24h,fut:true,by:i.t};}
+  BYT=Date.now();if(add&&mode!=='a'||LISTF==='by')renderList();if(isBy(symbol))updateTop();}catch(e){}}
+
 const TFS = [['1m','1m'],['3m','3m'],['5m','5m'],['15m','15m'],['30m','30m'],['1h','1H'],['2h','2H'],['4h','4H'],['8h','8H'],['12h','12H'],['1d','1D'],['1w','1S'],['1M','1Mes']];
 const TZ = -new Date().getTimezoneOffset()*60;
 const $ = id => document.getElementById(id);
@@ -1981,7 +2024,7 @@ function snapUSD(s,price){
 
 async function loadFutures(){
   const sym=symbol,t=tf;
-  clearInterval(futTimer);closeLiqWs();
+  clearInterval(futTimer);closeLiqWs();if(isBy(sym)){FUT=null;LIQ=null;return;}
   FUT=null;LIQ=null;liqEvents=[];liqDirty=true;hmKey='';
   const f=await resolveFutSym(sym);
   if(sym!==symbol||t!==tf) return;
@@ -2775,7 +2818,7 @@ async function loadTickers(){
     d.filter(t=>t.symbol.endsWith('USDT')&&+t.quoteVolume>0&&!/(UP|DOWN|BULL|BEAR)USDT$/.test(t.symbol))
      .forEach(t=>tickers[t.symbol]={s:t.symbol,c:+t.lastPrice,p:+t.priceChangePercent,h:+t.highPrice,l:+t.lowPrice,q:+t.quoteVolume});
   }catch(e){$('list').innerHTML='<div style="padding:16px;color:var(--mut)">No se pudo conectar con Binance.</div>';return;}
-  renderList();updateTop();connectTickers();loadFutOnly();setInterval(loadFutOnly,15000);
+  renderList();updateTop();connectTickers();loadFutOnly();setInterval(loadFutOnly,15000);loadBybit();setInterval(loadBybit,6e4);
   setTimeout(tkSave,20000);setInterval(tkSave,5*6e4);
 }
 function tkSave(){try{const L=Object.values(tickers).filter(t=>!t.kind).sort((a,b)=>b.q-a.q).slice(0,700).map(t=>[t.s,t.c,t.p,t.h,t.l,Math.round(t.q),t.fut?1:0]);if(L.length>50)localStorage.setItem('cv_tk',JSON.stringify({t:Date.now(),d:L}));}catch(e){}}
@@ -2786,15 +2829,15 @@ async function loadFutOnly(){try{const d=await getJ('https://fapi.binance.com/fa
   if(add&&mode!=='a')renderList();}catch(e){}}
 function renderList(){
   const q=$('q').value.trim().toUpperCase();
-  let arr=Object.values(mode==='a'?STK:tickers).filter(t=>t.kind!=='ETF');
-  if(q) arr=arr.filter(t=>t.s.replace('USDT','').includes(q)).sort((a,b)=>(b.s.startsWith(q)-a.s.startsWith(q))||b.q-a.q);
+  let arr=LISTF==='by'?Object.values(tickers).filter(t=>t.by):Object.values(mode==='a'?STK:tickers).filter(t=>t.kind!=='ETF');
+  if(q) arr=arr.filter(t=>t.s.replace('USDT','').includes(q)||(t.n&&String(t.n).toUpperCase().includes(q))).sort((a,b)=>(b.s.startsWith(q)-a.s.startsWith(q))||b.q-a.q);
   else arr.sort((a,b)=>b.q-a.q);
   if(favOnly) arr=arr.filter(t=>favs.has(t.s));
   LISTALL=arr.length;arr=arr.slice(0,q?Math.min(400,LISTN):LISTN);
   const rf=favOnly&&typeof lstRsi==='function',rtf=(typeof LSTTF!=='undefined'&&LSTTF.fav)||'1d';$('list').classList.toggle('wr',rf);$('lhead').classList.toggle('wr',rf);
   $('lhead').innerHTML=`<span>Par</span><span>Precio</span><span>24h</span>${rf?`<span>RSI ${rtf==='1w'?'1 sem':rtf}</span>`:''}`;
   $('list').innerHTML=arr.map(t=>`<div class="row${t.s===symbol?' active':''}" data-s="${t.s}">
-    <span><i class="star${favs.has(t.s)?' on':''}" data-star="${t.s}" title="Favorita">★</i>${icoHTML(t.s)}<b>${t.n||t.s.replace('USDT','')}</b>${nomDe(t.s)?`<em class="row-nm">${esc(nomDe(t.s))}</em>`:''}<small>${t.kind?' '+(t.ex||'NYSE')+(t.kind==='BONO'?' bono':t.kind==='LETRA'?' letra':t.kind==='ON'?' ON':''):t.fut?'/USDT · perp':'/USDT'}</small></span>
+    <span><i class="star${favs.has(t.s)?' on':''}" data-star="${t.s}" title="Favorita">★</i>${icoHTML(t.s)}<b>${t.n||t.s.replace('USDT','')}</b>${nomDe(t.s)?`<em class="row-nm">${esc(nomDe(t.s))}</em>`:''}<small>${t.kind?' '+(t.ex||'NYSE')+(t.kind==='BONO'?' bono':t.kind==='LETRA'?' letra':t.kind==='ON'?' ON':''):t.by?' · Bybit '+(t.by==='ETF'?'ETF':'acción'):t.fut?'/USDT · perp':'/USDT'}</small></span>
     <span data-c>${fp(t.c,t.s)}</span><span data-p class="${t.p>=0?'up':'dn'}">${fpct(t.p)}</span>${rf?(v=>v==null?'<span class="rsx xs mut">…</span>':`<span class="rsx xs" style="background:${rsiColor(v)}" title="RSI 14 de ${rtf} (se cambia en el menú ☰ › Mis listas › Favoritos)">${Math.round(v)}</span>`)(lstRsi(t.s,rtf)):''}</div>`).join('')
     ||`<div style="padding:16px;color:var(--mut)">${favOnly?'Toca la ★ de una moneda para agregarla a tus favoritas.':'Sin resultados'}</div>`;
   ROWS=new Map();for(const r of $('list').children)if(r.dataset.s)ROWS.set(r.dataset.s,r);
@@ -2823,14 +2866,14 @@ $('q').oninput=()=>{
 };
 $('q').onkeydown=e=>{if(e.key==='Enter'){const r=$('list').querySelector('.row');if(r)select(r.dataset.s);}};
 $('list').onclick=e=>{const st=e.target.closest('[data-star]');if(st){const s=st.dataset.star;favs.has(s)?favs.delete(s):favs.add(s);saveFavs();renderList();return;}const r=e.target.closest('.row');if(r)select(r.dataset.s);};
-$('ltabs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;favOnly=b.dataset.f==='fav';[...$('ltabs').children].forEach(x=>x.classList.toggle('on',x===b));renderList();};
-function select(s){if(mode==='a')try{bxWant([s]);}catch(e){}
+$('ltabs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;favOnly=b.dataset.f==='fav';LISTF=b.dataset.f;if(LISTF==='by'&&!BYSET)loadBybit();[...$('ltabs').children].forEach(x=>x.classList.toggle('on',x===b));renderList();};
+function select(s){if(isBy(s)&&mode==='a'){LSYM.c=s;applyMode('medio');return;}if(mode==='a')try{bxWant([s]);}catch(e){}
   symbol=s;document.querySelectorAll('.row').forEach(r=>r.classList.toggle('active',r.dataset.s===s));
   updateTop();loadChart();try{icoHead();datShow();}catch(e){}
 }
 function updateTop(){
   const t=tickers[symbol];if(!t)return;
-  $('sym').textContent=t.kind?(t.n||symbol)+' · '+(t.ex||'NYSE')+(t.kind==='BONO'?' · bono':t.kind==='LETRA'?' · letra':t.kind==='ON'?' · obligación negociable':'')+' · '+(t.cur||'USD'):symbol.replace('USDT','')+(t.fut?'/USDT · futuros perpetuos':'/USDT');
+  $('sym').textContent=t.kind?(t.n||symbol)+' · '+(t.ex||'NYSE')+(t.kind==='BONO'?' · bono':t.kind==='LETRA'?' · letra':t.kind==='ON'?' · obligación negociable':'')+' · '+(t.cur||'USD'):(t.by?(t.n||symbol)+'/USDT · '+t.by+' · Bybit 24 h':symbol.replace('USDT','')+(t.fut?'/USDT · futuros perpetuos':'/USDT'));
   $('px').textContent=fp(t.c,symbol);$('px').className='px '+(t.p>=0?'up':'dn');
   {const e=$('pxCh');if(e){e.textContent=(t.p>=0?'▲ ':'▼ ')+fpct(t.p).replace(/^[+-]/,'');e.className='px-ch '+(t.p>=0?'up':'dn');e.title=t.kind?'Cambio del día':'Cambio en 24 h';}const n=$('symNm');if(n)n.textContent=nomDe(symbol)||'';}
   $('s-ch').textContent=fpct(t.p);$('s-ch').className=t.p>=0?'up':'dn';
@@ -2860,7 +2903,7 @@ $('liqSens').oninput=e=>{liqOpts.sens=+e.target.value;saveLiqOpts();hmKey='';};
 
 /* ---------- cuenta con Google y sincronización ---------- */
 const FIREBASE_CONFIG={apiKey:"AIzaSyCbK7FDwl1eZ27JdWbJrjK9nxcFhKFPchU",authDomain:"cripto-live.firebaseapp.com",projectId:"cripto-live",storageBucket:"cripto-live.firebasestorage.app",messagingSenderId:"285654931397",appId:"1:285654931397:web:67421ee243d02dba6e1dac"};
-let favs=new Set(),favOnly=false,fbUser=null,fbDb=null,cloudTimer=null,cloudReady=false;
+let LISTF='all';let favs=new Set(),favOnly=false,fbUser=null,fbDb=null,cloudTimer=null,cloudReady=false;
 try{favs=new Set(JSON.parse(localStorage.getItem('cv_favs')||'[]'))}catch(e){}
 function saveFavs(){try{localStorage.setItem('cv_favs',JSON.stringify([...favs]))}catch(e){}cloudSave();}
 function readLocalLines(){try{return JSON.parse(localStorage.getItem('cv_lines')||'{}')}catch(e){return {}}}
