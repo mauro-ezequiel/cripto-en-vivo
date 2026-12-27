@@ -1,0 +1,39 @@
+{
+ "https://api.bybit.com/v5/market/instruments-info?category=linear&symbolType=stock&limit=1000": {
+  "st": 403,
+  "cors": null,
+  "n": null,
+  "list": null,
+  "raw": "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+ },
+ "https://api.bybit.com/v5/market/instruments-info?category=linear&symbolType=ETF&limit=1000": {
+  "st": 403,
+  "cors": null,
+  "n": null,
+  "list": null,
+  "raw": "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+ },
+ "https://api.bytick.com/v5/market/instruments-info?category=linear&symbolType=stock&limit=1000": {
+  "st": 403,
+  "cors": null,
+  "n": null,
+  "list": null,
+  "raw": "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+ },
+ "https://api.bytick.com/v5/market/instruments-info?category=linear&symbolType=ETF&limit=1000": {
+  "st": 403,
+  "cors": null,
+  "n": null,
+  "list": null,
+  "raw": "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+ },
+ "kline": {
+  "st": 403,
+  "cors": null,
+  "body": "{\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+ },
+ "preflight": {
+  "st": 403,
+  "cors": null
+ }
+}
