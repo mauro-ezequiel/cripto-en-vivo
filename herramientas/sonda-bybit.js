@@ -1,0 +1,8 @@
+/* Sonda: acciones de Bybit (perpetuos TradFi) y si la API deja leer desde el navegador. Salida: sonda-bybit.json */
+const H = ['https://api.bybit.com', 'https://api.bytick.com'], out = {};
+(async () => { for (const h of H) for (const t of ['stock', 'ETF']) { const u = `${h}/v5/market/instruments-info?category=linear&symbolType=${t}&limit=1000`;
+    try { const r = await fetch(u, { headers: { Origin: 'https://mauro-ezequiel.github.io' } }), x = await r.text(); let L = null; try { L = JSON.parse(x).result.list.map(i => ({ s: i.symbol, b: i.baseCoin, st: i.status, t: i.symbolType, lt: i.launchTime })); } catch (e) {}
+      out[u] = { st: r.status, cors: r.headers.get('access-control-allow-origin'), n: L && L.length, list: L, raw: L ? undefined : x.slice(0, 400) }; } catch (e) { out[u] = { err: e.message }; } }
+  try { const r = await fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=NVDAUSDT&interval=240&limit=3', { headers: { Origin: 'https://mauro-ezequiel.github.io' } }); out.kline = { st: r.status, cors: r.headers.get('access-control-allow-origin'), body: (await r.text()).slice(0, 500) }; } catch (e) { out.kline = { err: e.message }; }
+  try { const r = await fetch('https://api.bybit.com/v5/market/tickers?category=linear&symbol=NVDAUSDT', { method: 'OPTIONS', headers: { Origin: 'https://mauro-ezequiel.github.io', 'Access-Control-Request-Method': 'GET' } }); out.preflight = { st: r.status, cors: r.headers.get('access-control-allow-origin') }; } catch (e) { out.preflight = { err: e.message }; }
+  require('fs').writeFileSync('sonda-bybit.json', JSON.stringify(out, null, 1)); })();
