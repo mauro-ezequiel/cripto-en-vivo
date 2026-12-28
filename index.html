@@ -690,6 +690,7 @@ body.fs-on .mnav,.lqx.big~.mnav{display:none!important}
 .estr{margin-top:8px}.estr-s{display:flex;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin:6px 0;font-size:12.5px;line-height:1.45}.estr-s b{font-size:13px}
 .estr-n{flex:0 0 24px;height:24px;border-radius:50%;background:#2a2f3d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}.estr-s.ok{border-color:rgba(32,178,108,.5)}.estr-s.sv{border-color:rgba(240,185,11,.55)}.estr-s.am{border-color:rgba(255,145,0,.6)}.estr-s.stop{border-color:rgba(239,69,74,.6)}
 .estr-o{font-size:12px;color:var(--mut,#8a8f9c);margin:10px 0 2px 4px}.estr-f{grid-template-columns:repeat(3,1fr)}
+.mes-tip{position:absolute;z-index:30;width:240px;background:rgba(20,23,29,.96);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.5)}.mes-tip[hidden]{display:none}
 .mes-tab{display:flex;gap:6px;margin:6px 0 10px}.mes-tab button{flex:1;background:#2a2f3d;border:1px solid transparent;color:#fff;border-radius:9px;padding:8px;font:inherit;font-weight:700;cursor:pointer}.mes-tab button.on{border-color:#f0b90b;background:#3a3420}
 .mes-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mes-d{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .mes-d b{font-size:13px}.mes-d i{font-style:normal;font-size:16px}.mes-d small{font-size:11px;color:var(--mut,#8a8f9c)}.mes-d.v{background:rgba(32,178,108,.10);border-color:rgba(32,178,108,.35)}.mes-d.r{background:rgba(239,69,74,.10);border-color:rgba(239,69,74,.35)}.mes-d.v.f{background:rgba(32,178,108,.24);border-color:rgba(32,178,108,.7)}.mes-d.r.f{background:rgba(239,69,74,.24);border-color:rgba(239,69,74,.7)}.mes-d.b{background:rgba(255,255,255,.05)}.mes-d.hoy{outline:2px solid #f0b90b}.mes-d.sel{outline:2px solid #8c9eff}
@@ -1812,12 +1813,20 @@ var PDRAG=null;
   window.addEventListener('mouseup',up,true);window.addEventListener('touchend',up,true);window.addEventListener('touchcancel',up,true);})();
 /* franja por mes abajo del gráfico (diciembre 2026): verde si ese mes suele subir, roja si suele bajar, gris si no tiene tendencia clara; más marcada si es fuerte (▲▲ / ▼▼).
    Usa la historia de la moneda que estás mirando si tiene 3 años o más; si no, BTC (cripto) o S&P 500 (acciones y Bybit). Solo de 4h a semanal. */
+var MESG=[];
+/* tocar la franja de un mes muestra qué significa su color (diciembre 2026) */
+function mesTip(ev){const el=chartEl,r=el.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;if(!MESG.length||y<MESG.yb-22||y>MESG.yb+12)return false;
+  const g=MESG.find(o=>x>=o.x0&&x<=o.x1);if(!g)return false;const x2=mesStatsChart()[g.m],fp1=v=>(v>0?'+':'')+v.toFixed(1).replace('.',',')+' %',nm=mode==='a'||isBy(symbol)?'S&P 500':(MES_CO[symbol]&&MES_CO[symbol].n>=36?symbol.replace('USDT',''):'BTC');
+  const real=x2.L.find(o=>o.y===g.y);let t=$('mesTipEl');if(!t){t=document.createElement('div');t.id='mesTipEl';t.className='mes-tip';el.parentElement.appendChild(t);t.addEventListener('click',()=>t.hidden=true);}
+  t.innerHTML=`<b>${MES_N[g.m]} ${mesEmo(x2)} ${mesTxt(x2)}</b><br>En ${nm} subió ${x2.up} de ${x2.n} años (${Math.round(x2.pc*100)} %; un mes normal sube el ${Math.round(x2.base*100)} %) · mediana ${fp1(x2.med)}`+(real?`<br>Este ${MES_N[g.m].toLowerCase()} de ${g.y}: <b style="color:${real.r>0?'#20b26c':'#ef454a'}">${fp1(real.r)}</b>`:'')+
+    `<br><span class="mut">${x2.f?'▲▲ / ▼▼ = suele: la diferencia con un mes normal es clara.':x2.cl==='b'?'Gris = sin tendencia: se comporta como un mes cualquiera.':'▲ / ▼ = tiende: hay diferencia, pero puede ser casualidad.'} Pesa más "suele" que "tiende".</span>`;
+  t.hidden=false;const pr=el.parentElement.getBoundingClientRect();t.style.left=Math.max(4,Math.min(ev.clientX-pr.left-120,pr.width-250))+'px';t.style.top=Math.max(4,ev.clientY-pr.top-120)+'px';clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,7000);return true;}
 function drawMesFondo(ctx,X,from,to,paneW,mainH){if(typeof mesStats!=='function'||!['4h','8h','12h','1d','1w'].includes(tf))return;
   const S=mesStatsChart(),N=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'],G=[];
   for(let i=Math.max(0,from);i<to&&i<candles.length;i++){const d=new Date(candles[i].time*1000),k=d.getUTCFullYear()*12+d.getUTCMonth();const g=G[G.length-1];if(g&&g.k===k)g.b=i;else G.push({k,m:d.getUTCMonth(),a:i,b:i});}
-  const bw=Math.abs((X(1)??0)-(X(0)??0))||4,yb=mainH-30;
+  const bw=Math.abs((X(1)??0)-(X(0)??0))||4,yb=mainH-30;MESG.length=0;MESG.yb=yb;
   ctx.font='700 10px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  for(const g of G){const xa=X(g.a),xb=X(g.b);if(xa==null||xb==null)continue;const x0=xa-bw/2,x1=xb+bw/2,cl=S[g.m].cl,col=cl==='v'?'32,178,108':cl==='r'?'239,69,74':'200,200,200';
+  for(const g of G){const xa=X(g.a),xb=X(g.b);if(xa==null||xb==null)continue;const x0=xa-bw/2,x1=xb+bw/2;MESG.push({x0,x1,m:g.m,y:Math.floor(g.k/12)});const cl=S[g.m].cl,col=cl==='v'?'32,178,108':cl==='r'?'239,69,74':'200,200,200';
     const fu=S[g.m].f;ctx.fillStyle=`rgba(${col},${cl==='b'?.25:fu?.9:.5})`;ctx.fillRect(x0+1,yb,Math.max(1,x1-x0-2),fu?7:5);
     if(x1-x0>30){ctx.fillStyle=`rgba(${col},${cl==='b'?.5:fu?.95:.7})`;ctx.fillText(N[g.m]+(cl==='v'?(fu?' ▲▲':' ▲'):cl==='r'?(fu?' ▼▼':' ▼'):''),(Math.max(x0,0)+Math.min(x1,paneW))/2,yb-9);}}}
 function drawInd(ctx,w,h){
@@ -2505,6 +2514,8 @@ function setTool(t){
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 /* regla: tocar y arrastrar (como TradingView); también funciona con dos toques */
 let rDrag=null,noClick=0;const chartEl=$('chart');
+{let d0=null;chartEl.parentElement.addEventListener('pointerdown',e=>{d0={x:e.clientX,y:e.clientY,t:Date.now()};},true);
+  chartEl.parentElement.addEventListener('pointerup',e=>{if(!d0)return;const ok=Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<8&&Date.now()-d0.t<500;d0=null;if(!ok||e.target.closest('button,a,input,select,#drwBar,.fsbar,#sovChip,.mes-tip'))return;try{if(typeof PTR!=='undefined'&&PTR.on)return;}catch(_){}mesTip(e);},true);}
 const ptLP=e=>{const r=chartEl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,p=series.coordinateToPrice(y),l=chart.timeScale().coordinateToLogical(x);return p==null||l==null?null:{l,p,x,y};};
 chartEl.addEventListener('pointerdown',e=>{
   if(tool!=='ruler'||e.pointerType==='touch'||e.button>0||e.target.closest('.fsbar,.fsind,.fs-exit'))return;
@@ -3851,7 +3862,7 @@ function mesRender(){const el=$('mesBody');if(!el)return;if(mode!=='a'&&!isBy(sy
   if(MES.sel!=null){const x=S[MES.sel],r3=x.L.slice(-3);h+=`<div class="mes-e"><b>${MES_N[MES.sel]}</b> · ${mesEmo(x)} ${mesTxt(x)}<br>Subió ${x.up} de ${x.n} años (${Math.round(x.pc*100)} %, lo normal es ${Math.round(x.base*100)} %) · mediana ${fp1(x.med)} · promedio ${fp1(x.avg)}<br>
     Mejor: ${x.best?x.best.y+' '+fp1(x.best.r):'—'} · Peor: ${x.worst?x.worst.y+' '+fp1(x.worst.r):'—'} · Últimos 3: ${r3.map(o=>`<span style="color:${o.r>0?'#20b26c':'#ef454a'}">${fp1(o.r)}</span>`).join(', ')||'—'}
     <div class="mes-y">${x.L.slice().reverse().map(o=>`<span class="${o.r>0?'p':'n'}">${o.y}<br>${fp1(o.r)}</span>`).join('')}</div></div>`;}
-  h+=`<div class="mut" style="font-size:11.5px;margin-top:8px">🟢 suele subir · 🟩 tiende a subir · ⚪ sin tendencia · 🟥 tiende a bajar · 🔴 suele bajar. Fuerte = la diferencia con un mes normal es clara; tiende = hay diferencia pero puede ser casualidad. Es lo que pasó antes, no una señal: hasta el mejor mes falla 1 de cada 4 años.${MES.k!=='a'?' Cripto tiene poca historia ('+(y1-D.y0+1)+' años).':''}</div>`;
+  h+=`<div class="mut" style="font-size:11.5px;margin-top:8px">🟢 suele subir · 🟩 tiende a subir · ⚪ sin tendencia · 🟥 tiende a bajar · 🔴 suele bajar. <b>Suele</b> pesa más que <b>tiende</b>: suele = la diferencia con un mes normal es clara (en el gráfico ▲▲ / ▼▼, franja más marcada); tiende = hay diferencia pero puede ser casualidad (▲ / ▼, franja más tenue). Tocá la franja de un mes en el gráfico para ver su detalle. Es lo que pasó antes, no una señal: hasta el mejor mes falla 1 de cada 4 años.${MES.k!=='a'?' Cripto tiene poca historia ('+(y1-D.y0+1)+' años).':''}</div>`;
   el.innerHTML=h;const t=mesStatsChart()[hoy];const sm=$('mesSum');if(sm)sm.textContent='· '+MES_N[hoy].toLowerCase()+' '+mesEmo(t)+' '+mesTxt(t);}
 $('mesBody').addEventListener('click',e=>{const k=e.target.closest('[data-mk]');if(k){MES.k=k.dataset.mk;MES.sel=null;try{localStorage.setItem('cv_mes',JSON.stringify({k:MES.k}));}catch(_){}mesRender();return;}
   const m=e.target.closest('[data-mm]');if(m){const v=+m.dataset.mm;MES.sel=MES.sel===v?null:v;mesRender();}});
