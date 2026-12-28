@@ -1812,11 +1812,11 @@ var PDRAG=null;
   window.addEventListener('mousemove',move,true);window.addEventListener('touchmove',move,{capture:true,passive:false});
   window.addEventListener('mouseup',up,true);window.addEventListener('touchend',up,true);window.addEventListener('touchcancel',up,true);})();
 /* franja por mes abajo del gráfico (diciembre 2026): verde si ese mes suele subir, roja si suele bajar, gris si no tiene tendencia clara; más marcada si es fuerte (▲▲ / ▼▼).
-   Usa la historia de la moneda que estás mirando si tiene 3 años o más; si no, BTC (cripto) o S&P 500 (acciones y Bybit). Solo de 4h a semanal. */
+   Usa la historia propia de la moneda o acción que estás mirando si tiene 3 años o más; si no, BTC (cripto) o S&P 500 (acciones y Bybit). Solo de 4h a semanal. */
 var MESG=[];
 /* tocar la franja de un mes muestra qué significa su color (diciembre 2026) */
 function mesTip(ev){const el=chartEl,r=el.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;if(!MESG.length||y<MESG.yb-22||y>MESG.yb+12)return false;
-  const g=MESG.find(o=>x>=o.x0&&x<=o.x1);if(!g)return false;const x2=mesStatsChart()[g.m],fp1=v=>(v>0?'+':'')+v.toFixed(1).replace('.',',')+' %',nm=mode==='a'||isBy(symbol)?'S&P 500':(MES_CO[symbol]&&MES_CO[symbol].n>=36?symbol.replace('USDT',''):'BTC');
+  const g=MESG.find(o=>x>=o.x0&&x<=o.x1);if(!g)return false;const x2=mesStatsChart()[g.m],fp1=v=>(v>0?'+':'')+v.toFixed(1).replace('.',',')+' %',nm=mesCurD()?(mesAccKey()||symbol.replace('USDT','')):(mode==='a'||isBy(symbol)?'S&P 500':'BTC');
   const real=x2.L.find(o=>o.y===g.y);let t=$('mesTipEl');if(!t){t=document.createElement('div');t.id='mesTipEl';t.className='mes-tip';el.parentElement.appendChild(t);t.addEventListener('click',()=>t.hidden=true);}
   t.innerHTML=`<b>${MES_N[g.m]} ${mesEmo(x2)} ${mesTxt(x2)}</b><br>En ${nm} subió ${x2.up} de ${x2.n} años (${Math.round(x2.pc*100)} %; un mes normal sube el ${Math.round(x2.base*100)} %) · mediana ${fp1(x2.med)}`+(real?`<br>Este ${MES_N[g.m].toLowerCase()} de ${g.y}: <b style="color:${real.r>0?'#20b26c':'#ef454a'}">${fp1(real.r)}</b>`:'')+
     `<br><span class="mut">${x2.f?'▲▲ / ▼▼ = suele: la diferencia con un mes normal es clara.':x2.cl==='b'?'Gris = sin tendencia: se comporta como un mes cualquiera.':'▲ / ▼ = tiende: hay diferencia, pero puede ser casualidad.'} Pesa más "suele" que "tiende".</span>`;
@@ -3842,10 +3842,18 @@ function mesStatsD(D){const all=[];D.v.forEach(r=>r.forEach(x=>{if(x!=null)all.p
     const z1=n?(pc-base)/Math.sqrt(Math.max(.01,base*(1-base))/n):0,z2=n?(med-md)/(1.2533*mad/Math.sqrt(n)):0,sc=n>=3?(z1+z2)/2:0;
     const cl=sc>=.6?'v':sc<=-.6?'r':'b',f=Math.abs(sc)>=1.2,avg=n?R.reduce((a,b)=>a+b,0)/n:0,best=L.reduce((a,b)=>!a||b.r>a.r?b:a,null),worst=L.reduce((a,b)=>!a||b.r<a.r?b:a,null);
     return {L,up,n,pc,med,sc,cl,f,avg,best,worst,base};});}
-function mesSrc(k){if(k==='m'&&MES_CUR&&MES_CO[MES_CUR])return MES_CO[MES_CUR];return MES_D[k==='a'?'a':'c'];}
+/* historia propia de cada acción (carpeta meses/, 3.086 acciones y ETF de EE. UU. y CEDEAR; Yahoo Finance desde 1985 o desde que cotiza; se baja una sola vez y solo al mirar una acción) */
+var MES_AC={},MES_ACB={};
+/* repartida en un archivo por letra (meses/A.json…), así se baja solo la letra de la acción que mirás (~50 KB) */
+async function mesLoadAcc(ak){const c=/^[A-Z]/.test(ak)?ak[0]:'0';if(MES_ACB[c])return;MES_ACB[c]=1;try{const j=await getJ0('meses/'+c+'.json?v=1',20000);const o=MES_AC;
+  for(const [k,[y0,str]] of Object.entries(j.s||{})){const L=str.split(','),v=[];for(let i=0;i<L.length;i+=12)v.push(MES_N.map((_,m)=>L[i+m]===''||L[i+m]==null?null:+L[i+m]));o[k]={y0,v,n:L.filter(x=>x!=='').length,s:k};}
+  mesRender();}catch(e){MES_ACB[c]=0;}}
+const mesAccKey=()=>{if(isBy(symbol))return (tickers[symbol]&&tickers[symbol].n||byRaw(symbol).replace(/USDT$/,'')).toUpperCase();if(mode==='a')return String(symbol||'').toUpperCase();return null;};
+function mesCurD(){const ak=mesAccKey();if(ak){if(!MES_AC[ak])mesLoadAcc(ak);const D=MES_AC[ak];return D&&D.n>=36?D:null;}if(symbol==='BTCUSDT')return null;const D=MES_CO[symbol];return D&&D.n>=36?D:null;}
+function mesSrc(k){if(k==='m'){const D=mesCurD();if(D)return D;}return MES_D[k==='a'?'a':'c'];}
 function mesStats(k){if(k==='a'||k==='c')return mesStatsD(MES_D[k]);const D=mesSrc(k);return mesStatsD(D);}
 /* para el gráfico: la moneda que estás mirando si tiene historia propia; si no, BTC (cripto) o S&P 500 (acciones y Bybit) */
-function mesStatsChart(){if(mode==='a'||isBy(symbol))return mesStatsD(MES_D.a);const D=MES_CO[symbol];return mesStatsD(D&&D.n>=36?D:MES_D.c);}
+function mesStatsChart(){const D=mesCurD();if(D)return mesStatsD(D);return mesStatsD(mode==='a'||isBy(symbol)?MES_D.a:MES_D.c);}
 async function mesLoadCoin(sym){if(!sym||mode==='a'||isBy(sym)||sym==='BTCUSDT'||MES_CO[sym]!==undefined)return;MES_CO[sym]=null;
   try{const d=await getJ0(`${KLU(sym)}?symbol=${sym}&interval=1M&limit=200`,15000);const v={};for(const b of d){const t=new Date(+b[0]),o=+b[1],c=+b[4];if(o>0)v[t.getUTCFullYear()*12+t.getUTCMonth()]=+((c/o-1)*100).toFixed(1);}
     const now=new Date(),cur=now.getUTCFullYear()*12+now.getUTCMonth();delete v[cur]; // el mes en curso no está completo
@@ -3853,16 +3861,16 @@ async function mesLoadCoin(sym){if(!sym||mode==='a'||isBy(sym)||sym==='BTCUSDT'|
     for(let y=y0;y<=y1;y++)D.v.push(MES_N.map((_,m)=>v[y*12+m]??null));MES_CO[sym]=D;if(sym===symbol){MES_CUR=sym;mesRender();}}catch(e){}}
 function mesEmo(x){return x.cl==='v'?(x.f?'🟢':'🟩'):x.cl==='r'?(x.f?'🔴':'🟥'):'⚪';}
 function mesTxt(x){return x.cl==='v'?(x.f?'suele subir (fuerte)':'tiende a subir'):x.cl==='r'?(x.f?'suele bajar (fuerte)':'tiende a bajar'):'sin tendencia clara';}
-function mesRender(){const el=$('mesBody');if(!el)return;if(mode!=='a'&&!isBy(symbol)&&symbol!=='BTCUSDT'){MES_CUR=symbol;mesLoadCoin(symbol);}else MES_CUR=null;
-  const okM=MES_CUR&&MES_CO[MES_CUR]&&MES_CO[MES_CUR].n>=36;if(MES.k==='m'&&!okM)MES.k='c';
-  const S=mesStats(MES.k),hoy=new Date().getMonth(),D=mesSrc(MES.k),y1=D.y0+D.v.length-1,fp1=v=>(v>0?'+':'')+v.toFixed(1).replace('.',',')+' %',nm=MES.k==='a'?'S&P 500':MES.k==='m'?MES_CUR.replace('USDT',''):'Bitcoin';
-  let h=`<div class="mes-tab"><button type="button" data-mk="c" class="${MES.k==='c'?'on':''}">₿ Cripto</button><button type="button" data-mk="a" class="${MES.k==='a'?'on':''}">📈 Acciones</button>${okM?`<button type="button" data-mk="m" class="${MES.k==='m'?'on':''}">🔎 ${esc(MES_CUR.replace('USDT',''))}</button>`:''}</div>`;
+function mesRender(){const el=$('mesBody');if(!el)return;if(mode!=='a'&&!isBy(symbol)&&symbol!=='BTCUSDT')mesLoadCoin(symbol);const CD=mesCurD();MES_CUR=CD?(mesAccKey()||symbol):null;
+  const okM=!!CD;if(MES.k==='m'&&!okM)MES.k=mesAccKey()?'a':'c';
+  const S=mesStats(MES.k),hoy=new Date().getMonth(),D=mesSrc(MES.k),y1=D.y0+D.v.length-1,fp1=v=>(v>0?'+':'')+v.toFixed(1).replace('.',',')+' %',nm=MES.k==='a'?'S&P 500':MES.k==='m'?String(MES_CUR).replace('USDT',''):'Bitcoin';
+  let h=`<div class="mes-tab"><button type="button" data-mk="c" class="${MES.k==='c'?'on':''}">₿ Cripto</button><button type="button" data-mk="a" class="${MES.k==='a'?'on':''}">📈 Acciones</button>${okM?`<button type="button" data-mk="m" class="${MES.k==='m'?'on':''}">🔎 ${esc(String(MES_CUR).replace('USDT',''))}</button>`:''}</div>`;
   h+=`<div class="mut" style="font-size:12px;margin-bottom:8px">${nm}, ${D.y0}–${y1} · cada mes: en cuántos años subió y su mediana. El color compara contra un mes cualquiera de ${nm} (sube el ${Math.round(S[0].base*100)} % de los meses). Tocá un mes para ver cada año.</div><div class="mes-g">`;
   h+=S.map((x,m)=>`<button type="button" class="mes-d ${x.cl}${x.f?' f':''}${m===hoy?' hoy':''}${MES.sel===m?' sel':''}" data-mm="${m}"><b>${MES_N[m].slice(0,3)}</b><i>${mesEmo(x)}</i><small>${x.up}/${x.n} años</small><small>${fp1(x.med)}</small></button>`).join('')+'</div>';
   if(MES.sel!=null){const x=S[MES.sel],r3=x.L.slice(-3);h+=`<div class="mes-e"><b>${MES_N[MES.sel]}</b> · ${mesEmo(x)} ${mesTxt(x)}<br>Subió ${x.up} de ${x.n} años (${Math.round(x.pc*100)} %, lo normal es ${Math.round(x.base*100)} %) · mediana ${fp1(x.med)} · promedio ${fp1(x.avg)}<br>
     Mejor: ${x.best?x.best.y+' '+fp1(x.best.r):'—'} · Peor: ${x.worst?x.worst.y+' '+fp1(x.worst.r):'—'} · Últimos 3: ${r3.map(o=>`<span style="color:${o.r>0?'#20b26c':'#ef454a'}">${fp1(o.r)}</span>`).join(', ')||'—'}
     <div class="mes-y">${x.L.slice().reverse().map(o=>`<span class="${o.r>0?'p':'n'}">${o.y}<br>${fp1(o.r)}</span>`).join('')}</div></div>`;}
-  h+=`<div class="mut" style="font-size:11.5px;margin-top:8px">🟢 suele subir · 🟩 tiende a subir · ⚪ sin tendencia · 🟥 tiende a bajar · 🔴 suele bajar. <b>Suele</b> pesa más que <b>tiende</b>: suele = la diferencia con un mes normal es clara (en el gráfico ▲▲ / ▼▼, franja más marcada); tiende = hay diferencia pero puede ser casualidad (▲ / ▼, franja más tenue). Tocá la franja de un mes en el gráfico para ver su detalle. Es lo que pasó antes, no una señal: hasta el mejor mes falla 1 de cada 4 años.${MES.k!=='a'?' Cripto tiene poca historia ('+(y1-D.y0+1)+' años).':''}</div>`;
+  h+=`<div class="mut" style="font-size:11.5px;margin-top:8px">🟢 suele subir · 🟩 tiende a subir · ⚪ sin tendencia · 🟥 tiende a bajar · 🔴 suele bajar. <b>Suele</b> pesa más que <b>tiende</b>: suele = la diferencia con un mes normal es clara (en el gráfico ▲▲ / ▼▼, franja más marcada); tiende = hay diferencia pero puede ser casualidad (▲ / ▼, franja más tenue). Tocá la franja de un mes en el gráfico para ver su detalle. Es lo que pasó antes, no una señal: hasta el mejor mes falla 1 de cada 4 años.${MES.k==='c'||(MES.k==='m'&&!mesAccKey())?' Cripto tiene poca historia ('+(y1-D.y0+1)+' años).':''}</div>`;
   el.innerHTML=h;const t=mesStatsChart()[hoy];const sm=$('mesSum');if(sm)sm.textContent='· '+MES_N[hoy].toLowerCase()+' '+mesEmo(t)+' '+mesTxt(t);}
 $('mesBody').addEventListener('click',e=>{const k=e.target.closest('[data-mk]');if(k){MES.k=k.dataset.mk;MES.sel=null;try{localStorage.setItem('cv_mes',JSON.stringify({k:MES.k}));}catch(_){}mesRender();return;}
   const m=e.target.closest('[data-mm]');if(m){const v=+m.dataset.mm;MES.sel=MES.sel===v?null:v;mesRender();}});
