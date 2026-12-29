@@ -1,0 +1,58 @@
+{
+ "plazo_dias": 14,
+ "plazo_sh_h": 24,
+ "dias": 1460,
+ "bots": {
+  "medio": {
+   "todo": {
+    "n": 130,
+    "gana": 78,
+    "usd": 7444,
+    "maxCaida": -769,
+    "dias_prom": 4.3
+   },
+   "vencidas": {
+    "n": 2,
+    "gana": 50,
+    "usd": 230,
+    "maxCaida": -13,
+    "dias_prom": 14
+   },
+   "abiertas": 0
+  },
+  "tx": {
+   "todo": {
+    "n": 265,
+    "gana": 85,
+    "usd": 5437,
+    "maxCaida": -797,
+    "dias_prom": 2.1
+   },
+   "vencidas": {
+    "n": 1,
+    "gana": 0,
+    "usd": -22,
+    "maxCaida": -22,
+    "dias_prom": 14
+   },
+   "abiertas": 0
+  },
+  "x": {
+   "todo": {
+    "n": 1237,
+    "gana": 86,
+    "usd": 1815,
+    "maxCaida": -544,
+    "dias_prom": 0.1
+   },
+   "vencidas": {
+    "n": 10,
+    "gana": 0,
+    "usd": -114,
+    "maxCaida": -114,
+    "dias_prom": 1
+   },
+   "abiertas": 0
+  }
+ }
+}
