@@ -4114,7 +4114,9 @@ function botEstHTML(m){const e=SRVEST&&SRVEST[m];if(!e||!e.t)return '';const ago
     const K=Object.entries(e.no||{}).filter(([k])=>BOTEST_TXT[k]).sort((a,b)=>b[1]-a[1]).slice(0,3);
     if(K.length)L.push('Esta hora: '+K.map(([k,v])=>`${BOTEST_TXT[k]} (${v})`).join(' · '));}
   return `<div class="bot-est"><div class="be-h">🤖 Estado del bot ${SIGCFG[m].name} · revisado hace ${ago(e.t)}${last?` · última señal hace ${ago(last)}`:''}</div>${L.map(x=>`<div>${x}</div>`).join('')}</div>`;}
-function renderSignals(){try{iaSigRender();}catch(e){}
+/* velocidad (diciembre 2026): en el celular la lista de señales se arma recién al abrir Señales (antes se armaba al cargar aunque no se viera) */
+var SIG_PEND=false;const vistaOculta=v=>innerWidth<=800&&document.body.dataset.v!==v;
+function renderSignals(){if(vistaOculta('sig')){SIG_PEND=true;return;}SIG_PEND=false;try{iaSigRender();}catch(e){}
   const m=mode==='ia'?'medio':mode,cfg=SIGCFG[m],now=Date.now();
   if(SIGV!=='ia')$('sigHead').textContent=`Señales ${cfg.name} · movimientos de ${(cfg.min*100).toLocaleString('es-ES')} % o más · ${(m==='x'||m==='medio'||m==='tx')?'todas las líquidas menos las impredecibles':m==='a'?'acciones de NYSE con CEDEAR (NASDAQ se ve pero no da señales: la regla no ganó ahí)':'las '+cfg.n+' con más volumen'}`;
   {const sw=document.querySelector('#sigBox .sig-warn');if(sw){if(!sw.dataset.def)sw.dataset.def=sw.innerHTML;sw.innerHTML=m==='p'?'<b class="dn">⚠ NO RECOMENDABLE.</b> En PERSONALIZADO las señales salen de tus propios ajustes de indicadores y no están calibradas con datos históricos: úsalas solo para probar.':m==='a'?'Señales probadas con 6 años de velas diarias de 356 acciones de EE. UU. (elegidas con los primeros 4 años y medidas en los últimos 2). El % es cuántas operaciones terminaron ganando: los objetivos están lejos (1, 2 y 3 veces el stop), así que el objetivo 1 se toca menos seguido, pero cada acierto paga más. Ninguna es segura: usá siempre el stop.':sw.dataset.def;}}
@@ -4216,7 +4218,7 @@ async function opsToV7(){if(v7Busy)return;v7Busy=true;let ch=false;
       ch=true;}catch(e){}
     await new Promise(r=>setTimeout(r,120));}}
   finally{v7Busy=false;if(ch){try{localStorage.setItem('cv_ops_drop',JSON.stringify([...OPS_DROP].slice(-800)));}catch(e){}saveOps();try{saveSig();}catch(e){}try{renderSignals();renderHist();}catch(e){}}}}
-setTimeout(()=>{try{opsToV7();}catch(e){}},8000);setTimeout(()=>{try{verLoad();}catch(e){}},6000);setInterval(()=>{try{if(HSRC==='live')verLoad();}catch(e){}},10*6e4);setInterval(()=>{if(OPS.some(x=>(x.m==='medio'||x.m==='x')&&!x.v7&&NEWG_SET[x.setup]))opsToV7();},120e3);
+setTimeout(()=>{try{opsToV7();}catch(e){}},8000);setTimeout(()=>{try{if(!vistaOculta('sig'))verLoad();}catch(e){}},6000);setInterval(()=>{try{if(HSRC==='live')verLoad();}catch(e){}},10*6e4);setInterval(()=>{if(OPS.some(x=>(x.m==='medio'||x.m==='x')&&!x.v7&&NEWG_SET[x.setup]))opsToV7();},120e3);
 /* SALVAVIDAS: si el precio llega al 65 % del camino al stop sin tocar ningún objetivo y los datos siguen confirmando la señal,
    se suma media posición (la mitad del margen, mismas X). La entrada pasa a ser el promedio y el stop se recalcula a la misma
    distancia desde el promedio (lo máximo que permite el apalancamiento antes de la liquidación real). Una sola vez por señal.
@@ -5195,7 +5197,10 @@ function drawTrend(ctx,X,Y,from,to){const T=C.trend;if(!T)return;const n=T.line.
   for(let i=Math.max(from,1);i<to&&i<n;i++){const a=T.line[i-1],b=T.line[i];if(a==null||b==null)continue;const x1=X(i-1),x2=X(i),y1=Y(a),y2=Y(b);if(x1==null||x2==null||y1==null||y2==null)continue;
     const s0=i-1>=n-2&&now!=null?now:T.s[i-1],s1=i>=n-2&&now!=null?now:T.s[i];if(s1==null)continue;
     const g=ctx.createLinearGradient(x1,0,x2,0);g.addColorStop(0,trendColC(s0??s1));g.addColorStop(1,trendColC(s1));
-    ctx.strokeStyle=g;ctx.lineWidth=3.2;ctx.shadowColor=trendColC(s1);ctx.shadowBlur=6;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+    /* velocidad (diciembre 2026): el brillo era una sombra difuminada por tramo (lo que más procesador gastaba al mover el gráfico);
+       ahora es un trazo ancho y transparente debajo, que se ve casi igual */
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.globalAlpha=.2;ctx.strokeStyle=trendColC(s1);ctx.lineWidth=8;ctx.stroke();ctx.globalAlpha=1;
+    ctx.strokeStyle=g;ctx.lineWidth=3.2;ctx.stroke();}
   ctx.shadowBlur=0;
   // proyección hacia adelante y marca en la punta
   const F=TFWD,p0=T.line[n-1];
@@ -6621,7 +6626,7 @@ $('sigBell').onclick=()=>{drawer(true);setTimeout(()=>{const n=$('drwNtf');if(n)
   row.innerHTML='<span>Zonas de liquidación:</span>';row.appendChild(lo);$('inds').after(row);row.hidden=!active.has('liq')||!MODES[mode].inds.length;})();
 /* ---------- celular: Señales y Pilotear se abren como pantallas desde el menú inferior ---------- */
 const isMob=()=>matchMedia('(max-width:800px)').matches;
-function setView(v){document.body.dataset.v=v;if(v==='cic'){try{pasLoad();}catch(e){}try{usdLoad();}catch(e){}}if(v!=='main')window.scrollTo(0,0);document.querySelectorAll('#mnav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));}
+function setView(v){document.body.dataset.v=v;if(v==='cic'){try{pasLoad();}catch(e){}try{usdLoad();}catch(e){}if(CMC_PEND)setTimeout(()=>{try{cmcDraw();}catch(e){}},0);}if(v==='sig'&&SIG_PEND)setTimeout(()=>{try{renderSignals();}catch(e){}},0);if(v!=='main')window.scrollTo(0,0);document.querySelectorAll('#mnav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));}
 document.body.dataset.v='main';
 (function(){const hook=(id,v)=>{const el=$(id);if(!el)return;const orig=el.scrollIntoView.bind(el);
     el.scrollIntoView=o=>{if(!isMob()){orig(o);return;}if(v==='main'){if(document.body.dataset.v!=='main'){setView('main');setTimeout(()=>orig(o),40);}else orig(o);}else setView(v);};};
@@ -6730,7 +6735,7 @@ function cmcInit(){const el=$('cicChart');if(!el||CMC.ok)return;CMC.ok=1;
   window.addEventListener('resize',()=>cmcDraw());cmcLoad();setInterval(()=>{if(seen('cicBox'))cmcLoad();},6e4);}
 async function cmcLoad(){const k=CMC.s+CMC.r,[iv,n]=CMC_R[CMC.r],c=CMC.d[k];cmcDraw();if(c&&Date.now()-c.t<5e4)return;
   try{const b=await kl(CMC.s,iv,n);if(b&&b.length)CMC.d[k]={t:Date.now(),b};}catch(e){}cmcDraw();}
-function cmcDraw(){const cv=$('cmcC');if(!cv)return;document.querySelectorAll('[data-cmcs]').forEach(x=>x.classList.toggle('on',x.dataset.cmcs===CMC.s));document.querySelectorAll('[data-cmcr]').forEach(x=>x.classList.toggle('on',x.dataset.cmcr===CMC.r));
+var CMC_PEND=false;function cmcDraw(){const cv=$('cmcC');if(!cv)return;if(vistaOculta('cic')){CMC_PEND=true;return;}CMC_PEND=false;document.querySelectorAll('[data-cmcs]').forEach(x=>x.classList.toggle('on',x.dataset.cmcs===CMC.s));document.querySelectorAll('[data-cmcr]').forEach(x=>x.classList.toggle('on',x.dataset.cmcr===CMC.r));
   $('cmcN').innerHTML=`${CMC.s==='BTCUSDT'?'Bitcoin':'Ethereum'} <span class="cmc-k">${CMC.s.replace('USDT','')}</span>`;
   const W=cv.parentElement.clientWidth||340,H=230,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
   const D=CMC.d[CMC.s+CMC.r];if(!D){x.fillStyle='#9aa0ad';x.font='12px system-ui';x.fillText('Cargando…',10,20);return;}
