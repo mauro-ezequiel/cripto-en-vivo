@@ -32,9 +32,9 @@ const MIN_N = 20; // con menos casos el % no se publica como acierto
 /* BT_TF (investigación octubre 2026): otra temporalidad para TRADING / TRADING X (1h, 2h, 3h armada con velas de 1 h, 6h, 8h, 12h).
    Los límites de volatilidad (ATR) se escalan con la raíz del tiempo, así la regla es la misma en otra escala. */
 const BT_TF = process.env.BT_TF || '4h', TFH = { '1h': 1, '2h': 2, '3h': 3, '4h': 4, '6h': 6, '8h': 8, '12h': 12 }[BT_TF] || 4, ATRSC = Math.sqrt(TFH / 4);
-const T4 = { tf: BT_TF, tfMs: TFH * 36e5, res: '1h', resMs: 36e5, n: +(process.env.BT_NT || 80), cool: 24 * 36e5, maxAge: 7 * DAY };
+const T4 = { tf: BT_TF, tfMs: TFH * 36e5, res: '1h', resMs: 36e5, n: +(process.env.BT_NT || 80), cool: 24 * 36e5, maxAge: (+process.env.PLAZO_D || 7) * DAY }; // PLAZO_D: prueba de plazo máximo (dic 2026)
 /* SHOOTER v4 (octubre 2026): velas de 15 y 30 min (antes 3 min). Una operación por moneda a la vez entre las dos temporalidades. */
-const SH = { tfs: (process.env.SH_TFS || '15m,30m').split(','), htf: '1h', htfMs: 36e5, n: +(process.env.BT_NS || 30), cool: 36e5, maxAge: 12 * 36e5 };
+const SH = { tfs: (process.env.SH_TFS || '15m,30m').split(','), htf: '1h', htfMs: 36e5, n: +(process.env.BT_NS || 30), cool: 36e5, maxAge: (+process.env.PLAZO_SH_H || 12) * 36e5 };
 const TFMIN = { '3m': 3, '5m': 5, '15m': 15, '30m': 30 };
 /* universo (probado en octubre 2026 con 14 variantes): todas las cripto con más de 10 M USD de volumen para TRADING y TRADING+,
    y las 30 con más volumen para SHOOTER. Sumar las de menos volumen (2–10 M) o más monedas en SHOOTER empeoró todos los modos:
