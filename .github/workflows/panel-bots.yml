@@ -1,7 +1,7 @@
 name: Panel del creador (rendimiento de los bots)
 # Solo lo ve el administrador en la página (panel 👑). Se actualiza:
 # - cuando cambia el código de un bot o de la IA (backtest de 4 años con las reglas nuevas + en vivo),
-# - todos los lunes (backtest + en vivo), y a mano.
+# - todos los lunes (backtest + en vivo), todos los días solo en vivo + vigía (¿el bot en vivo coincide con su prueba?), y a mano.
 on:
   push:
     branches: [main]
@@ -15,7 +15,8 @@ on:
       - 'herramientas/versiones.js'
       - 'herramientas/panel-bots.js'
   schedule:
-    - cron: '43 8 * * 1' # lunes 05:43 de Argentina
+    - cron: '43 8 * * 1' # lunes 05:43 de Argentina (con backtest de 4 años)
+    - cron: '17 11 * * *' # todos los días 08:17 de Argentina: solo en vivo y vigía (sin backtest)
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,6 +38,7 @@ jobs:
       - name: En vivo (rápido, conserva el último backtest)
         run: node herramientas/panel-bots.js && node herramientas/publicar.js panel-bots.json "Panel en vivo"
       - name: Backtest de 4 años con las reglas actuales
+        if: github.event_name != 'schedule' || github.event.schedule == '43 8 * * 1'
         continue-on-error: true
         timeout-minutes: 300
         run: node --max-old-space-size=6500 herramientas/historial-anual.js
@@ -44,4 +46,5 @@ jobs:
           BT_DAYS: '1460'
           NO_PUBLISH: '1'
       - name: Panel completo
+        if: github.event_name != 'schedule' || github.event.schedule == '43 8 * * 1'
         run: node herramientas/panel-bots.js && node herramientas/publicar.js panel-bots.json "Panel con backtest de 4 años"

@@ -42,6 +42,20 @@ const NOM = { medio: 'TRADING', tx: 'TRADING X', x: 'SHOOTER' };
     out.general.ia_real = {}; for (const [w, d] of Object.entries(WLIVE)) { const F = C.filter(o => !o.pr && (o.closeT || o.t) >= NOW - d * D); out.general.ia_real[w] = st(F.map(o => o.pnl || 0), F.map(o => o.hit)); } }
   const ia = await J('ia.json'); if (ia) for (const f of ['tr', 'sh']) { const E = ia[f] && ia[f].entry; if (!E) continue; const t = E.test || {};
     out.ia['bt_' + f] = { nombre: f === 'sh' ? 'IA SHOOTER' : 'IA TRADING', apta: !!E.apta, auc: t.auc != null ? +(+t.auc).toFixed(3) : null, base: t.base != null ? r1(t.base * (t.base <= 1 ? 100 : 1)) : null, top20: t.top20 != null ? r1(t.top20 * (t.top20 <= 1 ? 100 : 1)) : null, propias: t.propias ? { n: t.propias.n, gana: t.propias.gana, pct: t.propias.pct, base_pct: t.propias.base_pct, bot_pct: t.propias.bot_pct, peor: t.propias.peor } : null, n: t.n || null }; }
+  /* ---------- vigía (diciembre 2026): ¿el bot en vivo da las mismas señales que su prueba con historia? ----------
+     Compara los últimos 30 días de historial.json (el backtest diario del último año, con las reglas actuales) contra bitacora.json (lo que mandó el bot 24 h).
+     Una señal coincide si es el mismo bot, moneda y dirección con menos de 8 h de diferencia (2 h en SHOOTER). Avisa si difieren más del 30 % o si el vivo está mudo. */
+  try { const H1 = await J('historial.json'), B = bit; if (H1 && H1.ops && B && B.ops) { const T0 = NOW - 30 * D, V = { upd: NOW, dias: 30, bots: {}, alarma: [] };
+      const sy = s => /USDT$/.test(s) ? s : s + 'USDT', f = t => new Date(t).toISOString().slice(5, 16).replace('T', ' ');
+      for (const m of ['medio', 'tx', 'x']) { const tol = (m === 'x' ? 2 : 8) * 36e5, bt = H1.ops.filter(o => o[0] === m && o[3] >= T0 && o[3] <= NOW - 6 * 36e5).map(o => ({ s: sy(o[2]), d: o[4], t: o[3] })),
+          lv = B.ops.filter(o => o.m === m && o.t >= T0 && o.t <= NOW - 6 * 36e5).map(o => ({ s: o.sym, d: o.dir, t: o.t })), usa = new Set();
+        const falt = bt.filter(a => { const k = lv.findIndex((b, i) => !usa.has(i) && b.s === a.s && b.d === a.d && Math.abs(b.t - a.t) < tol); if (k >= 0) { usa.add(k); return false; } return true; });
+        const extra = lv.filter((b, i) => !usa.has(i)), coinc = bt.length - falt.length, dif = falt.length + extra.length, base = Math.max(bt.length, lv.length, 1);
+        const ult = B.ops.filter(o => o.m === m).reduce((a, o) => Math.max(a, o.t), 0), ultBt = H1.ops.filter(o => o[0] === m).reduce((a, o) => Math.max(a, o[3]), 0);
+        const al = (base >= 3 && dif / base > 0.3) ? 'difieren ' + Math.round(100 * dif / base) + ' %' : (bt.length >= 2 && !lv.length) ? 'el vivo no dio ninguna señal y la prueba dio ' + bt.length : null;
+        V.bots[m] = { nombre: NOM[m], prueba: bt.length, vivo: lv.length, coinciden: coinc, solo_prueba: falt.slice(-8).map(a => (a.d > 0 ? '▲ ' : '▼ ') + a.s.replace('USDT', '') + ' ' + f(a.t)), solo_vivo: extra.slice(-8).map(a => (a.d > 0 ? '▲ ' : '▼ ') + a.s.replace('USDT', '') + ' ' + f(a.t)), ultima_vivo: ult || null, ultima_prueba: ultBt || null, alarma: al };
+        if (al) V.alarma.push(NOM[m] + ': ' + al); }
+      out.vigia = V; } } catch (e) { console.log('vigía', e.message); }
   fs.writeFileSync('panel-bots.json', JSON.stringify(out));
   console.log(JSON.stringify(out).slice(0, 3000));
 })();
