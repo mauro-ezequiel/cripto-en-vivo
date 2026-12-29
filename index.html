@@ -3869,7 +3869,7 @@ async function mesLoadAcc(ak){const c=/^[A-Z]/.test(ak)?ak[0]:'0';if(MES_ACB[c])
   mesRender();}catch(e){MES_ACB[c]=0;}}
 const MES_MIN=12; // con menos de 3 años igual se usa la historia propia, con aviso
 const mesAccKey=()=>{if(isBy(symbol))return (tickers[symbol]&&tickers[symbol].n||byRaw(symbol).replace(/USDT$/,'')).toUpperCase();if(mode==='a')return String(symbol||'').toUpperCase();return null;};
-function mesCurD(){const ak=mesAccKey();if(ak){if(!MES_AC[ak])mesLoadAcc(ak);const D=MES_AC[ak];return D&&D.n>=MES_MIN?D:null;}if(symbol==='BTCUSDT')return null;const D=MES_CO[symbol];return D&&D.n>=MES_MIN?D:null;}
+function mesCurD(){const ak=mesAccKey();if(ak){if(!MES_AC[ak])mesLoadAcc(ak);const D=MES_AC[ak]||(/[CD]$/.test(ak)?MES_AC[ak.slice(0,-1)]:null); /* CEDEAR en dólares (AAPLC/AAPLD) = misma acción */return D&&D.n>=MES_MIN?D:null;}if(symbol==='BTCUSDT')return null;const D=MES_CO[symbol];return D&&D.n>=MES_MIN?D:null;}
 function mesSrc(k){if(k==='m'){const D=mesCurD();if(D)return D;}return MES_D[k==='a'?'a':'c'];}
 function mesStats(k){if(k==='a'||k==='c')return mesStatsD(MES_D[k]);const D=mesSrc(k);return mesStatsD(D);}
 /* para el gráfico: la moneda que estás mirando si tiene historia propia; si no, BTC (cripto) o S&P 500 (acciones y Bybit) */

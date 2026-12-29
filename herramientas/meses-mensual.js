@@ -25,9 +25,12 @@ function grid(m) { const p = pack(m), L = p[1].split(','), v = []; for (let i = 
   for (const [s, alts] of T) { let m = null; for (const a of alts) { m = await yahoo(a, 473385600); if (m && Object.keys(m).length >= 12) break; m = null; await sleep(80); }
     if (m) { const p = pack(m); S[s] = [p[0], p[1].replace(/,+$/, '')]; } else sinDatos.push(s);
     if (++i % 500 === 0) console.log(i, Object.keys(S).length); await sleep(100); }
+  /* CEDEAR en dólares (terminan en C o D, ej. AAPLC / AAPLD): son la misma acción, la página usa la historia de la base; el resto se prueba en Brasil (.SA) */
+  const alias = {}, falta = []; for (const s of sinDatos) { const b = s.replace(/[CD]$/, ''); if (b !== s && S[b]) { alias[s] = b; continue; } const m = await yahoo(s + '.SA', 473385600); if (m && Object.keys(m).length >= 12) { const p = pack(m); S[s] = [p[0], p[1].replace(/,+$/, '')]; } else falta.push(s); await sleep(80); }
+  sinDatos.length = 0; sinDatos.push(...falta);
   if (Object.keys(S).length < 1500) throw new Error('muy pocos activos (' + Object.keys(S).length + '): Yahoo falló, no se toca nada');
   const G = {}; for (const [k, v] of Object.entries(S)) { const c = /^[A-Z]/.test(k) ? k[0] : '0'; (G[c] = G[c] || {})[k] = v; }
   for (const f of fs.readdirSync(DIR)) if (/^[A-Z0]\.json$/.test(f) && !G[f[0]]) fs.unlinkSync(path.join(DIR, f));
   for (const [c, o] of Object.entries(G)) fs.writeFileSync(path.join(DIR, c + '.json'), JSON.stringify({ upd: hoy.toISOString().slice(0, 10), s: o }));
-  fs.writeFileSync(path.join(DIR, 'resumen.json'), JSON.stringify({ upd: hoy.toISOString().slice(0, 10), activos: Object.keys(S).length, sin_datos_en_yahoo: sinDatos.sort() }, null, 1));
+  fs.writeFileSync(path.join(DIR, 'resumen.json'), JSON.stringify({ upd: hoy.toISOString().slice(0, 10), activos: Object.keys(S).length, alias_cedear: Object.keys(alias).length, sin_datos_en_yahoo: sinDatos.sort() }, null, 1));
   console.log('listo', Object.keys(S).length, 'sin datos', sinDatos.length); })().catch(e => { console.error(e.message); process.exit(1); });
