@@ -1,0 +1,1765 @@
+{
+ "carga": {
+  "pedidos": 140,
+  "kb": 3829
+ },
+ "quieta_2min": {
+  "pedidos": 63,
+  "kb": 464
+ },
+ "porDestino_carga": [
+  {
+   "k": "localhost:8080/",
+   "n": 1,
+   "kb": 1141.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/ticker/24hr",
+   "n": 1,
+   "kb": 269.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/versiones.json",
+   "n": 1,
+   "kb": 198.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/ia-ops-web.json",
+   "n": 1,
+   "kb": 183.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "data-api.binance.vision/api/v3/exchangeInfo",
+   "n": 1,
+   "kb": 115.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js",
+   "n": 1,
+   "kb": 98.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.coingecko.com/api/v3/coins/markets",
+   "n": 2,
+   "kb": 87.8,
+   "st": {
+    "200": 2
+   }
+  },
+  {
+   "k": "data912.com/live/usa_stocks",
+   "n": 1,
+   "kb": 83.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/ia.json",
+   "n": 1,
+   "kb": 78.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "localhost:8080/nombres-acciones.json",
+   "n": 1,
+   "kb": 75.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1d lim1000",
+   "n": 1,
+   "kb": 65.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 4h lim1000",
+   "n": 1,
+   "kb": 61.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js",
+   "n": 1,
+   "kb": 50.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1h lim800",
+   "n": 1,
+   "kb": 48.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
+   "n": 1,
+   "kb": 38.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1w lim1000",
+   "n": 1,
+   "kb": 34.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 4h lim540",
+   "n": 1,
+   "kb": 33.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ETHUSDT 1w lim1000",
+   "n": 1,
+   "kb": 32.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1d lim420",
+   "n": 1,
+   "kb": 28,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/intradia/acum.json",
+   "n": 1,
+   "kb": 27.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ETHUSDT 1d lim420",
+   "n": 1,
+   "kb": 26.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1d lim400",
+   "n": 1,
+   "kb": 26.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "data912.com/live/arg_cedears",
+   "n": 1,
+   "kb": 26.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ETHUSDT 1d lim400",
+   "n": 1,
+   "kb": 25.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ZECUSDT 1d lim420",
+   "n": 1,
+   "kb": 25.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SOLUSDT 1d lim420",
+   "n": 1,
+   "kb": 24.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines XRPUSDT 1d lim420",
+   "n": 1,
+   "kb": 24.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 4h lim300",
+   "n": 1,
+   "kb": 19.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ETHUSDT 4h lim300",
+   "n": 1,
+   "kb": 18.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.coingecko.com/api/v3/coins/bitcoin",
+   "n": 1,
+   "kb": 17.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ZECUSDT 4h lim300",
+   "n": 1,
+   "kb": 17.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SOLUSDT 4h lim300",
+   "n": 1,
+   "kb": 16.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines XRPUSDT 4h lim300",
+   "n": 1,
+   "kb": 16.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "data912.com/live/arg_corp",
+   "n": 1,
+   "kb": 15.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/fyg.json",
+   "n": 1,
+   "kb": 15.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "localhost:8080/ia-core.js",
+   "n": 1,
+   "kb": 13.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 4h lim200",
+   "n": 1,
+   "kb": 13.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ETHUSDT 4h lim200",
+   "n": 1,
+   "kb": 12.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines PEPEUSDT 4h lim200",
+   "n": 1,
+   "kb": 11.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ZECUSDT 4h lim200",
+   "n": 1,
+   "kb": 11.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SOLUSDT 4h lim200",
+   "n": 1,
+   "kb": 11.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.rss2json.com/v1/api.json",
+   "n": 5,
+   "kb": 11.3,
+   "st": {
+    "200": 3,
+    "429": 2
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ENAUSDT 4h lim200",
+   "n": 1,
+   "kb": 11.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/acciones.json",
+   "n": 1,
+   "kb": 11.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BNBUSDT 4h lim200",
+   "n": 1,
+   "kb": 11.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines XRPUSDT 4h lim200",
+   "n": 1,
+   "kb": 11.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines FLOKIUSDT 4h lim200",
+   "n": 1,
+   "kb": 11,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines MKRUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines PUMPUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines FILUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SUIUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TIAUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines UNIUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines DOGEUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SHIBUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TRUMPUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines LTCUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TONUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines APTUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines LINKUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines AAVEUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BONKUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TAOUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SEIUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/depth BTCUSDT lim1000",
+   "n": 1,
+   "kb": 10.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines WLDUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ADAUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TRXUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines AVAXUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines NEARUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines OPUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines INJUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines LDOUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ONDOUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines WIFUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines HBARUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines FETUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
+   "n": 1,
+   "kb": 10.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ARBUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SOXLBUSDT 1d lim420",
+   "n": 1,
+   "kb": 10.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines XMRUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines DOTUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines JUPUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines RENDERUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines VIRTUALUSDT 4h lim200",
+   "n": 1,
+   "kb": 10.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ARUSDT 4h lim200",
+   "n": 1,
+   "kb": 10,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BCHUSDT 4h lim200",
+   "n": 1,
+   "kb": 10,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ATOMUSDT 4h lim200",
+   "n": 1,
+   "kb": 9.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines CRVUSDT 4h lim200",
+   "n": 1,
+   "kb": 9.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ALGOUSDT 4h lim200",
+   "n": 1,
+   "kb": 9.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines XLMUSDT 4h lim200",
+   "n": 1,
+   "kb": 9.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines GRTUSDT 4h lim200",
+   "n": 1,
+   "kb": 9.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines PENDLEUSDT 4h lim200",
+   "n": 1,
+   "kb": 9.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ETCUSDT 4h lim200",
+   "n": 1,
+   "kb": 9.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1w lim120",
+   "n": 1,
+   "kb": 9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/historial.json",
+   "n": 1,
+   "kb": 8.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1d lim120",
+   "n": 1,
+   "kb": 8.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 4h lim120",
+   "n": 1,
+   "kb": 8.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ETHUSDT 1d lim120",
+   "n": 1,
+   "kb": 8.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1h lim120",
+   "n": 1,
+   "kb": 7.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ZECUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 15m lim120",
+   "n": 1,
+   "kb": 7.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SOLUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines XRPUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/bitacora.json",
+   "n": 1,
+   "kb": 6.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "data912.com/live/arg_bonds",
+   "n": 1,
+   "kb": 6.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "data912.com/live/usa_adrs",
+   "n": 1,
+   "kb": 6.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "localhost:8080/herramientas/macro-lib.js",
+   "n": 1,
+   "kb": 4.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines NVDABUSDT 1h lim1000",
+   "n": 1,
+   "kb": 4.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "data912.com/live/arg_stocks",
+   "n": 1,
+   "kb": 3.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "coin-images.coingecko.com/coins/images/1/small/bitcoin.png",
+   "n": 1,
+   "kb": 3.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.coingecko.com/api/v3/global",
+   "n": 1,
+   "kb": 2.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/activos/n/BTCUSDT.json",
+   "n": 1,
+   "kb": 2.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.github.com/repos/mauro-ezequiel/cripto-en-vivo/contents/senales.json",
+   "n": 1,
+   "kb": 2.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/ciclo.json",
+   "n": 1,
+   "kb": 1.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "data912.com/live/arg_notes",
+   "n": 1,
+   "kb": 1.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel",
+   "n": 2,
+   "kb": 1.1,
+   "st": {
+    "200": 2
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1h lim1",
+   "n": 1,
+   "kb": 0.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/senales.json",
+   "n": 1,
+   "kb": 0.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "localhost:8080/meses/base.json",
+   "n": 1,
+   "kb": 0.6,
+   "st": {
+    "404": 1
+   }
+  },
+  {
+   "k": "api.alternative.me/fng/ lim31",
+   "n": 1,
+   "kb": 0.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.alternative.me/fng/ lim1",
+   "n": 1,
+   "kb": 0.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "fapi.binance.com/fapi/v1/premiumIndex BTCUSDT",
+   "n": 1,
+   "kb": 0,
+   "st": {
+    "falló": 1
+   }
+  },
+  {
+   "k": "fapi.binance.com/fapi/v1/premiumIndex 1000BTCUSDT",
+   "n": 1,
+   "kb": 0,
+   "st": {
+    "falló": 1
+   }
+  },
+  {
+   "k": "fapi.binance.com/fapi/v1/premiumIndex 1000000BTCUSDT",
+   "n": 1,
+   "kb": 0,
+   "st": {
+    "falló": 1
+   }
+  },
+  {
+   "k": "localhost:8080/icon-192.png",
+   "n": 1,
+   "kb": 0,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "fapi.binance.com/fapi/v1/ticker/24hr",
+   "n": 1,
+   "kb": 0,
+   "st": {
+    "falló": 1
+   }
+  },
+  {
+   "k": "api.bybit.com/v5/market/instruments-info lim1000",
+   "n": 2,
+   "kb": 0,
+   "st": {
+    "falló": 2
+   }
+  },
+  {
+   "k": "fapi.binance.com/fapi/v1/premiumIndex",
+   "n": 3,
+   "kb": 0,
+   "st": {
+    "falló": 3
+   }
+  },
+  {
+   "k": "localhost:8080/herramientas/traders-bt.json",
+   "n": 1,
+   "kb": 0,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "fapi.binance.com/fapi/v1/exchangeInfo",
+   "n": 1,
+   "kb": 0,
+   "st": {
+    "falló": 1
+   }
+  }
+ ],
+ "porDestino_quieta": [
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 4h lim300",
+   "n": 1,
+   "kb": 19.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines STRKUSDT 4h lim300",
+   "n": 1,
+   "kb": 17.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines PEPEUSDT 4h lim300",
+   "n": 1,
+   "kb": 17.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ENAUSDT 4h lim300",
+   "n": 1,
+   "kb": 16.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BNBUSDT 4h lim300",
+   "n": 1,
+   "kb": 16.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines NVDABUSDT 4h lim300",
+   "n": 1,
+   "kb": 16.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SOXLBUSDT 4h lim300",
+   "n": 1,
+   "kb": 16.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines HYPEUSDT 4h lim300",
+   "n": 1,
+   "kb": 16.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines PUMPUSDT 4h lim300",
+   "n": 1,
+   "kb": 16,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines UNIUSDT 4h lim300",
+   "n": 1,
+   "kb": 16,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines DOGEUSDT 4h lim300",
+   "n": 1,
+   "kb": 15.9,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines LTCUSDT 4h lim300",
+   "n": 1,
+   "kb": 15.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SUIUSDT 4h lim300",
+   "n": 1,
+   "kb": 15.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TAOUSDT 4h lim300",
+   "n": 1,
+   "kb": 15.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines NEARUSDT 4h lim300",
+   "n": 1,
+   "kb": 15.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TRXUSDT 4h lim300",
+   "n": 1,
+   "kb": 15.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ADAUSDT 4h lim300",
+   "n": 1,
+   "kb": 15.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SNDKBUSDT 4h lim300",
+   "n": 1,
+   "kb": 15.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines UUSDT 4h lim300",
+   "n": 1,
+   "kb": 13.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/depth BTCUSDT lim1000",
+   "n": 1,
+   "kb": 10.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BTCUSDT 1d lim120",
+   "n": 1,
+   "kb": 8.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.github.com/repos/mauro-ezequiel/cripto-en-vivo/contents/senales.json",
+   "n": 4,
+   "kb": 8.4,
+   "st": {
+    "200": 4
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines PEPEUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines STRKUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ENAUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines BNBUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.5,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines PUMPUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SNDKBUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.4,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SOXLBUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines UNIUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines SUIUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.3,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines NVDABUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines DOGEUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines LTCUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TAOUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines ADAUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines NEARUSDT 1d lim120",
+   "n": 1,
+   "kb": 7.1,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines TRXUSDT 1d lim120",
+   "n": 1,
+   "kb": 7,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines UUSDT 1d lim120",
+   "n": 1,
+   "kb": 6.2,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "api.binance.com/api/v3/klines HYPEUSDT 1d lim120",
+   "n": 1,
+   "kb": 6,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "raw.githubusercontent.com/mauro-ezequiel/cripto-en-vivo/datos/senales.json",
+   "n": 1,
+   "kb": 0.8,
+   "st": {
+    "200": 1
+   }
+  },
+  {
+   "k": "fapi.binance.com/fapi/v1/ticker/24hr",
+   "n": 8,
+   "kb": 0,
+   "st": {
+    "falló": 8
+   }
+  },
+  {
+   "k": "fapi.binance.com/fapi/v1/premiumIndex",
+   "n": 6,
+   "kb": 0,
+   "st": {
+    "falló": 6
+   }
+  },
+  {
+   "k": "api.bybit.com/v5/market/instruments-info lim1000",
+   "n": 4,
+   "kb": 0,
+   "st": {
+    "falló": 4
+   }
+  },
+  {
+   "k": "firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel",
+   "n": 1,
+   "kb": 0,
+   "st": {
+    "200": 1
+   }
+  }
+ ],
+ "repetidos_carga": [
+  [
+   "https://fapi.binance.com/fapi/v1/premiumIndex",
+   3
+  ]
+ ],
+ "cpu_ms_15s": [
+  [
+   "[externo] (idle)",
+   7120
+  ],
+  [
+   "[externo] (program)",
+   6502
+  ],
+  [
+   "drawTrend L5192",
+   402
+  ],
+  [
+   "[externo] lightweight-charts.standalone.production",
+   368
+  ],
+  [
+   "renderSignals L4117",
+   232
+  ],
+  [
+   "cmcDraw L6733",
+   189
+  ],
+  [
+   "[externo] firebase-auth-compat.js",
+   160
+  ],
+  [
+   "drawInd L1832",
+   125
+  ],
+  [
+   "[externo] (garbage collector)",
+   120
+  ],
+  [
+   "chartVis L1447",
+   99
+  ],
+  [
+   "(anónima) L1753",
+   90
+  ],
+  [
+   "fnum L2170",
+   85
+  ],
+  [
+   "drawCanal L5136",
+   44
+  ],
+  [
+   "drawIav L1752",
+   36
+  ],
+  [
+   "mesMed L3841",
+   33
+  ],
+  [
+   "drawMesFondo L1824",
+   31
+  ],
+  [
+   "(anónima) L1924",
+   30
+  ],
+  [
+   "hdrFlush L1724",
+   29
+  ],
+  [
+   "box L1675",
+   27
+  ],
+  [
+   "(anónima) L1892",
+   27
+  ],
+  [
+   "draw L2778",
+   26
+  ],
+  [
+   "poly L1839",
+   26
+  ],
+  [
+   "(anónima) L1774",
+   24
+  ],
+  [
+   "[externo] fetch",
+   23
+  ],
+  [
+   "[externo] firebase-firestore-compat.js",
+   23
+  ],
+  [
+   "(anónima) L1909",
+   21
+  ],
+  [
+   "drawSop L1406",
+   19
+  ],
+  [
+   "fmtN L1205",
+   17
+  ],
+  [
+   "(anónima) L1980",
+   15
+  ],
+  [
+   "(anónima) L4794",
+   13
+  ],
+  [
+   "[externo] requestAnimationFrame",
+   11
+  ],
+  [
+   "(anónima) L1752",
+   11
+  ],
+  [
+   "(anónima) L3843",
+   10
+  ],
+  [
+   "(anónima) L1941",
+   10
+  ],
+  [
+   "rsiCxLoad L4746",
+   10
+  ],
+  [
+   "(anónima) L3841",
+   8
+  ],
+  [
+   "hdrTxt L1723",
+   8
+  ],
+  [
+   "renderList L2841",
+   8
+  ],
+  [
+   "(anónima) L1095",
+   6
+  ],
+  [
+   "renderLegend L1587",
+   6
+  ],
+  [
+   "sigTabsRender L6879",
+   5
+  ],
+  [
+   "fd L6781",
+   5
+  ],
+  [
+   "(anónima) L3845",
+   5
+  ],
+  [
+   "Y L1838",
+   5
+  ],
+  [
+   "window.fetch L1115",
+   4
+  ],
+  [
+   "canalAt L5116",
+   4
+  ],
+  [
+   "(anónima) L5141",
+   4
+  ],
+  [
+   "drawCap L1697",
+   4
+  ],
+  [
+   "renderMarket L1610",
+   4
+  ],
+  [
+   "toBar L1235",
+   4
+  ],
+  [
+   "[externo] ia-core.js",
+   4
+  ],
+  [
+   "fusd2 L4299",
+   4
+  ],
+  [
+   "getJ0 L1972",
+   3
+  ],
+  [
+   "mesStatsD L3842",
+   3
+  ],
+  [
+   "renderRes L6497",
+   3
+  ],
+  [
+   "X L1838",
+   3
+  ],
+  [
+   "(anónima) L3842",
+   3
+  ],
+  [
+   "(anónima) L5146",
+   3
+  ],
+  [
+   "trendColC L5180",
+   3
+  ],
+  [
+   "clamp L1997",
+   3
+  ]
+ ],
+ "dom": {
+  "nodos": 4081,
+  "secciones": [
+   {
+    "id": "chartWrap",
+    "nodos": 486,
+    "visible": true
+   },
+   {
+    "id": "cicBox",
+    "nodos": 397,
+    "visible": false
+   },
+   {
+    "id": "riskBox",
+    "nodos": 386,
+    "visible": true
+   },
+   {
+    "id": "pilBox",
+    "nodos": 327,
+    "visible": false
+   },
+   {
+    "id": "sigBox",
+    "nodos": 268,
+    "visible": false
+   },
+   {
+    "id": "dash",
+    "nodos": 164,
+    "visible": true
+   },
+   {
+    "id": "acuBox",
+    "nodos": 109,
+    "visible": false
+   },
+   {
+    "id": "datBox",
+    "nodos": 70,
+    "visible": true
+   },
+   {
+    "id": "newsBox",
+    "nodos": 49,
+    "visible": true
+   },
+   {
+    "id": "intBox",
+    "nodos": 48,
+    "visible": true
+   },
+   {
+    "id": "lqBox",
+    "nodos": 26,
+    "visible": false
+   },
+   {
+    "id": "",
+    "nodos": 25,
+    "visible": true
+   },
+   {
+    "id": "rsiCx",
+    "nodos": 18,
+    "visible": true
+   },
+   {
+    "id": "rsiBox",
+    "nodos": 15,
+    "visible": false
+   },
+   {
+    "id": "pasBox",
+    "nodos": 15,
+    "visible": false
+   },
+   {
+    "id": "obBox",
+    "nodos": 11,
+    "visible": true
+   },
+   {
+    "id": "usdBox",
+    "nodos": 11,
+    "visible": false
+   }
+  ],
+  "html_kb": 1296,
+  "ls_kb": 260,
+  "timers": 0
+ },
+ "errs": []
+}
