@@ -1,0 +1,221 @@
+{
+ "dias": 365,
+ "variantes": {
+  "fija": {
+   "medio": {
+    "todo": {
+     "n": 72,
+     "ganadas": 58,
+     "usd": 4531.1,
+     "maxCaida": -747.1
+    },
+    "longs": {
+     "n": 25,
+     "ganadas": 20,
+     "usd": 1481.6,
+     "maxCaida": -592.3
+    },
+    "shorts": {
+     "n": 47,
+     "ganadas": 38,
+     "usd": 3049.5,
+     "maxCaida": -894.9
+    },
+    "desde_10nov": {
+     "n": 1,
+     "ganadas": 1,
+     "usd": 175.3,
+     "maxCaida": 0
+    },
+    "porAño": {
+     "2026": {
+      "n": 72,
+      "ganadas": 58,
+      "usd": 4531.1,
+      "maxCaida": -747.1
+     }
+    }
+   },
+   "tx": {
+    "todo": {
+     "n": 150,
+     "ganadas": 127,
+     "usd": 2924.9,
+     "maxCaida": -715.4
+    },
+    "longs": {
+     "n": 54,
+     "ganadas": 43,
+     "usd": 955.2,
+     "maxCaida": -751
+    },
+    "shorts": {
+     "n": 96,
+     "ganadas": 84,
+     "usd": 1969.7,
+     "maxCaida": -643.2
+    },
+    "desde_10nov": {
+     "n": 1,
+     "ganadas": 1,
+     "usd": 90.2,
+     "maxCaida": 0
+    },
+    "porAño": {
+     "2026": {
+      "n": 150,
+      "ganadas": 127,
+      "usd": 2924.9,
+      "maxCaida": -715.4
+     }
+    }
+   },
+   "abiertas": 0,
+   "min": 4.9
+  },
+  "cruce": {
+   "medio": {
+    "todo": {
+     "n": 72,
+     "ganadas": 58,
+     "usd": 4531.1,
+     "maxCaida": -747.1
+    },
+    "longs": {
+     "n": 25,
+     "ganadas": 20,
+     "usd": 1481.6,
+     "maxCaida": -592.3
+    },
+    "shorts": {
+     "n": 47,
+     "ganadas": 38,
+     "usd": 3049.5,
+     "maxCaida": -894.9
+    },
+    "desde_10nov": {
+     "n": 1,
+     "ganadas": 1,
+     "usd": 175.3,
+     "maxCaida": 0
+    },
+    "porAño": {
+     "2026": {
+      "n": 72,
+      "ganadas": 58,
+      "usd": 4531.1,
+      "maxCaida": -747.1
+     }
+    }
+   },
+   "tx": {
+    "todo": {
+     "n": 150,
+     "ganadas": 127,
+     "usd": 2924.9,
+     "maxCaida": -715.4
+    },
+    "longs": {
+     "n": 54,
+     "ganadas": 43,
+     "usd": 955.2,
+     "maxCaida": -751
+    },
+    "shorts": {
+     "n": 96,
+     "ganadas": 84,
+     "usd": 1969.7,
+     "maxCaida": -643.2
+    },
+    "desde_10nov": {
+     "n": 1,
+     "ganadas": 1,
+     "usd": 90.2,
+     "maxCaida": 0
+    },
+    "porAño": {
+     "2026": {
+      "n": 150,
+      "ganadas": 127,
+      "usd": 2924.9,
+      "maxCaida": -715.4
+     }
+    }
+   },
+   "abiertas": 0,
+   "min": 4.9
+  },
+  "semanal": {
+   "medio": {
+    "todo": {
+     "n": 74,
+     "ganadas": 60,
+     "usd": 4718.4,
+     "maxCaida": -747.1
+    },
+    "longs": {
+     "n": 25,
+     "ganadas": 20,
+     "usd": 1481.6,
+     "maxCaida": -592.3
+    },
+    "shorts": {
+     "n": 49,
+     "ganadas": 40,
+     "usd": 3236.8,
+     "maxCaida": -894.9
+    },
+    "desde_10nov": {
+     "n": 3,
+     "ganadas": 3,
+     "usd": 362.6,
+     "maxCaida": 0
+    },
+    "porAño": {
+     "2026": {
+      "n": 74,
+      "ganadas": 60,
+      "usd": 4718.4,
+      "maxCaida": -747.1
+     }
+    }
+   },
+   "tx": {
+    "todo": {
+     "n": 151,
+     "ganadas": 128,
+     "usd": 3010.7,
+     "maxCaida": -715.4
+    },
+    "longs": {
+     "n": 54,
+     "ganadas": 43,
+     "usd": 955.2,
+     "maxCaida": -751
+    },
+    "shorts": {
+     "n": 97,
+     "ganadas": 85,
+     "usd": 2055.5,
+     "maxCaida": -643.2
+    },
+    "desde_10nov": {
+     "n": 2,
+     "ganadas": 2,
+     "usd": 176,
+     "maxCaida": 0
+    },
+    "porAño": {
+     "2026": {
+      "n": 151,
+      "ganadas": 128,
+      "usd": 3010.7,
+      "maxCaida": -715.4
+     }
+    }
+   },
+   "abiertas": 0,
+   "min": 4.8
+  }
+ }
+}
