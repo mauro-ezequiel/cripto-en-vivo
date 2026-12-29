@@ -10,11 +10,11 @@ const TOKEN = process.env.TELEGRAM_TOKEN, CHAT = process.env.TELEGRAM_CHAT;
 const STATE_FILE = 'estado.json';
 
 const SIGCFG = {
-  medio: { name: 'TRADING', tf: '4h', htf: '1d', min: .0125, maxAtr: .017, n: 999, cool: 24 * 36e5, maxAge: 7 * 864e5 },
-  x: { name: 'SHOOTER', tf: '15m', htf: '1h', min: .016, maxAtr: .027, n: 30, cool: 36e5, maxAge: 12 * 36e5 }, // SHOOTER v4: 15 y 30 min, las 30 con más volumen
+  medio: { name: 'TRADING', tf: '4h', htf: '1d', min: .0125, maxAtr: .017, n: 999, cool: 24 * 36e5, maxAge: 21 * 864e5 }, // plazo 21 días (dic 2026; antes 7): en 4 años, igual ganancia en TRADING y +18 % en TRADING X
+  x: { name: 'SHOOTER', tf: '15m', htf: '1h', min: .016, maxAtr: .027, n: 30, cool: 36e5, maxAge: 24 * 36e5 }, // plazo 24 h (dic 2026; antes 12 h): +3 % en 4 años // SHOOTER v4: 15 y 30 min, las 30 con más volumen
   /* TRADING X (octubre 2026): señales aparte de TRADING. Mismas entradas, pero no entra con el DVOL > 55 ni con el DVOL cayendo > 10 % en 24 h,
      y objetivos más cerca (0,4 × stop en vez de 0,75). Último año: 92,5 % ganadas, +32,5 USD por operación (300 × 10); 4 años: 88,3 %. */
-  tx: { name: 'TRADING X', tf: '4h', htf: '1d', min: .0125, maxAtr: .017, n: 999, cool: 24 * 36e5, maxAge: 7 * 864e5 }
+  tx: { name: 'TRADING X', tf: '4h', htf: '1d', min: .0125, maxAtr: .017, n: 999, cool: 24 * 36e5, maxAge: 21 * 864e5 }
 };
 /* octubre 2026 · medidas nuevas v2: apalancamiento, stop y objetivos elegidos juntos (más aciertos sin ganar menos).
    Stop = 3 × ATR con tope en el 80 % de la distancia a la liquidación; objetivos 0,5 / 1 / 1,5 × stop.
