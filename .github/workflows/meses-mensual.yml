@@ -1,0 +1,32 @@
+name: Meses (recálculo mensual)
+# El día 1 de cada mes recalcula qué meses suelen subir o bajar: BTC, S&P 500 y cada acción, ETF y CEDEAR (carpeta meses/).
+# Si Yahoo falla, el programa corta sin tocar nada y quedan los datos del mes anterior.
+on:
+  schedule:
+    - cron: '23 9 1 * *' # día 1, 06:23 de Argentina
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: meses-mensual
+  cancel-in-progress: false
+jobs:
+  meses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Recalcular
+        run: node herramientas/meses-mensual.js
+      - name: Guardar en la página
+        run: |
+          git config user.name "meses-mensual"
+          git config user.email "actions@users.noreply.github.com"
+          git add meses
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Meses: recálculo mensual automático"
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
