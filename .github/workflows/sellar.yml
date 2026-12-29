@@ -1,0 +1,28 @@
+name: Sellar versión de la página
+# Cuando cambian app.js, app.css o config.js, actualiza su huella (?v=…) en index.html para que los celulares bajen la versión nueva.
+on:
+  push:
+    branches: [main]
+    paths: ['app.js', 'app.css', 'config.js', 'index.html']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sellar
+  cancel-in-progress: false
+jobs:
+  sellar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actualizar huellas
+        run: |
+          node herramientas/sellar.js
+          git config user.name "sellar"
+          git config user.email "sellar@invalid"
+          git add index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Huella de app.js / app.css / config.js"
+          for k in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 4; done
+          exit 1

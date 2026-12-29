@@ -68,7 +68,7 @@ function simS(rb, j0, entry, dir, sl, r, L, maxBars) { let hit = 0, real = 0, ki
   return { pct: 100 * L * (pnl - 2 * FEE_S), hit, kind: open ? 0 : kind }; }
 const CA = ['t', 's', 'dir', 'adx', 'di', 'mh', 'mhUp', 'rsi', 'rsi1', 'vr', 'body', 'fl3', 'wk', 'spy', 'spyW', 'st', 'al', 'ab200', 'atrP', 'z', 'd21', 'r5', 'r20', 'hi52', 'gap', 'wd', 'H', 'K', 'P', 'H2', 'P2'];
 async function main() { const t0 = Date.now(), zlib = require('zlib');
-  const html = fs.readFileSync('index.html', 'utf8'), m = html.match(/const NYSE=new Set\(\[([^\]]+)\]\)/); const list = m[1].match(/'([^']+)'/g).map(x => x.slice(1, -1));
+  const html = fs.readFileSync('index.html', 'utf8') + (fs.existsSync('app.js') ? fs.readFileSync('app.js', 'utf8') : ''), m = html.match(/const NYSE=new Set\(\[([^\]]+)\]\)/); const list = m[1].match(/'([^']+)'/g).map(x => x.slice(1, -1));
   const spyJ = await getJs(`${D912}/historical/usa_stocks/SPY`); const spyD = spyJ.dates, spyC = spyJ.prices.map(Number); const spyE = emaArr(spyC, 50);
   const spyB = spyD.map((d, i) => ({ t: Date.parse(d + 'T00:00:00Z'), open: spyC[i], high: spyC[i], low: spyC[i], close: spyC[i], v: 1 })); const [spyWk, spyMap] = weeklyIdx(spyB), spyWH = htfArr(spyWk);
   const spyAt = new Map(spyD.map((d, i) => [d, [spyE[i] == null ? 0 : Math.sign(spyC[i] - spyE[i]), spyMap[i] > 0 ? spyWH[spyMap[i] - 1] : 0]]));

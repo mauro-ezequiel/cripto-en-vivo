@@ -40,7 +40,7 @@ const sum = L => { const n = L.length; return n ? { n, obj1: +(L.filter(x => x.h
 (async () => { if (process.env.DUMP) { const OUT = []; const log = (...a) => { OUT.push(a.join(' ')); console.log(...a); }; for (const sym of process.env.DUMP.split(',')) { for (const u of [`${D912}/historical/cedears/${sym}`, `${D912}/historical/usa_stocks/${sym}`]) { const r = await fetch(u); const t = await r.text(); log('DUMP', u, r.status, t.length, t.slice(0, 300).replace(/\s+/g, ' '), '…', t.slice(-200).replace(/\s+/g, ' ')); } }
     const c = await (await fetch(`${D912}/live/arg_cedears`)).json(); log('DUMP live cedears', JSON.stringify(c.filter(x => process.env.DUMP.split(',').some(s => x.symbol.startsWith(s))).slice(0, 12)));
     fs.writeFileSync('prueba-acciones.json', JSON.stringify(OUT, null, 1)); return; }
-  const html = fs.readFileSync('index.html', 'utf8'), lists = { NYSE: setOf(html, 'NYSE'), NASDAQ: setOf(html, 'NASDAQ') };
+  const html = fs.readFileSync('index.html', 'utf8') + (fs.existsSync('app.js') ? fs.readFileSync('app.js', 'utf8') : ''), lists = { NYSE: setOf(html, 'NYSE'), NASDAQ: setOf(html, 'NASDAQ') };
   const live = await getJs(`${D912}/live/usa_stocks`), ced = await getJs(`${D912}/live/arg_cedears`);
   const liveSet = new Set((live || []).map(x => x.symbol)), cedSet = new Set((ced || []).filter(x => x.v > 0).map(x => x.symbol));
   const R = { fecha: new Date().toISOString(), anios: YEARS, en_vivo: liveSet.size, cedears: cedSet.size, por_bolsa: {}, faltan: {}, extra_con_cedear: [...cedSet].filter(s => liveSet.has(s) && !lists.NYSE.includes(s) && !lists.NASDAQ.includes(s)).sort() };
