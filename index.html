@@ -1113,7 +1113,8 @@ async function byKlines(sym,iv,limit,start,end){const [bi,k]=BY_IV[iv]?[BY_IV[iv
   return L;}
 const _fetch0=window.fetch.bind(window);
 window.fetch=function(u,o){try{const url=typeof u==='string'?u:(u&&u.url)||'';if(url.includes('.BY')){const U=new URL(url),sy=U.searchParams.get('symbol')||'';
-    if(isBy(sy)){if(/\/klines$/.test(U.pathname)){return byKlines(sy,U.searchParams.get('interval')||'4h',U.searchParams.get('limit'),U.searchParams.get('startTime'),U.searchParams.get('endTime')).then(L=>new Response(JSON.stringify(L),{status:200,headers:{'content-type':'application/json'}}));}
+    if(isBy(sy)){if(/\/depth$/.test(U.pathname)){return _fetch0(`${BYAPI}/v5/market/orderbook?category=linear&symbol=${byRaw(sy)}&limit=500`).then(r=>r.json()).then(j=>{const o=j&&j.result||{};return new Response(JSON.stringify({bids:o.b||[],asks:o.a||[]}),{status:200,headers:{'content-type':'application/json'}});});}
+      if(/\/klines$/.test(U.pathname)){return byKlines(sy,U.searchParams.get('interval')||'4h',U.searchParams.get('limit'),U.searchParams.get('startTime'),U.searchParams.get('endTime')).then(L=>new Response(JSON.stringify(L),{status:200,headers:{'content-type':'application/json'}}));}
       return Promise.resolve(new Response('{"msg":"no disponible para acciones de Bybit"}',{status:404}));}}}catch(e){}
   return _fetch0(u,o);};
 /* conexión en vivo: una "falsa" WebSocket de Binance que por dentro escucha a Bybit y entrega los mensajes como los de Binance */
@@ -2033,7 +2034,10 @@ function snapUSD(s,price){
 
 async function loadFutures(){
   const sym=symbol,t=tf;
-  clearInterval(futTimer);closeLiqWs();if(isBy(sym)){FUT=null;LIQ=null;return;}
+  clearInterval(futTimer);closeLiqWs();
+  /* acciones de Bybit (diciembre 2026): financiamiento, interés abierto e índice de cuentas long/short salen de la API de Bybit */
+  if(isBy(sym)){LIQ=null;liqEvents=[];liqDirty=true;hmKey='';const raw=byRaw(sym);FUT={fs:raw,mult:1,base:raw.replace(/USDT$/,''),by:true,oi:[],snap:{},top:null,glob:null,taker:null};
+    await byRefresh(sym,t);futTimer=setInterval(()=>byRefresh(sym,t),60000);return;}
   FUT=null;LIQ=null;liqEvents=[];liqDirty=true;hmKey='';
   const f=await resolveFutSym(sym);
   if(sym!==symbol||t!==tf) return;
@@ -2044,6 +2048,14 @@ async function loadFutures(){
   openLiqWs(f,sym);
   futTimer=setInterval(()=>refreshFutures(sym,t,false),60000);
 }
+const BY_OIP={'1m':'5min','3m':'5min','5m':'5min','15m':'15min','30m':'30min','1h':'1h','2h':'1h','4h':'4h','6h':'4h','8h':'4h','12h':'4h','1d':'1d','3d':'1d','1w':'1d','1M':'1d'};
+async function byRefresh(sym,t){if(!FUT||!FUT.by||sym!==symbol||t!==tf)return;const r=FUT.fs,p=BY_OIP[t]||'1h',B='https://api.bybit.com/v5/market';
+  const [tk,oi,ls]=await Promise.all([safe(getJ(`${B}/tickers?category=linear&symbol=${r}`)),safe(getJ(`${B}/open-interest?category=linear&symbol=${r}&intervalTime=${p}&limit=200`)),safe(getJ(`${B}/account-ratio?category=linear&symbol=${r}&period=${p}&limit=30`))]);
+  if(!FUT||sym!==symbol||t!==tf)return;
+  const x=tk&&tk.result&&tk.result.list&&tk.result.list[0];if(x){if(x.fundingRate!=='')FUT.fund=+x.fundingRate;FUT.snap={Bybit:{u:+x.openInterest,m:1},BybitFund:+x.fundingRate};FUT.nextFund=+x.nextFundingTime||null;}
+  const L=oi&&oi.result&&oi.result.list;if(Array.isArray(L))FUT.oi=L.map(o=>({t:+o.timestamp,oi:+o.openInterest})).sort((a,b)=>a.t-b.t);
+  const G=ls&&ls.result&&ls.result.list;if(Array.isArray(G)&&G.length)FUT.glob=G.map(o=>({timestamp:+o.timestamp,longAccount:+o.buyRatio,shortAccount:+o.sellRatio,longShortRatio:(+o.sellRatio>0?+o.buyRatio/ +o.sellRatio:1)})).sort((a,b)=>a.timestamp-b.timestamp);
+  liqDirty=true;renderLegend();}
 async function refreshFutures(sym,t,first){
   if(!FUT||FUT.none||sym!==symbol||t!==tf) return;
   const p=OI_PERIOD[t],fs=FUT.fs;
