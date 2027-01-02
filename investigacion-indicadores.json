@@ -1,0 +1,1824 @@
+{
+ "mercado": "c",
+ "regla": "acierto = 1,5 ATR a favor antes que 1,5 ATR en contra en 48 velas; elegido con el 70 % viejo, medido en el 30 % nuevo",
+ "tf": {
+  "5m": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      7,
+      30
+     ],
+     "entrena": 50.3,
+     "n_entrena": 22486,
+     "prueba": 47.5,
+     "n": 9902
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 48.4,
+     "n_entrena": 7082,
+     "prueba": 46.2,
+     "n": 3390
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      21
+     ],
+     "entrena": 50.7,
+     "n_entrena": 23119,
+     "prueba": 49.4,
+     "n": 10174
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 50.2,
+     "n_entrena": 23999,
+     "prueba": 49,
+     "n": 10394
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      50,
+      200
+     ],
+     "entrena": 50.1,
+     "n_entrena": 1832,
+     "prueba": 53.2,
+     "n": 784
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 49,
+     "n_entrena": 5450,
+     "prueba": 49.7,
+     "n": 2209
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      10,
+      4
+     ],
+     "entrena": 49.4,
+     "n_entrena": 5003,
+     "prueba": 49.4,
+     "n": 1969
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 47.1,
+     "n_entrena": 7955,
+     "prueba": 48.7,
+     "n": 3125
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 51.1,
+     "n_entrena": 17126,
+     "prueba": 47.6,
+     "n": 7394
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 51.1,
+     "n_entrena": 17126,
+     "prueba": 47.6,
+     "n": 7394
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 49,
+     "n_entrena": 23568,
+     "prueba": 50.3,
+     "n": 9900
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 49,
+     "n_entrena": 23568,
+     "prueba": 50.3,
+     "n": 9900
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      20,
+      25
+     ],
+     "entrena": 49.7,
+     "n_entrena": 1580,
+     "prueba": 51.9,
+     "n": 824
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 48.1,
+     "n_entrena": 4045,
+     "prueba": 47.6,
+     "n": 1969
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      7,
+      22,
+      44
+     ],
+     "entrena": 49.9,
+     "n_entrena": 7199,
+     "prueba": 51.1,
+     "n": 3073
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 48.4,
+     "n_entrena": 6268,
+     "prueba": 51.9,
+     "n": 2683
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.02,
+      0.05
+     ],
+     "entrena": 49.8,
+     "n_entrena": 15606,
+     "prueba": 50.4,
+     "n": 6531
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 49.2,
+     "n_entrena": 23664,
+     "prueba": 51.6,
+     "n": 9518
+    }
+   }
+  },
+  "15m": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      21,
+      30
+     ],
+     "entrena": 51.2,
+     "n_entrena": 3216,
+     "prueba": 47.6,
+     "n": 1543
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 49.7,
+     "n_entrena": 7372,
+     "prueba": 47.5,
+     "n": 3466
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      9
+     ],
+     "entrena": 50.5,
+     "n_entrena": 24068,
+     "prueba": 50,
+     "n": 10378
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 50.4,
+     "n_entrena": 24461,
+     "prueba": 49.6,
+     "n": 10639
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      50,
+      200
+     ],
+     "entrena": 52.1,
+     "n_entrena": 1848,
+     "prueba": 52.2,
+     "n": 743
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 48.7,
+     "n_entrena": 5371,
+     "prueba": 49.7,
+     "n": 2368
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      14,
+      3
+     ],
+     "entrena": 50.2,
+     "n_entrena": 6955,
+     "prueba": 51.5,
+     "n": 2905
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 49.7,
+     "n_entrena": 6942,
+     "prueba": 51.4,
+     "n": 2903
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      14,
+      2
+     ],
+     "entrena": 50.2,
+     "n_entrena": 19633,
+     "prueba": 49.2,
+     "n": 8259
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 49.5,
+     "n_entrena": 17681,
+     "prueba": 48.5,
+     "n": 7562
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      8,
+      21,
+      5
+     ],
+     "entrena": 49.8,
+     "n_entrena": 36245,
+     "prueba": 50,
+     "n": 15239
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 48.9,
+     "n_entrena": 23352,
+     "prueba": 49.6,
+     "n": 10014
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      20,
+      25
+     ],
+     "entrena": 49,
+     "n_entrena": 1814,
+     "prueba": 53.7,
+     "n": 791
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 48.1,
+     "n_entrena": 4248,
+     "prueba": 50.3,
+     "n": 1780
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 50.3,
+     "n_entrena": 6349,
+     "prueba": 49.8,
+     "n": 2671
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 50.3,
+     "n_entrena": 6349,
+     "prueba": 49.8,
+     "n": 2671
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.005,
+      0.05
+     ],
+     "entrena": 49.7,
+     "n_entrena": 8418,
+     "prueba": 51.3,
+     "n": 3635
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 49,
+     "n_entrena": 23561,
+     "prueba": 50,
+     "n": 10150
+    }
+   }
+  },
+  "30m": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 49.5,
+     "n_entrena": 8104,
+     "prueba": 48,
+     "n": 3547
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 49.5,
+     "n_entrena": 8104,
+     "prueba": 48,
+     "n": 3547
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      21
+     ],
+     "entrena": 48.5,
+     "n_entrena": 24812,
+     "prueba": 50.6,
+     "n": 10289
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 48.1,
+     "n_entrena": 25617,
+     "prueba": 50.8,
+     "n": 10625
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      12,
+      26
+     ],
+     "entrena": 51.8,
+     "n_entrena": 10131,
+     "prueba": 48,
+     "n": 4552
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 51.4,
+     "n_entrena": 5385,
+     "prueba": 48.7,
+     "n": 2282
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      7,
+      2
+     ],
+     "entrena": 52.4,
+     "n_entrena": 12424,
+     "prueba": 50,
+     "n": 5335
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 51.6,
+     "n_entrena": 7075,
+     "prueba": 50.9,
+     "n": 2935
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      30,
+      2
+     ],
+     "entrena": 49.8,
+     "n_entrena": 15357,
+     "prueba": 49,
+     "n": 6464
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 49.2,
+     "n_entrena": 18296,
+     "prueba": 49.3,
+     "n": 7572
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      24,
+      52,
+      9
+     ],
+     "entrena": 52.3,
+     "n_entrena": 14930,
+     "prueba": 49,
+     "n": 6745
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 51,
+     "n_entrena": 22444,
+     "prueba": 50.1,
+     "n": 10032
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      10,
+      20
+     ],
+     "entrena": 50.9,
+     "n_entrena": 15726,
+     "prueba": 50,
+     "n": 6443
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 49.3,
+     "n_entrena": 4429,
+     "prueba": 51.2,
+     "n": 1875
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 51.5,
+     "n_entrena": 5617,
+     "prueba": 51.8,
+     "n": 2732
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 51.5,
+     "n_entrena": 5617,
+     "prueba": 51.8,
+     "n": 2732
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.02,
+      0.05
+     ],
+     "entrena": 52.5,
+     "n_entrena": 15520,
+     "prueba": 50,
+     "n": 6833
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 50.9,
+     "n_entrena": 24539,
+     "prueba": 49.8,
+     "n": 10198
+    }
+   }
+  },
+  "1h": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      14,
+      35
+     ],
+     "entrena": 48.5,
+     "n_entrena": 11371,
+     "prueba": 51,
+     "n": 4945
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 46.8,
+     "n_entrena": 6333,
+     "prueba": 51.4,
+     "n": 2694
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      9
+     ],
+     "entrena": 48.7,
+     "n_entrena": 18641,
+     "prueba": 49,
+     "n": 8021
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 48.1,
+     "n_entrena": 19326,
+     "prueba": 48.9,
+     "n": 8341
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      50,
+      200
+     ],
+     "entrena": 53.3,
+     "n_entrena": 1324,
+     "prueba": 44.9,
+     "n": 623
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 51.4,
+     "n_entrena": 3886,
+     "prueba": 52.5,
+     "n": 1840
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      10,
+      2
+     ],
+     "entrena": 51.4,
+     "n_entrena": 9191,
+     "prueba": 52.2,
+     "n": 3972
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 51,
+     "n_entrena": 5167,
+     "prueba": 52.1,
+     "n": 2382
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      14,
+      2
+     ],
+     "entrena": 49.2,
+     "n_entrena": 15265,
+     "prueba": 49.2,
+     "n": 6507
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 49,
+     "n_entrena": 13545,
+     "prueba": 48.3,
+     "n": 5635
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      24,
+      52,
+      9
+     ],
+     "entrena": 51.9,
+     "n_entrena": 11417,
+     "prueba": 51.9,
+     "n": 4753
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 51.2,
+     "n_entrena": 16931,
+     "prueba": 51.1,
+     "n": 7283
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      10,
+      20
+     ],
+     "entrena": 50.4,
+     "n_entrena": 11887,
+     "prueba": 50.4,
+     "n": 4967
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 49,
+     "n_entrena": 3454,
+     "prueba": 51.3,
+     "n": 1415
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      10,
+      30,
+      60
+     ],
+     "entrena": 53,
+     "n_entrena": 3881,
+     "prueba": 51.8,
+     "n": 1713
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 52,
+     "n_entrena": 4399,
+     "prueba": 50.6,
+     "n": 1889
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.005,
+      0.1
+     ],
+     "entrena": 51.6,
+     "n_entrena": 6892,
+     "prueba": 50.4,
+     "n": 2750
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 50.8,
+     "n_entrena": 18411,
+     "prueba": 51.5,
+     "n": 7437
+    }
+   }
+  },
+  "2h": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      14,
+      35
+     ],
+     "entrena": 49.8,
+     "n_entrena": 7614,
+     "prueba": 51.2,
+     "n": 3199
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 48.1,
+     "n_entrena": 4232,
+     "prueba": 51,
+     "n": 1782
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      14
+     ],
+     "entrena": 48.2,
+     "n_entrena": 12981,
+     "prueba": 49,
+     "n": 5599
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 48.2,
+     "n_entrena": 12981,
+     "prueba": 49,
+     "n": 5599
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      50,
+      200
+     ],
+     "entrena": 53,
+     "n_entrena": 855,
+     "prueba": 50,
+     "n": 340
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 51.4,
+     "n_entrena": 2600,
+     "prueba": 48.8,
+     "n": 1200
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      14,
+      4
+     ],
+     "entrena": 52.6,
+     "n_entrena": 2097,
+     "prueba": 52.4,
+     "n": 997
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 49.1,
+     "n_entrena": 3328,
+     "prueba": 53.7,
+     "n": 1522
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      30,
+      2
+     ],
+     "entrena": 50.2,
+     "n_entrena": 7524,
+     "prueba": 50,
+     "n": 3184
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 50,
+     "n_entrena": 8868,
+     "prueba": 49.6,
+     "n": 3763
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 52,
+     "n_entrena": 11022,
+     "prueba": 49.6,
+     "n": 4759
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 52,
+     "n_entrena": 11022,
+     "prueba": 49.6,
+     "n": 4759
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      14,
+      20
+     ],
+     "entrena": 50.5,
+     "n_entrena": 4710,
+     "prueba": 49.3,
+     "n": 1971
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 49.1,
+     "n_entrena": 2290,
+     "prueba": 51.1,
+     "n": 888
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      20,
+      60,
+      120
+     ],
+     "entrena": 53.3,
+     "n_entrena": 1337,
+     "prueba": 53.4,
+     "n": 638
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 52.4,
+     "n_entrena": 2956,
+     "prueba": 50.8,
+     "n": 1324
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.03,
+      0.2
+     ],
+     "entrena": 51.9,
+     "n_entrena": 15232,
+     "prueba": 50.5,
+     "n": 6549
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 51.6,
+     "n_entrena": 11680,
+     "prueba": 50.2,
+     "n": 5098
+    }
+   }
+  },
+  "4h": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      21,
+      30
+     ],
+     "entrena": 48.9,
+     "n_entrena": 1487,
+     "prueba": 47.1,
+     "n": 616
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 47.1,
+     "n_entrena": 3285,
+     "prueba": 50,
+     "n": 1357
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      14
+     ],
+     "entrena": 49.3,
+     "n_entrena": 9802,
+     "prueba": 51,
+     "n": 4353
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 49.3,
+     "n_entrena": 9802,
+     "prueba": 51,
+     "n": 4353
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      20,
+      50
+     ],
+     "entrena": 54.1,
+     "n_entrena": 2023,
+     "prueba": 48.1,
+     "n": 908
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 53.4,
+     "n_entrena": 1847,
+     "prueba": 49.3,
+     "n": 818
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      10,
+      4
+     ],
+     "entrena": 54.7,
+     "n_entrena": 1482,
+     "prueba": 47.3,
+     "n": 685
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 51,
+     "n_entrena": 2400,
+     "prueba": 48.1,
+     "n": 1126
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 50.3,
+     "n_entrena": 6738,
+     "prueba": 51,
+     "n": 2907
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 50.3,
+     "n_entrena": 6738,
+     "prueba": 51,
+     "n": 2907
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      24,
+      52,
+      9
+     ],
+     "entrena": 54.4,
+     "n_entrena": 5442,
+     "prueba": 49.8,
+     "n": 2542
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 51.3,
+     "n_entrena": 8517,
+     "prueba": 51.9,
+     "n": 3761
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      10,
+      20
+     ],
+     "entrena": 51.2,
+     "n_entrena": 5991,
+     "prueba": 49.5,
+     "n": 2529
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 49.6,
+     "n_entrena": 1705,
+     "prueba": 48,
+     "n": 788
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      20,
+      60,
+      120
+     ],
+     "entrena": 56.3,
+     "n_entrena": 1021,
+     "prueba": 51,
+     "n": 412
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 55.3,
+     "n_entrena": 2178,
+     "prueba": 55.4,
+     "n": 995
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.005,
+      0.05
+     ],
+     "entrena": 52.7,
+     "n_entrena": 3032,
+     "prueba": 47.8,
+     "n": 1338
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 51.4,
+     "n_entrena": 8689,
+     "prueba": 51.7,
+     "n": 3795
+    }
+   }
+  },
+  "12h": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 49.1,
+     "n_entrena": 1449,
+     "prueba": 50.6,
+     "n": 567
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 49.1,
+     "n_entrena": 1449,
+     "prueba": 50.6,
+     "n": 567
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      21
+     ],
+     "entrena": 48.1,
+     "n_entrena": 3879,
+     "prueba": 50.1,
+     "n": 1700
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 47.7,
+     "n_entrena": 4134,
+     "prueba": 48.5,
+     "n": 1792
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      50,
+      200
+     ],
+     "entrena": 54.1,
+     "n_entrena": 220,
+     "prueba": 59,
+     "n": 100
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 51.2,
+     "n_entrena": 697,
+     "prueba": 50.6,
+     "n": 336
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      7,
+      3
+     ],
+     "entrena": 54,
+     "n_entrena": 931,
+     "prueba": 51.6,
+     "n": 436
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 53.5,
+     "n_entrena": 938,
+     "prueba": 51,
+     "n": 429
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      14,
+      2
+     ],
+     "entrena": 48.2,
+     "n_entrena": 3161,
+     "prueba": 49.2,
+     "n": 1342
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 47.3,
+     "n_entrena": 2756,
+     "prueba": 51.3,
+     "n": 1169
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      8,
+      21,
+      5
+     ],
+     "entrena": 53.9,
+     "n_entrena": 5182,
+     "prueba": 52.5,
+     "n": 2418
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 52.7,
+     "n_entrena": 3377,
+     "prueba": 54.7,
+     "n": 1447
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      10,
+      20
+     ],
+     "entrena": 50.1,
+     "n_entrena": 2513,
+     "prueba": 49.3,
+     "n": 1062
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 48.7,
+     "n_entrena": 757,
+     "prueba": 50.7,
+     "n": 306
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      7,
+      22,
+      44
+     ],
+     "entrena": 59.5,
+     "n_entrena": 1095,
+     "prueba": 58.6,
+     "n": 474
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 58.2,
+     "n_entrena": 902,
+     "prueba": 57.2,
+     "n": 402
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.02,
+      0.05
+     ],
+     "entrena": 52.4,
+     "n_entrena": 2264,
+     "prueba": 52.9,
+     "n": 1006
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 51.7,
+     "n_entrena": 3521,
+     "prueba": 52,
+     "n": 1573
+    }
+   }
+  },
+  "1d": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 49,
+     "n_entrena": 776,
+     "prueba": 49.5,
+     "n": 285
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 49,
+     "n_entrena": 776,
+     "prueba": 49.5,
+     "n": 285
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      9
+     ],
+     "entrena": 48.1,
+     "n_entrena": 2101,
+     "prueba": 51.5,
+     "n": 947
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 48.1,
+     "n_entrena": 2125,
+     "prueba": 48.5,
+     "n": 948
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      12,
+      26
+     ],
+     "entrena": 56.6,
+     "n_entrena": 696,
+     "prueba": 53.5,
+     "n": 333
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 56.4,
+     "n_entrena": 365,
+     "prueba": 56.6,
+     "n": 152
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      14,
+      3
+     ],
+     "entrena": 55.9,
+     "n_entrena": 494,
+     "prueba": 51.3,
+     "n": 232
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 54.6,
+     "n_entrena": 489,
+     "prueba": 50.8,
+     "n": 244
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      30,
+      2
+     ],
+     "entrena": 47.4,
+     "n_entrena": 1205,
+     "prueba": 49.5,
+     "n": 475
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 46,
+     "n_entrena": 1453,
+     "prueba": 49.9,
+     "n": 605
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      24,
+      52,
+      9
+     ],
+     "entrena": 53.1,
+     "n_entrena": 1077,
+     "prueba": 53,
+     "n": 447
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 52.3,
+     "n_entrena": 1607,
+     "prueba": 49.1,
+     "n": 801
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      20,
+      20
+     ],
+     "entrena": 53.3,
+     "n_entrena": 460,
+     "prueba": 47.6,
+     "n": 185
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 49.4,
+     "n_entrena": 427,
+     "prueba": 45.1,
+     "n": 144
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      20,
+      60,
+      120
+     ],
+     "entrena": 59.8,
+     "n_entrena": 174,
+     "prueba": 61.5,
+     "n": 91
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 52.6,
+     "n_entrena": 409,
+     "prueba": 52.8,
+     "n": 216
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.01,
+      0.1
+     ],
+     "entrena": 52.8,
+     "n_entrena": 1067,
+     "prueba": 52.3,
+     "n": 476
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 50.9,
+     "n_entrena": 1760,
+     "prueba": 52.9,
+     "n": 804
+    }
+   }
+  },
+  "1w": {
+   "rsi": {
+    "elegido": {
+     "p": [
+      7,
+      30
+     ],
+     "entrena": 52.4,
+     "n_entrena": 166,
+     "prueba": 51.8,
+     "n": 85
+    },
+    "clasico": {
+     "p": [
+      14,
+      30
+     ],
+     "entrena": 37.9,
+     "n_entrena": 66,
+     "prueba": 57.1,
+     "n": 28
+    }
+   },
+   "stochrsi": {
+    "elegido": {
+     "p": [
+      21
+     ],
+     "entrena": 57.9,
+     "n_entrena": 164,
+     "prueba": 60.4,
+     "n": 101
+    },
+    "clasico": {
+     "p": [
+      14
+     ],
+     "entrena": 57,
+     "n_entrena": 172,
+     "prueba": 52,
+     "n": 98
+    }
+   },
+   "ema": {
+    "elegido": {
+     "p": [
+      20,
+      50
+     ],
+     "entrena": 54.5,
+     "n_entrena": 44,
+     "prueba": 66.7,
+     "n": 21
+    },
+    "clasico": {
+     "p": [
+      21,
+      55
+     ],
+     "entrena": 50,
+     "n_entrena": 36,
+     "prueba": 63.2,
+     "n": 19
+    }
+   },
+   "supertrend": {
+    "elegido": {
+     "p": [
+      10,
+      2
+     ],
+     "entrena": 49.4,
+     "n_entrena": 89,
+     "prueba": 58.8,
+     "n": 51
+    },
+    "clasico": {
+     "p": [
+      10,
+      3
+     ],
+     "entrena": 39.7,
+     "n_entrena": 58,
+     "prueba": 55.9,
+     "n": 34
+    }
+   },
+   "bollinger": {
+    "elegido": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 48.1,
+     "n_entrena": 129,
+     "prueba": 56.1,
+     "n": 57
+    },
+    "clasico": {
+     "p": [
+      20,
+      2
+     ],
+     "entrena": 48.1,
+     "n_entrena": 129,
+     "prueba": 56.1,
+     "n": 57
+    }
+   },
+   "macd": {
+    "elegido": {
+     "p": [
+      8,
+      21,
+      5
+     ],
+     "entrena": 55.3,
+     "n_entrena": 217,
+     "prueba": 60,
+     "n": 105
+    },
+    "clasico": {
+     "p": [
+      12,
+      26,
+      9
+     ],
+     "entrena": 48.6,
+     "n_entrena": 144,
+     "prueba": 63.8,
+     "n": 58
+    }
+   },
+   "adx": {
+    "elegido": {
+     "p": [
+      14,
+      20
+     ],
+     "entrena": 46.6,
+     "n_entrena": 73,
+     "prueba": 48.1,
+     "n": 54
+    },
+    "clasico": {
+     "p": [
+      14,
+      25
+     ],
+     "entrena": 43.6,
+     "n_entrena": 39,
+     "prueba": 30.4,
+     "n": 23
+    }
+   },
+   "ichimoku": {
+    "elegido": {
+     "p": [
+      7,
+      22,
+      44
+     ],
+     "entrena": 39.5,
+     "n_entrena": 43,
+     "prueba": 82.4,
+     "n": 17
+    },
+    "clasico": {
+     "p": [
+      9,
+      26,
+      52
+     ],
+     "entrena": 31.6,
+     "n_entrena": 38,
+     "prueba": 65,
+     "n": 20
+    }
+   },
+   "psar": {
+    "elegido": {
+     "p": [
+      0.03,
+      0.2
+     ],
+     "entrena": 53.9,
+     "n_entrena": 191,
+     "prueba": 53.5,
+     "n": 99
+    },
+    "clasico": {
+     "p": [
+      0.02,
+      0.2
+     ],
+     "entrena": 52.2,
+     "n_entrena": 138,
+     "prueba": 64.4,
+     "n": 73
+    }
+   }
+  }
+ }
+}
